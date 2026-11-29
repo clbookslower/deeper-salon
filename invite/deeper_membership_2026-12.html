@@ -411,7 +411,21 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
   .hero .lead,.meta{opacity:1!important}
   .media img{transform:none}
 }
-.yt{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 18px;border-radius:10px;overflow:hidden;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt{position:relative;width:100%;aspect-ratio:16/9;margin:4px 0 18px;overflow:hidden;background:var(--soft)}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tickwrap{margin-top:clamp(28px,4vw,48px)}
+.tickwrap .news-tick{grid-column:1/13}
+.cal{list-style:none;position:relative;margin:0;padding:0 0 0 28px}
+.cal::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:1px;background:var(--ink);transform-origin:top;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
+.cal.on::before{transform:scaleY(1)}
+.cal li{position:relative;padding:14px 0 18px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,0,1),transform .9s cubic-bezier(.2,.7,0,1)}
+.cal.on li{opacity:1;transform:none}
+.cal.on li:nth-child(2){transition-delay:.25s}.cal.on li:nth-child(3){transition-delay:.5s}.cal.on li:nth-child(4){transition-delay:.75s}
+.cal li::before{content:"";position:absolute;left:-28px;top:20px;width:11px;height:11px;border-radius:50%;border:1px solid var(--ink);background:var(--bg)}
+.cal li.first::before{background:var(--ink)}
+.cal__d{display:block;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
+.cal b{display:block;margin-top:4px;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.cal small{display:block;margin-top:4px;font-size:14px;color:var(--body);line-height:1.6}
+@media (prefers-reduced-motion: reduce){.cal::before{transform:none!important;transition:none}.cal li{opacity:1!important;transform:none!important;transition:none}.tickwrap .news-tick__run{animation:none!important}}
 </style>
 </head>
 <body>
@@ -431,6 +445,7 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
       <span class="chip"><b>연간</b> 190,000원 · 약 17% 할인</span>
     </div>
   </div>
+  <div class="grid tickwrap"><div class="news-tick" aria-hidden="true"><div class="news-tick__run"><span>DEEPER LETTER</span><span>매주 월요일 아침</span><span>FIRST LETTER 12.07</span><span>디퍼 리딩 · 오뒷세이아 11–24</span><span>MORNING PAGES 12.07 – 12.27</span><span>사막여우 새옷 · 매달</span><span>DEEPER LETTER</span><span>매주 월요일 아침</span><span>FIRST LETTER 12.07</span><span>디퍼 리딩 · 오뒷세이아 11–24</span><span>MORNING PAGES 12.07 – 12.27</span><span>사막여우 새옷 · 매달</span></div></div></div>
   <figure class="media" data-parallax>
   <img src="membership-2026-11-hero-v2.jpg" alt="밤의 서재, 노트북을 펼친 사람 곁의 사막여우" decoding="async" style="object-position:50% 80%">
 </figure>
@@ -468,6 +483,17 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
       <article class="mcard"><h3>디퍼 리딩 · 레터에서 이어갑니다</h3><p><span class="ln">월요일 밤의 디퍼 리딩은 레터에서 이어갑니다.</span><span class="ln">퍼핀이 고른 AI 책을 소개하고, 『오뒷세이아』는 한 주에 한 권씩 11권부터 24권까지 읽습니다.</span></p></article>
       <article class="mcard"><h3>사막여우 새옷 · 매달</h3><p><span class="ln">지금처럼 달마다 보내 드립니다.</span><span class="ln">노트와 기록은 그대로 남습니다.</span></p></article>
       <article class="mcard"><h3>모닝페이지 챌린지 · 12월 7일부터 3주</h3><p><span class="ln">한 해를 마무리하며 새해를 기다리는 마음을 아침마다 씁니다.</span><span class="ln">쓴 글은 사막여우에게 「냠냠」으로 건네고, 쓴 날은 긱어스 게시판에 남깁니다.</span><span class="ln">함께하실 분은 신청할 때 표시해 주세요.</span></p></article>
+    </div>
+  </div>
+  <div class="sub mb">
+    <div class="sub__l"><p class="mb__k">DECEMBER LETTERS</p><h3 class="mb__h">12월의 월요일</h3></div>
+    <div class="sub__r">
+      <ol class="cal">
+        <li class="first"><span class="cal__d">12.07 MON</span><b>첫 디퍼 레터</b><small>『오뒷세이아』 11권 · 모닝페이지 챌린지 1주</small></li>
+        <li><span class="cal__d">12.14 MON</span><b>둘째 레터</b><small>『오뒷세이아』 12권 · 모닝페이지 챌린지 2주</small></li>
+        <li><span class="cal__d">12.21 MON</span><b>셋째 레터</b><small>『오뒷세이아』 13권 · 모닝페이지 챌린지 3주</small></li>
+        <li><span class="cal__d">12.28 MON</span><b>넷째 레터</b><small>『오뒷세이아』 14권 · 한 해를 닫는 레터</small></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -552,6 +578,19 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
     bar.classList.toggle('on',y>innerHeight*.8&&ar.top>innerHeight);
     t=false;});},{passive:true});
   drift();
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cal=document.querySelector('.cal');
+  var price=document.querySelector('.price');
+  if(reduce||!('IntersectionObserver' in window)){if(cal)cal.classList.add('on');return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+    if(e.target===cal){cal.classList.add('on');}
+    if(e.target===price){var n=price.lastChild,t0=null,goal=19000;function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1200),v=Math.round(goal*(1-Math.pow(1-k,3))/100)*100;n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+    io.unobserve(e.target);});},{threshold:.25});
+  if(cal)io.observe(cal); if(price&&price.lastChild&&price.lastChild.nodeType===3)io.observe(price);
 })();
 </script>
 </body>
