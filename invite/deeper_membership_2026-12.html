@@ -419,7 +419,7 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
 .cal.on::before{transform:scaleY(1)}
 .cal li{position:relative;padding:14px 0 18px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,0,1),transform .9s cubic-bezier(.2,.7,0,1)}
 .cal.on li{opacity:1;transform:none}
-.cal.on li:nth-child(2){transition-delay:.25s}.cal.on li:nth-child(3){transition-delay:.5s}.cal.on li:nth-child(4){transition-delay:.75s}
+.cal.on li:nth-child(2){transition-delay:.25s}.cal.on li:nth-child(3){transition-delay:.5s}.cal.on li:nth-child(4){transition-delay:.75s}.cal.on li:nth-child(5){transition-delay:1s}
 .cal li::before{content:"";position:absolute;left:-28px;top:20px;width:11px;height:11px;border-radius:50%;border:1px solid var(--ink);background:var(--bg)}
 .cal li.first::before{background:var(--ink)}
 .cal__d{display:block;font-family:var(--en);font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--mute)}
@@ -519,6 +519,30 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
     </div>
     <p class="mb__note" style="grid-column:1/13;margin-top:18px">소수 정원입니다. 자리가 차면 2기를 마감하고 3기를 이어서 엽니다.</p>
   </div>
+  <div class="sub mb">
+    <div class="sub__l"><p class="mb__k">CURRICULUM · ONE YEAR</p><h3 class="mb__h">한 해, 네 단</h3></div>
+    <div class="sub__r">
+      <p><span class="ln">한 달에 두 번 만납니다. 한 번은 고전 한 대목으로 묻는 원탁과 원고, 한 번은 고슴도치와 AI 시스템을 다루는 클리닉입니다.</span><span class="ln">고슴도치는 한 해 내내 곁에 있습니다. 매주 그 주의 기록을 세 줄로 정리해 둡니다. 모임에서는 그 기록을 함께 봅니다.</span></p>
+      <ul class="mlist">
+        <li><b>1단 INTRODUCTION · 12월–3월</b>내 컴퓨터에 고슴도치 경영실을 세웁니다. 실제 일 세 건을 전담팀에 맡겨 끝냅니다. 내 판단 기준을 한 장으로 적어 AI의 답과 맞춰 보는 기록을 시작합니다. 원고는 책에 담을 내 경험의 장면을 고르고 책 기획 한 장을 씁니다. 단의 끝은 시연의 밤입니다.</li>
+        <li><b>2단 FINDING POLARIS · 3월–6월</b>고객 다섯 분의 이야기를 받아 적어 내 일의 여정 지도를 다시 그립니다. 내가 내놓을 수 있는 것을 셋으로 좁힙니다. 실제 한 분 이상에게 내보여 응답을 받습니다. 원고는 첫 두 장을 씁니다.</li>
+        <li><b>3단 SHINING POLARIS · 7월–10월</b>네다섯 명의 작은 모임을 직접 이끌어 봅니다. 값을 받지 않는 현장 한 곳에 시스템을 지어 건네고 응답을 받습니다. 원고는 동료의 읽기를 거쳐 다시 쓴 판을 냅니다.</li>
+        <li><b>4단 FINAL · 11월–12월</b>내 이름으로 여는 모임이나 과정의 첫 회를 엽니다. 내 방법을 다른 사람이 쓸 수 있는 꾸러미로 묶습니다. 원고를 마무리해 공저로 펴냅니다. 2027년 12월 출간기념회에서 함께 펼칩니다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sub mb">
+    <div class="sub__l"><p class="mb__k">FIRST STAGE</p><h3 class="mb__h">1단에서 내 컴퓨터에 생기는 것</h3></div>
+    <div class="sub__r">
+      <ol class="cal">
+        <li class="first"><span class="cal__d">12.14 MON</span><b>고슴도치 경영실 설치</b><small>원탁 「생각을 생각하다」 · 내 일 목록 한 장</small></li>
+        <li><span class="cal__d">DEC – JAN</span><b>AI와 실제 일 하나 끝내기 · 판단 기준 문서 첫판</b><small>원탁 「다른 방식으로 살기」 · 판단 일치 기록 시작</small></li>
+        <li><span class="cal__d">JAN – FEB</span><b>내 사업 한 문장 · 업종 전담팀 하나</b><small>원탁 「어디로 가고 싶은가」 「나의 별은」 · 고객 일과 돈 일 맡기기</small></li>
+        <li><span class="cal__d">FEB – MAR</span><b>권한표 · 만든 AI와 검사하는 AI 나누기</b><small>원탁 「하고 또 하고 싶은 일」 「바람, 사막 그리고 별들」 · 사고 기록</small></li>
+        <li><span class="cal__d">MARCH</span><b>시연의 밤</b><small>내 AI 팀이 한 일을 동료 앞에서 보이고 묻는 말에 답합니다</small></li>
+      </ol>
+    </div>
+  </div>
 </section>
 
 <section class="block panel panel--flip" id="watch">
@@ -606,14 +630,14 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cal=document.querySelector('.cal');
+  var cals=[].slice.call(document.querySelectorAll('.cal'));var cal=null;
   var price=document.querySelector('.price');
-  if(reduce||!('IntersectionObserver' in window)){if(cal)cal.classList.add('on');return;}
+  if(reduce||!('IntersectionObserver' in window)){cals.forEach(function(c){c.classList.add('on')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
-    if(e.target===cal){cal.classList.add('on');}
+    if(e.target.classList.contains('cal')){e.target.classList.add('on');}
     if(e.target===price){var n=price.lastChild,t0=null,goal=19000;function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1200),v=Math.round(goal*(1-Math.pow(1-k,3))/100)*100;n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
     io.unobserve(e.target);});},{threshold:.25});
-  if(cal)io.observe(cal); if(price&&price.lastChild&&price.lastChild.nodeType===3)io.observe(price);
+  cals.forEach(function(c){io.observe(c)}); if(price&&price.lastChild&&price.lastChild.nodeType===3)io.observe(price);
 })();
 </script>
 </body>
