@@ -428,9 +428,66 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
 .cal b{display:block;margin-top:4px;font-size:18px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
 .cal small{display:block;margin-top:4px;font-size:14px;color:var(--body);line-height:1.6}
 @media (prefers-reduced-motion: reduce){.cal::before{transform:none!important;transition:none}.cal li{opacity:1!important;transform:none!important;transition:none}.tickwrap .news-tick__run{animation:none!important}}
+
+/* deeperax.com 첫 화면 - 책이 펴지는 로고 + 슬로건 */
+.dx-wrap{height:300vh}
+.dx-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg)}
+@supports (height:100svh){.dx-stage{height:100svh}}
+#dxBook{position:absolute;inset:0;width:100%;height:100%}
+#dxPath{fill:none;stroke:var(--ink);stroke-linecap:butt;stroke-linejoin:round}
+#dxWord{fill:var(--ink);opacity:0;transition:opacity .8s .9s}
+.dx-in #dxWord{opacity:1}
+.dx-frame{position:absolute;inset:0;pointer-events:none;font-family:var(--en);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .8s;color:var(--ink)}
+.dx-in .dx-frame{opacity:1;transition-delay:.4s}
+.dx-frame.gone{opacity:0!important;transition-delay:0s!important}
+.dx-frame .c{position:absolute;display:flex;align-items:flex-end;gap:14px}
+.dx-frame .tl{top:26px;left:var(--gutter)}.dx-frame .tr{top:26px;right:var(--gutter)}
+.dx-frame .bl{bottom:26px;left:var(--gutter)}.dx-frame .br{bottom:26px;right:var(--gutter);gap:16px;font-size:12px;font-weight:700;letter-spacing:.18em}
+.dx-frame .mute{color:var(--mute)}
+.dx-frame .bl .n{color:var(--mute);margin-right:10px}
+.dx-frame .bl .t{text-transform:none;letter-spacing:.01em;font-size:12px}
+.dx-frame .cue-w{display:flex;flex-direction:column;align-items:center}
+.dx-frame .track{position:relative;width:1.5px;height:104px;background:var(--line-strong);overflow:hidden}
+.dx-frame .track::after{content:"";position:absolute;left:0;top:0;width:1.5px;height:44px;background:var(--ink);animation:dxdrip 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.dx-frame .head{width:9px;height:9px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);margin-top:-8px;animation:dxnod 1.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes dxdrip{0%{transform:translateY(-44px)}65%,100%{transform:translateY(104px)}}
+@keyframes dxnod{0%,45%{transform:translateY(0) rotate(45deg)}65%{transform:translateY(5px) rotate(45deg)}100%{transform:translateY(0) rotate(45deg)}}
+.dx-slogan-sec{padding:clamp(80px,12vh,160px) 0 clamp(96px,14vh,200px)}
+.dx-slogan{font-family:var(--en);font-weight:600;letter-spacing:-.035em;line-height:.98;font-size:clamp(44px,9vw,168px);display:grid;grid-template-columns:repeat(12,1fr);gap:0 var(--gutter);padding:0 var(--side);margin:0;color:var(--ink)}
+.dx-slogan .a{grid-column:1/13}.dx-slogan .b{grid-column:4/13}.dx-slogan .c{grid-column:1/13;justify-self:end}
+.dx-rise{display:block;overflow:hidden;padding-bottom:.04em}
+.dx-rise>span{display:inline-block;transition:transform 1.1s cubic-bezier(.2,.7,0,1)}
+.dx-anim .dx-rise>span{transform:translateY(105%)}
+.dx-anim .dx-seen .dx-rise>span{transform:none}
+.dx-seen .dx-rise:nth-child(2)>span{transition-delay:.08s}.dx-seen .dx-rise:nth-child(3)>span{transition-delay:.16s}
+.dx-slogan-ko{margin-top:7vh}
+.dx-slogan-ko p{grid-column:1/7;font-size:clamp(18px,1.7vw,26px);font-weight:600;letter-spacing:-.03em;display:flex;align-items:center;gap:16px;margin:0;color:var(--ink);transition:opacity .9s .35s,transform .9s .35s}
+.dx-slogan-ko p::before{content:"";width:40px;height:1px;background:var(--ink)}
+.dx-anim .dx-slogan-ko p{opacity:0;transform:translateY(16px)}
+.dx-anim .dx-seen .dx-slogan-ko p{opacity:1;transform:none}
+@media (max-width:720px){.dx-frame .bl .t{display:block;max-width:52vw}.dx-frame .tl .mute{display:none}
+.dx-slogan{grid-template-columns:repeat(4,1fr)}.dx-slogan .a,.dx-slogan .b,.dx-slogan .c{grid-column:1/5}.dx-slogan .b{padding-left:12vw}.dx-slogan .c{justify-self:start}.dx-slogan-ko p{grid-column:1/5}}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference){.dx-wrap{height:200vh}}
+@media (prefers-reduced-motion:reduce){.dx-wrap{height:100vh}.dx-frame .track::after,.dx-frame .head{animation:none}.dx-rise>span,.dx-slogan-ko p{transform:none!important;opacity:1!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="dx-wrap" id="dxWrap">
+  <section class="dx-stage">
+    <svg id="dxBook" role="img" aria-label="DEEPER"><path id="dxPath"/><path id="dxWord" d="M1.304 2.008C1.689 2.008 1.954 1.779 1.954 1.362C1.954 0.946 1.689 0.716 1.304 0.716L0.919 0.716L0.919 2.008ZM0.0 0.0L1.343 0.0C2.253 0.0 2.88 0.518 2.88 1.362C2.88 2.206 2.253 2.724 1.343 2.724L0.0 2.724ZM5.707 2.031L5.707 2.723L3.442 2.723L3.442 0.0L5.656 0.0L5.656 0.692L4.345 0.692L4.345 1.011L5.497 1.011L5.497 1.673L4.345 1.673L4.345 2.031ZM8.633 2.031L8.633 2.723L6.368 2.723L6.368 0.0L8.582 0.0L8.582 0.692L7.271 0.692L7.271 1.011L8.423 1.011L8.423 1.673L7.271 1.673L7.271 2.031ZM10.921 1.027C10.921 0.828 10.8 0.708 10.547 0.708L10.213 0.708L10.213 1.345L10.547 1.345C10.8 1.345 10.921 1.225 10.921 1.027M11.847 1.027C11.847 1.657 11.365 2.053 10.606 2.053L10.213 2.053L10.213 2.724L9.295 2.724L9.295 0.0L10.606 0.0C11.365 0.0 11.847 0.397 11.847 1.027M14.563 2.031L14.563 2.723L12.298 2.723L12.298 0.0L14.512 0.0L14.512 0.692L13.201 0.692L13.201 1.011L14.353 1.011L14.353 1.673L13.201 1.673L13.201 2.031ZM16.477 0.708L16.143 0.708L16.143 1.346L16.477 1.346C16.73 1.346 16.851 1.226 16.851 1.027C16.851 0.828 16.73 0.708 16.477 0.708M16.392 2.039L16.143 2.039L16.143 2.724L15.224 2.724L15.224 0.0L16.536 0.0C17.294 0.0 17.777 0.396 17.777 1.027C17.777 1.42 17.59 1.716 17.263 1.883L17.835 2.724L16.854 2.724Z"/></svg>
+    <div class="dx-frame" id="dxCue" aria-hidden="true">
+      <span class="c tl">Deeper<span class="mute">&mdash; Humanities &times; AX Partner</span></span>
+      <span class="c tr mute">Korea, 2026</span>
+      <span class="c bl"><span class="n">(01)</span><span class="t">Let humans do the human work.</span></span>
+      <span class="c br">Scroll<span class="cue-w"><span class="track"></span><span class="head"></span></span></span>
+    </div>
+  </section>
+</div>
+<section class="dx-slogan-sec" id="dxSlogan">
+  <h2 class="dx-slogan"><span class="dx-rise a"><span>Let humans</span></span><span class="dx-rise b"><span>do the</span></span><span class="dx-rise c"><span>human work.</span></span></h2>
+  <div class="grid dx-slogan-ko"><p>인간이 인간다운 일을 할 수 있도록</p></div>
+</section>
+
 
 <!-- 0 · 머리 -->
 <header class="hero" id="top">
@@ -651,6 +708,39 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
     if(e.target===price){var n=price.lastChild,t0=null,from=29000,goal=19000,hold=500;n.textContent=from.toLocaleString('en-US');function step(ts){if(!t0)t0=ts;var k=Math.max(0,Math.min(1,(ts-t0-hold)/1400)),v=Math.round((from-(from-goal)*(1-Math.pow(1-k,3)))/100)*100;n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
     io.unobserve(e.target);});},{threshold:.25});
   cals.forEach(function(c){io.observe(c)}); if(price&&price.lastChild&&price.lastChild.nodeType===3)io.observe(price);
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wrap=document.getElementById('dxWrap'),svg=document.getElementById('dxBook'),path=document.getElementById('dxPath'),word=document.getElementById('dxWord'),cue=document.getElementById('dxCue'),slog=document.getElementById('dxSlogan');
+  if(!wrap)return;
+  if(!reduce&&'IntersectionObserver' in window)document.documentElement.classList.add('dx-anim');
+  var L=15.146,R=2.594,S=1.762,ARC=Math.PI*R,LOGO={textW:17.835,textDx:0.116,gap:1.705,symH:6.951,cap:2.724};
+  function unitShape(t){var th=Math.PI*(1-t),pts=[[0,0],[L,0]],ex=L+ARC,ey=0;if(th>1e-4){var rho=ARC/th,n=48;for(var i=1;i<=n;i++){var f=th*i/n;pts.push([L+rho*Math.sin(f),-(rho-rho*Math.cos(f))]);}ex=pts[pts.length-1][0];ey=pts[pts.length-1][1];}else pts.push([ex,ey]);pts.push([ex+L*Math.cos(th),ey-L*Math.sin(th)]);return pts;}
+  var M={};
+  function measure(){var W=innerWidth,H=innerHeight,mobile=W<=720;M={W:W,H:H,w0:mobile?Math.min(170,W*.44):Math.min(320,W*.22),w1:W*.8};svg.setAttribute('viewBox','0 0 '+W+' '+H);}
+  function progress(){if(reduce)return 0;var span=wrap.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-wrap.getBoundingClientRect().top/span));}
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function lerp(a,b,x){return a+(b-a)*x}
+  function lockup(tw){var u=tw/LOGO.textW;return{u:u,cap:LOGO.cap*u,sw:S*u,gap:LOGO.gap*u}}
+  function render(){var p=progress(),e=ease(Math.min(1,p/.78)),W=M.W,H=M.H,a=lockup(M.w0),b=lockup(M.w1),tw=lerp(M.w0,M.w1,e),cur=lockup(tw);
+    var k=cur.u*lerp(1,LOGO.textW/(2*L+ARC),e),sw=cur.sw;
+    var h0=LOGO.symH*a.u+a.gap+a.cap,h1=b.sw+b.gap+b.cap;
+    var yB=lerp((H-h0)/2+LOGO.symH*a.u-a.sw/2,(H-h1)/2+b.sw/2,e);
+    var tx=(W-tw)/2,xS=tx-LOGO.textDx*cur.u*(1-e);
+    var pts=unitShape(e);
+    path.setAttribute('d','M'+pts.map(function(q){return (xS+q[0]*k).toFixed(1)+' '+(yB+q[1]*k).toFixed(1)}).join(' L'));
+    path.setAttribute('stroke-width',sw.toFixed(2));
+    word.setAttribute('transform','translate('+tx.toFixed(2)+' '+(yB+sw/2+cur.gap).toFixed(2)+') scale('+cur.u.toFixed(4)+')');
+    cue.classList.toggle('gone',p>.03);}
+  measure();render();
+  if(reduce){document.body.classList.add('dx-in');}
+  else{var len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;path.getBoundingClientRect();path.style.transition='stroke-dashoffset 1.5s cubic-bezier(.65,0,.35,1)';path.style.strokeDashoffset=0;setTimeout(function(){path.style.transition='';path.style.strokeDasharray='';path.style.strokeDashoffset='';},1600);requestAnimationFrame(function(){document.body.classList.add('dx-in')});}
+  var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){render();tick=false;});},{passive:true});
+  addEventListener('resize',function(){measure();render();});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('dx-seen');io.unobserve(en.target);}})},{threshold:.15});io.observe(slog);}else slog.classList.add('dx-seen');
 })();
 </script>
 </body>
