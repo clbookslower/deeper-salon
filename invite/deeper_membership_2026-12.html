@@ -648,7 +648,7 @@ html.settled .hero .lead,html.settled .meta{opacity:1!important;animation:none!i
   if(reduce||!('IntersectionObserver' in window)){cals.forEach(function(c){c.classList.add('on')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
     if(e.target.classList.contains('cal')){e.target.classList.add('on');}
-    if(e.target===price){var n=price.lastChild,t0=null,goal=19000;function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1200),v=Math.round(goal*(1-Math.pow(1-k,3))/100)*100;n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+    if(e.target===price){var n=price.lastChild,t0=null,from=29000,goal=19000,hold=500;n.textContent=from.toLocaleString('en-US');function step(ts){if(!t0)t0=ts;var k=Math.max(0,Math.min(1,(ts-t0-hold)/1400)),v=Math.round((from-(from-goal)*(1-Math.pow(1-k,3)))/100)*100;n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
     io.unobserve(e.target);});},{threshold:.25});
   cals.forEach(function(c){io.observe(c)}); if(price&&price.lastChild&&price.lastChild.nodeType===3)io.observe(price);
 })();
