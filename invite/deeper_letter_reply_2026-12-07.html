@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- 이 자료는 누가 보는가: 디퍼 레터 12/7을 받은 디퍼 멤버십 구독자 · 마음 나누는 자리 · 서버 없음(메일·카톡으로 보냄) · noindex -->
+<!-- 이 자료는 누가 보는가: 디퍼 레터 12/7을 받은 디퍼 멤버십 구독자 · 마음 나누는 자리 · 서버 없음(구글폼·카톡으로 건넴) · noindex -->
 <meta name="robots" content="noindex, nofollow">
 <title>마음 나누기 · 디퍼 레터 12월 7일</title>
 <meta property="og:title" content="마음 나누기 · 돌아봄의 계절">
@@ -60,7 +60,7 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:2px}
 
 
     <div class="acts">
-      <button type="button" class="btn" id="mail">퍼핀에게 메일로 건네기</button>
+      <button type="button" class="btn" id="mail">퍼핀에게 건네기</button>
       <button type="button" class="btn ghost" id="copy">복사해서 카톡방에 두기</button>
     </div>
     <p class="msg" id="m" role="status" aria-live="polite"></p>
@@ -69,8 +69,8 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:2px}
   <div class="how">
     <b>건네는 길은 둘입니다</b>
     <ul>
-      <li>메일로 건네기 — 휴대폰 메일 앱이 열리고, 받는 곳은 clbook.slower@gmail.com 입니다.</li>
-      <li>메일 앱이 열리지 않으면 「복사해서 카톡방에 두기」를 누른 뒤, 디퍼 카톡방에 붙여 넣어 주세요.</li>
+      <li>퍼핀에게 건네기 — 적으신 글이 담긴 구글폼이 열립니다. 폼 아래 「제출」을 누르면 퍼핀에게만 닿습니다.</li>
+      <li>카톡방에 두기 — 「복사해서 카톡방에 두기」를 누른 뒤, 디퍼 카톡방에 붙여 넣어 주세요.</li>
     </ul>
   </div>
   <p class="foot">어디에도 저절로 실리지 않습니다. 건네신 마음은 건네신 자리에만 머뭅니다. · <a href="deeper_letter_2026-12-07_v4.html">레터 다시 읽기</a></p>
@@ -86,8 +86,8 @@ textarea:focus,input:focus{outline:2px solid var(--ink);outline-offset:2px}
   const empty=()=>{if(!t.value.trim()){m.textContent='칸이 비어 있어요. 한 줄이면 충분합니다.';t.focus();return true}return false};
   document.getElementById('mail').addEventListener('click',()=>{
     if(empty())return;
-    location.href='mailto:clbook.slower@gmail.com?subject='+encodeURIComponent('마음 나누기 · 디퍼 레터 12월 7일')+'&body='+encodeURIComponent(body());
-    m.textContent='메일 앱을 열었어요. 앱에서 보내기를 눌러야 전해집니다.';
+    m.textContent='구글폼을 여는 중이에요. 폼에서 「제출」을 눌러야 전해집니다.';
+    location.href='https://docs.google.com/forms/d/e/1FAIpQLSeEEpF6dL18ZnPwxl5yc65UTvbipam1qeM79CnuX15YfNQglw/viewform?usp=pp_url&entry.950090793='+encodeURIComponent(t.value.trim())+'&entry.239541597='+encodeURIComponent(n.value.trim());
   });
   document.getElementById('copy').addEventListener('click',async()=>{
     if(empty())return;
