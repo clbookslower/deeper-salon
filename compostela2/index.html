@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<!-- 이 자료는 누가 보는가: 콤포스텔라 2기 디퍼님. 고칠 곳은 아래 W 하나(날짜·단계·글감·강의·안내). -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>콤포스텔라 2기 공부 지도</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="콤포스텔라 2기 공부 지도">
+<meta property="og:description" content="스탠퍼드 AI 에이전트 강의와 공저 글쓰기, 여섯 달 진도를 한눈에 보고 체크하세요.">
+<meta property="og:image" content="https://clbookslower.github.io/deeper-salon/compostela2/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://clbookslower.github.io/deeper-salon/compostela2/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--body:#2a2a2a;--mute:#6b6b6b;--soft:#f4f4f2;--line:#e4e4e4;--en:"Montserrat","Pretendard",sans-serif;--ko:"Pretendard",-apple-system,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--ko);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+.page{max-width:1160px;margin:0 auto;padding:36px 32px 72px}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.logo{display:block;width:84px;height:auto}
+h1{margin-top:44px;font-size:clamp(36px,6vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.lede{margin-top:16px;font-size:clamp(16px,1.6vw,19px);color:var(--body);max-width:33em}
+/* 여정 */
+.path{margin:44px 0 0}
+.nums{display:flex;gap:clamp(24px,5vw,64px)}
+.nums div{font-size:14px;color:var(--mute)}
+.nums b{display:block;font:200 clamp(44px,6vw,72px)/1 var(--en);letter-spacing:-.05em;color:var(--ink);font-variant-numeric:tabular-nums}
+.nums small{font:400 16px var(--en);letter-spacing:0;color:var(--mute);margin-left:4px}
+.dots{position:relative;display:flex;justify-content:space-between;margin:30px 0 8px;padding:0;list-style:none}
+.dots::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink)}
+.dots a{position:relative;display:block;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;background:linear-gradient(to top,var(--ink) var(--f,0%),var(--bg) var(--f,0%))}
+.dots .now a{box-shadow:0 0 0 4px var(--bg),0 0 0 5.5px var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+/* 지금 할 일 */
+.today{margin-top:40px;background:#0c0c0b;color:#f2f2ef;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px}
+.today h2{font-size:15px;font-weight:600}
+.dday{font:200 clamp(64px,9vw,112px)/1 var(--en);letter-spacing:-.06em;margin:12px 0 8px}
+.today .when{font-size:15px;color:#b9b9b4}
+.todo{display:grid;gap:24px;align-content:center}
+.todo>div{border-top:1px solid #4a4a47;padding-top:16px}
+.todo .k{font-size:14px;color:#b9b9b4}
+.todo .v{font-size:clamp(19px,2.2vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.35;margin-top:2px}
+.btn{display:inline-block;margin-top:14px;padding:12px 18px;background:#f2f2ef;color:#0a0a0a;font-size:15px;font-weight:600;text-decoration:none}
+/* 방법 */
+.how{margin-top:64px;border-top:1px solid var(--ink);padding-top:20px}
+h2.t{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.04em}
+.how ol{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.how li b{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:4px}
+.how li{font-size:15px;color:var(--body)}
+.keep{margin-top:10px;font-size:14px;color:var(--mute)}
+.can{margin-top:64px}.can .sub{margin-top:10px;font-size:15px;color:var(--body);max-width:44em}
+.can ol{list-style:none;padding:0;margin:24px 0 0;border-top:1px solid var(--ink);counter-reset:n}
+.can li{counter-increment:n;display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.6fr) minmax(0,1.3fr);gap:4px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.can li::before{content:counter(n);font:200 48px/1 var(--en)}
+.can li b{font-size:20px;letter-spacing:-.03em;line-height:1.35}.can li span{font-size:15px;color:var(--body)}.can li em{font-style:normal;font-size:14px;color:var(--mute)}
+.goal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 20px}
+.goal div{background:var(--soft);padding:22px 24px}.goal b{display:block;font-size:20px;letter-spacing:-.03em}.goal span{display:block;margin-top:6px;font-size:15px;color:var(--body)}
+/* 주차 */
+.weeks{margin-top:64px}
+.month{display:grid;grid-template-columns:170px minmax(0,1fr);border-top:1px solid var(--ink);margin-top:20px}
+.month:last-child{border-bottom:1px solid var(--ink)}
+.m{padding:22px 16px 20px 0}
+.m b{font:200 68px/1 var(--en);letter-spacing:-.05em}
+.m span{font-size:16px;margin-left:3px}
+.m p{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5}
+.m .fin{display:none;margin-top:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:2px 11px;border-radius:99px}
+.month.full .fin{display:inline-block}
+.w{border-top:1px solid var(--line);padding:22px 0 24px;scroll-margin-top:12px}
+.w:first-child{border-top:0}
+.w.now{background:var(--soft);padding-left:20px;padding-right:20px;margin-right:-20px;margin-left:-20px}
+.wh{display:flex;align-items:center;gap:14px}
+.wh .d{font:500 22px var(--en);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wh .s{font-size:17px;font-weight:600;letter-spacing:-.02em;flex:1;line-height:1.35}.wh .s small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px 36px;margin-top:8px}
+label.c{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;cursor:pointer;padding:8px 0;align-items:start}
+.wh label.c{display:flex;align-items:center;gap:10px;font-size:15px;white-space:nowrap}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:0;border:1.5px solid var(--ink);border-radius:0;background:var(--bg);cursor:pointer;display:grid;place-items:center}
+input:checked{background:var(--ink)}
+input:checked::after{content:"";width:7px;height:13px;border:solid var(--bg);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.c .k{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.c .v{display:block;font-weight:600;letter-spacing:-.02em;line-height:1.45}
+details{margin-left:38px}
+summary{cursor:pointer;font-size:14px;font-weight:600;padding:8px 0;text-decoration:underline;text-underline-offset:4px;width:max-content;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] .o,details:not([open]) .x{display:none}
+.g{display:grid;gap:14px;padding:6px 0 4px;font-size:15px;color:var(--body)}
+.g h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg a{border:1px solid var(--ink);padding:9px 13px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--bg)}
+.seg a:hover{background:var(--ink);color:var(--bg)}
+.full-l{font-size:14px;color:var(--mute);display:inline-block;padding:8px 0}
+footer{margin-top:40px;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:32px;align-items:flex-start}
+footer p+p{margin-top:4px}
+button{font:600 14px var(--ko);background:var(--bg);color:var(--ink);border:1px solid var(--ink);padding:12px 18px;cursor:pointer;white-space:nowrap}
+@media (max-width:820px){
+ .page{padding:26px 20px 56px}
+ h1{margin-top:34px}
+ .today{grid-template-columns:1fr;margin-left:-20px;margin-right:-20px;padding:28px 20px 32px}
+ .dots a{width:14px;height:14px}.dots .now a{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+ .how ol{grid-template-columns:1fr;gap:18px}
+ .can li{grid-template-columns:44px minmax(0,1fr)}.can li::before{grid-row:1/4;align-self:start;font-size:40px}.goal{grid-template-columns:1fr}
+ .month{grid-template-columns:1fr}
+ .m{padding:18px 0 10px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.m p,.m .fin{margin:0 0 4px}
+ .m b{font-size:56px}
+ .w{border-top:1px solid var(--line)!important}
+ .two{grid-template-columns:1fr;gap:4px}
+ footer{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+ @page{size:A4;margin:10mm 12mm}
+ body{font-size:8.5pt;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .page{padding:0;max-width:none}.path,.today,.can,.how,.keep,.sub,details,button,#save,.weeks h2,.m .fin{display:none!important}
+ .logo{width:16mm}h1{font-size:20pt;margin-top:3mm}.lede{font-size:8.5pt;margin-top:1mm;max-width:none}
+ .weeks{margin-top:4mm}.month{grid-template-columns:22mm 1fr;margin:0;break-inside:avoid}
+ .m{display:block;padding:2mm 0}.m b{font-size:24pt}.m span{font-size:8pt}.m p{font-size:7pt;margin-top:1mm}
+ .w,.w.now{display:grid;grid-template-columns:48mm 1fr;gap:3mm;padding:1.1mm 0;margin:0;background:none;min-height:12mm;align-items:center}
+ .wh{gap:2mm}.wh .d{font-size:9.5pt;width:13mm;flex:none;white-space:nowrap}.wh .s{font-size:8pt;line-height:1.2}.wh label.c{font-size:7pt;gap:1mm}.wh .s small{display:none}
+ .two{margin:0;grid-template-columns:2fr 3fr;gap:3mm}label.c{padding:0;gap:1.5mm;grid-template-columns:4mm 1fr}
+ input[type=checkbox]{width:4mm;height:4mm;border-width:1pt}.c .k{font-size:6.5pt}.c .v{font-size:8pt;line-height:1.25}
+ footer{margin-top:2mm;font-size:7pt}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<svg class="logo" role="img" aria-label="DEEPER" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18.621 11.38">
+<path fill="#0A0A0A" d="M15.146 0H0V1.762H15.164A1.7135 1.7135 0 0 1 15.164 5.189H0V6.951H15.146A3.4755 3.4755 0 0 0 15.146 0Z"/>
+<path fill="#0A0A0A" transform="translate(0.116 8.656)" d="M1.304 2.008C1.689 2.008 1.954 1.779 1.954 1.362C1.954 0.946 1.689 0.716 1.304 0.716L0.919 0.716L0.919 2.008ZM0.0 0.0L1.343 0.0C2.253 0.0 2.88 0.518 2.88 1.362C2.88 2.206 2.253 2.724 1.343 2.724L0.0 2.724ZM5.707 2.031L5.707 2.723L3.442 2.723L3.442 0.0L5.656 0.0L5.656 0.692L4.345 0.692L4.345 1.011L5.497 1.011L5.497 1.673L4.345 1.673L4.345 2.031ZM8.633 2.031L8.633 2.723L6.368 2.723L6.368 0.0L8.582 0.0L8.582 0.692L7.271 0.692L7.271 1.011L8.423 1.011L8.423 1.673L7.271 1.673L7.271 2.031ZM10.921 1.027C10.921 0.828 10.8 0.708 10.547 0.708L10.213 0.708L10.213 1.345L10.547 1.345C10.8 1.345 10.921 1.225 10.921 1.027M11.847 1.027C11.847 1.657 11.365 2.053 10.606 2.053L10.213 2.053L10.213 2.724L9.295 2.724L9.295 0.0L10.606 0.0C11.365 0.0 11.847 0.397 11.847 1.027M14.563 2.031L14.563 2.723L12.298 2.723L12.298 0.0L14.512 0.0L14.512 0.692L13.201 0.692L13.201 1.011L14.353 1.011L14.353 1.673L13.201 1.673L13.201 2.031ZM16.477 0.708L16.143 0.708L16.143 1.346L16.477 1.346C16.73 1.346 16.851 1.226 16.851 1.027C16.851 0.828 16.73 0.708 16.477 0.708M16.392 2.039L16.143 2.039L16.143 2.724L15.224 2.724L15.224 0.0L16.536 0.0C17.294 0.0 17.777 0.396 17.777 1.027C17.777 1.42 17.59 1.716 17.263 1.883L17.835 2.724L16.854 2.724Z"/>
+</svg>
+<h1>콤포스텔라 2기<br>공부 지도</h1>
+<p class="lede">여섯 달 동안 스탠퍼드대학교의 AI 에이전트 강의를 함께 보고, 공저를 위한 글을 씁니다. 하나씩 마칠 때마다 체크해 주세요.</p>
+<p class="keep" id="save">체크는 지금 연 곳에만 저장됩니다. 카톡에서 여셨다면 다음에도 카톡 링크로 열어 주세요.</p>
+
+<section class="path" aria-label="나의 진도">
+<div class="nums"><div><b><span id="nm">0</span><small>/ 18</small></b>모임</div><div><b><span id="nw">0</span><small>/ 18</small></b>글쓰기</div><div><b><span id="nl">0</span><small>/ 18</small></b>강의</div></div>
+<ol class="dots" id="dots"></ol>
+<div class="ends"><span>12월 13일 첫 모임</span><span>5월 23일 종강</span></div>
+</section>
+
+<section class="today" id="today"></section>
+
+<section class="can">
+<h2 class="t">여섯 달 뒤 할 수 있는 일</h2>
+<p class="sub">코딩을 몰라도 됩니다. 1강에서 내 일 하나를 고르고, 순서와 기준을 만들어 2월과 4월에 AI와 해 보며 비교합니다.</p>
+<ol>
+<li><b>일을 나눠 맡기기</b><span>반복하는 일을 단계로 나누고, AI가 할 단계와 내가 판단할 단계를 정합니다.</span><em>순서표대로 AI와 일을 끝까지 해내고, 내가 판단한 단계를 설명하면 성공입니다.</em></li>
+<li><b>근거 확인하기</b><span>필요한 배경과 자료를 골라 부탁하고, AI의 답이 맞는지 원문에서 확인합니다.</span><em>AI가 인용한 문장을 내 기록에서 직접 찾으면 성공입니다.</em></li>
+<li><b>내 기준으로 평가하기</b><span>좋은 결과의 기준을 글로 적고, 그 기준으로 AI의 결과를 비교하고 고칩니다.</span><em>1월에 쓴 기준을 4월에 고치고 그 이유를 설명하면 성공입니다.</em></li>
+<li><b>안전하게 쓰기</b><span>AI가 볼 수 있는 자료를 정하고, 실행하기 전에 내 승인을 받을 일을 정합니다.</span><em>내 AI의 권한 목록을 한 장으로 정리하면 성공입니다.</em></li>
+<li><b>경험을 글로 완성하기</b><span>내 일의 경험과 판단을 500자 습작으로 쓰고, 매달 글 한 편으로 마무리합니다.</span><em>종강 때 내 글 여섯 편이 모이면 성공입니다.</em></li>
+</ol>
+<div class="goal"><div><b>2월 28일</b><span>내 일 하나의 순서표와 판단 기준, 그 일을 AI와 끝까지 해 본 결과, 글 세 편</span></div><div><b>5월 23일</b><span>같은 일을 다시 해서 2월과 비교한 기록, AI 권한 목록, 고슴도치로 만들어 본 작은 도구, 글 여섯 편</span></div></div>
+<p class="sub">강의를 보고 「해 보기」까지 하신 분을 기준으로 잡은 목표입니다. 에이전트를 코드로 직접 개발하는 능력은 이 과정에서 다루지 않습니다.</p>
+</section>
+
+<section class="how">
+<h2 class="t">이렇게 공부하세요</h2>
+<ol>
+<li><b>한국어로 들으세요</b>강의마다 한국어 더빙이 있습니다. 유튜브 영상의 설정(톱니바퀴)에서 오디오 트랙을 한국어로 바꿔 주세요. 자동 더빙이라 어색한 말이 나올 수 있습니다.</li>
+<li><b>먼저 볼 구간만 보셔도 됩니다</b>대학원 강의라 어려운 부분이 많습니다. 꼭 필요한 8~23분을 골라 두었습니다. 그 구간을 보셨다면 강의에 체크하세요.</li>
+<li><b>하나만 해 보고 오세요</b>강의마다 내 일에 적용해 볼 것을 하나씩 적었습니다. 해 본 결과를 다음 모임에서 이야기합니다. 잘 안 된 이야기도 좋습니다. 사막여우는 내 기록을 맡는 AI, 고슴도치는 일을 돕는 AI입니다. 아직 없으시면 평소 쓰는 AI로 해 보세요.</li>
+</ol>
+</section>
+
+<section class="weeks"><h2 class="t">여섯 달 진도</h2><p class="sub" style="margin-top:8px;font-size:15px">날짜 옆의 이름은 그날 모임에서 다룰 책 만들기 단계입니다.</p><div id="t"></div></section>
+
+<footer><div><p>강의 출처: Stanford CS329Z Engineering AI Agents, 2026년 가을. 한국어 제목과 안내는 디퍼에서 썼습니다.</p><p>스탠퍼드대학교가 공개한 강의에서 구간을 골라 공부하는 모임이며, 스탠퍼드대학교의 수료 과정이 아닙니다.</p></div><button type="button" onclick="print()">한 장으로 인쇄</button></footer>
+</div>
+<script>
+// d 날짜 · s 단계 · w 글감 · n 강의 · t 제목 · y 유튜브 · len 길이 · g 배우는 것 · seg 먼저 볼 구간[시작,끝,이름] · a 해 보기 · q 모임 질문
+const W=[
+{d:"2026-12-13",s:"도메인",w:"새해 계획과 여섯 달 뒤의 나",n:"1강",t:"AI 에이전트란 무엇인가",y:"DGI4vucR71w",len:"1:09:36",
+ g:"챗봇은 질문에 답하고, 에이전트는 목표를 받아 여러 단계의 일을 스스로 해 나갑니다. 에이전트를 이루는 다섯 가지(언어 모델, 계획, 기억, 도구, 환경)를 배웁니다.",
+ seg:[["7:40","19:06","에이전트의 역사"],["22:05","28:19","에이전트의 구조"]],
+ a:"이번 주에 한 일을 열 가지 적고, 에이전트에게 맡기고 싶은 일 하나를 고르세요. 자주 반복하고 결과가 글이나 표로 남는 일이 좋습니다. 여섯 달 동안 이 일로 연습합니다.",q:"그 일을 맡기고 싶은 이유는 무엇인가요?"},
+{d:"2026-12-20",s:"진단",w:"오래 고민했던 일과 그때 내린 판단",n:"2강",t:"언어 모델의 원리와 컨텍스트 엔지니어링",y:"Vr1NzH8bT44",len:"1:17:53",
+ g:"컨텍스트는 AI가 답할 때 보는 지시, 자료, 대화 전체를 말합니다. 자료를 많이 넣을수록 답이 나빠질 수 있는 이유를 배웁니다.",
+ seg:[["3:57","16:03","언어 모델이 답을 만드는 방식"],["1:10:12","1:16:03","컨텍스트 엔지니어링"]],
+ a:"대화창 두 개를 새로 열어 같은 부탁을 해 보세요. 한 곳에는 부탁만 적고, 다른 곳에는 꼭 필요한 배경 세 줄을 함께 적습니다.",q:"내 일을 모르는 사람에게 가장 먼저 알려 줄 배경은 무엇인가요?"},
+{d:"2026-12-27",s:"12월 글 나눔",w:"",n:"3강",t:"RAG, 자료를 찾아 답하는 AI",y:"psLc-46GqY0",len:"1:16:31",
+ g:"RAG는 AI가 내 자료에서 관련 내용을 먼저 찾은 뒤 그 내용을 근거로 답하는 방식입니다. 사막여우에게 지난 기록을 물을 때를 떠올리며 보세요.",
+ seg:[["5:53","8:55","RAG가 필요한 이유"],["23:28","29:25","자료를 나눠 저장하는 방법"]],
+ a:"내가 쓴 글이나 메모를 AI에게 주고 질문해 보세요. 답의 근거가 된 문장도 함께 보여 달라고 하고, 그 문장이 내 기록에 정말 있는지 직접 찾아보세요.",q:"AI가 찾아 준 내 기록 가운데 뜻밖이었던 것은 무엇인가요?"},
+{d:"2027-01-10",s:"구조",w:"내 글을 꼭 읽었으면 하는 사람",n:"4강",t:"AI가 도구를 쓰는 방법과 MCP",y:"s0S38lz6O7M",len:"1:19:16",
+ g:"AI는 계산기, 검색, 이메일 같은 도구를 불러 쓰면서 못하던 일을 해냅니다. MCP는 AI와 여러 도구를 연결하는 공통 규격입니다.",
+ seg:[["17:40","27:05","AI에게 도구가 필요한 이유"],["1:02:03","1:15:20","도구를 연결하는 규격, MCP"]],
+ a:"내가 매일 쓰는 프로그램을 모두 적고, AI와 연결하고 싶은 것 하나를 고르세요. 보내기, 지우기, 결제는 AI가 실행하기 전에 반드시 내게 묻도록 정해 두세요.",q:"AI에게 연결하기 망설여지는 일이 있다면, 왜 망설여지시나요?"},
+{d:"2027-01-17",s:"첫 장",w:"가장 쓰고 싶은 이야기의 첫 장면",n:"5강",t:"에이전트를 만드는 틀, 프레임워크",y:"q0Q-Hy8TTps",len:"1:17:14",
+ g:"코드를 직접 쓰는 강의라 앞과 뒤만 보셔도 충분합니다. AI 시스템을 제대로 만들려면 데이터와 평가 기준도 함께 갖춰야 한다는 점을 배웁니다.",
+ seg:[["2:44","8:00","AI 시스템의 세 기둥"],["1:11:26","1:17:14","평가가 중요한 이유"]],
+ a:"1강에서 고른 일의 결과가 좋은지 판단하는 기준을 세 줄로 적으세요.",q:"기준을 글로 적어 보니 새로 알게 된 것은 무엇인가요?"},
+{d:"2027-01-24",s:"1월 글 나눔",w:"",n:"6강",t:"에이전트 설계 패턴",y:"JC_pLC5EX_w",len:"1:16:51",
+ g:"순서가 정해진 일은 워크플로로, 상황에 따라 다음 단계가 달라지는 일은 에이전트로 만듭니다. 일의 일부를 따로 맡는 서브에이전트와, 필요할 때만 꺼내 쓰는 설명서인 스킬도 배웁니다.",
+ seg:[["3:29","14:54","워크플로와 다섯 가지 패턴"],["1:07:30","1:12:05","서브에이전트와 스킬"]],
+ a:"1강에서 고른 일을 순서대로 적고, 사람의 판단이 필요한 단계에 표시하세요. 그 순서대로 고슴도치와 끝까지 한 번 해 보고, 순서표와 결과를 저장해 두세요. 4월에 다시 꺼내 비교합니다.",q:"내 일에서 순서를 정해 둘 수 없는 단계는 어디이고, 왜 그런가요?"},
+{d:"2027-02-14",s:"라인",w:"내 일을 남들과 다르게 보는 점",n:"7강",t:"에이전트의 기억",y:"qh5tP6PBZ6U",len:"1:18:55",
+ g:"에이전트의 기억에는 지금 하는 일, 지난 경험, 사실, 일하는 방법의 네 종류가 있습니다. 무엇을 기억하고 무엇을 잊을지 정하는 문제도 다룹니다.",
+ seg:[["2:29","11:43","기억의 네 종류"],["1:14:34","1:18:55","기억과 망각, 사생활"]],
+ a:"AI가 나에 대해 늘 기억했으면 하는 것 다섯 가지를 적어 사막여우에게 알려 주세요.",q:"AI가 기억하지 않았으면 하는 것은 무엇이고, 왜 그런가요?"},
+{d:"2027-02-21",s:"초고",w:"아직 쓰지 못한 이야기",n:"8강",t:"멀티 에이전트, 여럿이 일할 때",y:"TlX_ft_PQIM",len:"1:18:56",
+ g:"에이전트가 여럿이면 일을 나눠 맡을 수 있지만 비용이 늘고 서로 어긋나기도 합니다. 하나로 충분한 일과 여럿이 필요한 일을 구분하는 기준을 배웁니다.",
+ seg:[["4:00","16:41","하나가 나을 때, 여럿이 나을 때"]],
+ a:"글 한 편을 두 대화창에 나눠 맡겨 보세요. 한 곳에서는 글을 다듬고, 새 대화창에서는 그 글을 평가하게 합니다.",q:"사람과 일을 나눌 때 겪은 어려움 가운데 에이전트에게도 생길 일은 무엇일까요?"},
+{d:"2027-02-28",s:"2월 글 나눔",w:"",n:"9강",t:"에이전트를 더 낫게 만드는 방법",y:"e_m99aR7_3Q",len:"1:20:34",
+ g:"수식이 많은 강의라 앞 10분만 보셔도 충분합니다. 어떤 지시문이 좋은지는 짐작하기 어려워서 직접 비교해 봐야 한다는 점을 배웁니다.",
+ seg:[["0:00","10:27","프롬프트를 비교해야 하는 이유"]],
+ a:"1강에서 고른 일을 시키는 지시문을 두 가지로 쓰고, 5강에서 만든 기준으로 결과를 비교하세요. 지시문마다 새 대화창을 쓰세요.",q:"결과가 예상과 달랐다면 그 이유는 무엇일까요?"},
+{d:"2027-03-07",s:"1교",w:"지금까지 쓴 글에 더 담고 싶은 말",n:"초청 강의",t:"AI의 실력을 실제 일로 평가하기",y:"7GW-9ug2nvw",len:"1:13:24",
+ g:"AI가 만드는 일을 맡을수록 사람에게는 평가하는 능력이 중요해집니다. AI 평가 시험인 Terminal-Bench를 만든 두 사람이 설명합니다.",
+ seg:[["0:00","17:16","만드는 사람에서 평가하는 사람으로"]],
+ a:"내 분야에 처음 온 사람의 실력을 알아볼 과제를 하나 만들고, AI에게도 풀게 해 보세요.",q:"내 분야에서 잘한 일과 그럴듯한 일을 어떻게 구분하시나요?"},
+{d:"2027-03-14",s:"브랜드 키트",w:"나를 소개하는 글",n:"10강",t:"에이전트에게 필요한 데이터",y:"HbgZFwWj4vY",len:"1:24:38",
+ g:"글로 된 지식만으로는 일을 배우기 어렵고, 직접 해 보고 결과를 확인하는 환경이 필요합니다. AI가 점수만 높이는 요령을 익히는 문제도 다룹니다.",
+ seg:[["8:59","14:45","AI에게도 실습이 필요한 이유"],["1:15:48","1:23:54","점수만 높이는 AI"]],
+ a:"내가 일하는 과정을 한 번 기록해 보세요. 무엇을 보고 어떤 판단을 했는지 단계마다 한 줄씩 적습니다.",q:"책으로 배울 수 없어서 직접 해 보며 익힌 것은 무엇인가요?"},
+{d:"2027-03-21",s:"3월 글 나눔",w:"",n:"11강",t:"좋은 데이터를 고르는 방법",y:"y2cwbmOy12U",len:"1:14:58",
+ g:"성공한 기록만 모으면 AI가 배우는 범위가 좁아집니다. 실패한 기록으로 모델을 학습시키는 방법을 배웁니다. 우리가 대화에서 답을 고쳐 준다고 모델이 바로 학습하지는 않습니다.",
+ seg:[["1:01:28","1:12:54","실패한 기록에서 배우기"]],
+ a:"AI가 잘못한 답 하나를 골라, 어디가 왜 틀렸는지 적어서 다시 부탁해 보세요.",q:"내 경력에서 성공보다 더 많이 배운 실패는 무엇인가요?"},
+{d:"2027-04-04",s:"2교",w:"함께 쓰는 분의 글을 읽고 떠오른 이야기",n:"12강",t:"좋은 평가를 설계하는 방법",y:"_iVIugwpiUI",len:"1:21:11",
+ g:"벤치마크는 AI의 실력을 재는 시험입니다. 시험 점수가 높아도 실제 일은 못할 수 있는 이유와 좋은 시험의 조건을 배웁니다.",
+ seg:[["27:25","31:15","시험이 중요한 이유와 한계"],["1:10:42","1:21:11","좋은 시험의 조건"]],
+ a:"6강에서 한 일을 고슴도치와 다시 해 보세요. 5강의 기준으로 2월 결과와 비교하고, 부족한 기준을 고치세요.",q:"점수로 나타내기 어려운 내 일의 가치를 다른 사람에게 어떻게 설명하시나요?"},
+{d:"2027-04-11",s:"최종교",w:"AI와 일하면서 달라진 것",n:"대담",t:"앤드루 응과 나누는 AI 에이전트 이야기",y:"aDHf1r6ZZRA",len:"1:10:51",
+ g:"세계적인 AI 교육자 앤드루 응의 대담입니다. 사람이 더 잘하는 일과 AI 시대의 배움을 이야기합니다. 다른 부분에는 개발 이야기가 많아 먼저 볼 구간부터 보시기를 권합니다.",
+ seg:[["14:21","28:34","사람의 판단과 배움"],["1:07:47","1:10:51","AI와 교육"]],
+ a:"이번 주에 내린 판단 가운데 정답이 없었던 일을 하나 적고, AI의 의견과 비교하세요.",q:"AI에게 맡기지 않고 직접 배우고 싶은 것은 무엇인가요?"},
+{d:"2027-04-18",s:"4월 글 나눔",w:"",n:"13강",t:"AI에게 평가를 맡겨도 될까",y:"J61-q-mk9y0",len:"1:20:02",
+ g:"AI 심사위원은 먼저 본 답이나 긴 답에 더 높은 점수를 주기도 합니다. AI의 평가를 믿기 전에 확인할 점을 배웁니다.",
+ seg:[["23:55","30:47","사람의 평가와 AI의 평가"],["1:10:50","1:15:39","AI 심사위원의 편향"]],
+ a:"글 두 편을 AI에게 비교하게 하고, 새 대화창에서 순서를 바꿔 다시 물어보세요.",q:"AI의 평가와 내 평가가 달랐을 때 무엇을 근거로 결정하시나요?"},
+{d:"2027-05-09",s:"서지",w:"책이 나온 뒤 하고 싶은 일",n:"14강",t:"에이전트를 안전하게 쓰는 방법",y:"svGRZtwuUs4",len:"1:17:10",
+ g:"프롬프트 인젝션은 웹페이지나 이메일에 넣은 지시문으로 AI에게 엉뚱한 일을 시키는 공격입니다. AI가 내 지시와 공격자의 지시를 확실히 구분하지 못해서 권한을 줄이는 일이 중요합니다.",
+ seg:[["1:27","8:13","실제 사고 사례"],["39:58","51:30","프롬프트 인젝션"]],
+ a:"AI에게 「지금 볼 수 있는 내 자료와 할 수 있는 일을 알려 줘」라고 물어보세요. 설정의 연결 목록과 비교해 권한 목록을 한 장으로 정리하세요.",q:"AI가 묻지 않고 해도 되는 일과 꼭 물어야 하는 일을 어떤 기준으로 나누시나요?"},
+{d:"2027-05-16",s:"출간 준비",w:"여섯 달 전의 나에게",n:"15강",t:"클로드 코드 같은 코딩 에이전트의 원리",y:"kx6314HoVPI",len:"1:22:31",
+ g:"같은 AI 모델도 어떤 프로그램 안에서 일하느냐에 따라 결과가 달라집니다. 모델에 도구를 연결하고 작업을 관리하는 프로그램을 하네스라고 부릅니다. 클로드 코드가 하네스이고, 고슴도치는 클로드 코드를 내 일에 맞춘 것입니다.",
+ seg:[["43:20","49:13","하네스가 중요한 이유"],["1:16:21","1:18:31","코드로 만들 수 있는 것들"]],
+ a:"고슴도치에게 내 일에 필요한 작은 도구 하나를 만들어 달라고 해 보세요.",q:"AI와 일하는 방식을 바꾸면서 내 일은 어떻게 달라졌나요?"},
+{d:"2027-05-23",s:"종강, 5월 글 나눔",w:"",n:"16강",t:"먼저 움직이는 AI",y:"qGPH0rxoBwE",len:"1:02:10",
+ g:"부탁하기 전에 먼저 돕는 AI를 다룹니다. 언제 나서고 언제 기다려야 하는지, 편리함을 위해 어디까지 보여 줄지 생각하게 하는 마지막 강의입니다.",
+ seg:[["0:05","5:24","먼저 움직이는 AI란"],["44:07","46:05","나설 때와 기다릴 때"],["53:49","58:34","신뢰와 사생활"]],
+ a:"AI가 먼저 해 주면 좋을 일과 부탁할 때만 해야 할 일을 나눠 적으세요.",q:"앞으로 AI와 어떻게 일하고 싶으신가요?"}
+];
+const STEP={"도메인":"내 전문 분야 정하기","진단":"경력에서 사례 찾기","구조":"기획서와 목차","첫 장":"가장 쓰고 싶은 글","라인":"관점이 드러나는 문장","초고":"원고 끝까지 쓰기","1교":"원고 처음 고치기","브랜드 키트":"나를 소개하는 글","2교":"함께 읽고 고치기","최종교":"문장과 표기 맞추기","서지":"책 정보 등록","출간 준비":"책 나올 준비"};
+const $=i=>document.getElementById(i),KEY="compostela2-study";
+let st={},ok=true;
+try{st=JSON.parse(localStorage.getItem(KEY))||{};localStorage.setItem(KEY,JSON.stringify(st))}catch(e){ok=false}
+if(!ok)$("save").textContent="이 브라우저에서는 체크한 내용이 저장되지 않습니다. 크롬이나 사파리에서 열어 주세요.";
+const sec=t=>t.split(":").reduce((a,b)=>a*60+ +b,0),yt=(y,t)=>`https://www.youtube.com/watch?v=${y}${t?`&t=${sec(t)}s`:""}`;
+const mins=w=>Math.round(w.seg.reduce((a,s)=>a+sec(s[1])-sec(s[0]),0)/60);
+const md=w=>w.d.split("-").slice(1).map(Number),ko=w=>`${md(w)[0]}월 ${md(w)[1]}일`;
+const isFin=w=>!w.w,piece=w=>isFin(w)?`${md(w)[0]}월 글 한 편 마무리`:w.w;
+const kind=(w,i)=>isFin(w)?"이달의 글 한 편":`500자 습작 ${i%3+1}`;
+// 한국 시간 기준 오늘. 모임 날까지는 그 모임이 「다음 모임」이다.
+const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const ni=W.findIndex(w=>w.d>=today),now=W[ni];
+function panel(){
+ if(!now){$("today").innerHTML=`<div><h2>여섯 달을 마쳤습니다</h2></div><div class="todo"><div><div class="k">마지막 강의</div><div class="v">${W[17].n}. ${W[17].t}</div><a class="btn" href="${yt(W[17].y,W[17].seg[0][0])}" target="_blank" rel="noopener">강의 보기</a></div></div>`;return}
+ const n=Math.round((new Date(now.d)-new Date(today))/864e5),p=W[ni-1];
+ $("today").innerHTML=`<div><h2>다음 모임까지</h2><div class="dday">${n?"D-"+n:"오늘"}</div><div class="when">${ko(now)} 일요일 밤 9시<br>${STEP[now.s]?`책 만들기 단계: ${now.s} (${STEP[now.s]})`:now.s}</div></div><div class="todo"><div><div class="k">써 올 글, ${kind(now,ni)}</div><div class="v">${piece(now)}</div><div class="k" style="margin-top:6px">올리는 곳과 마감 시각은 카톡방 공지를 봐 주세요.</div></div><div>${p?`<div class="k">보고 올 강의, 먼저 볼 구간 약 ${mins(p)}분</div><div class="v">${p.n}. ${p.t}</div><a class="btn" href="#w${ni-1}" data-open="${ni-1}">공부 안내 열기</a>`:`<div class="k">강의</div><div class="v">첫 모임을 마친 뒤 1강부터 시작합니다</div>`}</div></div>`}
+const ck=(k,l)=>`<input type="checkbox" data-k="${k}" aria-label="${l}"${st[k]?" checked":""}>`;
+const row=(w,i)=>`<article class="w${i===ni?" now":""}" id="w${i}"><div class="wh"><span class="d">${md(w).join("/")}</span><span class="s">${w.s}${STEP[w.s]?`<small>${STEP[w.s]}</small>`:""}</span><label class="c">${ck("m"+i,ko(w)+" 모임 참석")}<span>모임 참석</span></label></div><div class="two"><label class="c">${ck("w"+i,kind(w,i)+" "+piece(w))}<span><span class="k">모임에 가져올 글, ${kind(w,i)}</span><span class="v">${isFin(w)?"습작 두 편 중 하나를 골라 마무리":w.w}</span></span></label><div><label class="c">${ck("l"+i,w.n+" "+w.t)}<span><span class="k">${i===17?"종강 뒤에 볼 강의":ko(W[i+1])+"까지 볼 강의"}, 먼저 볼 구간 약 ${mins(w)}분</span><span class="v">${w.n}. ${w.t}</span></span></label><details${i===(ni>0?ni-1:ni)?" open":""}><summary><span class="o">공부 안내 보기</span><span class="x">공부 안내 닫기</span></summary><div class="g"><div><h4>배우는 것</h4>${w.g}</div><div><h4>먼저 볼 구간</h4><div class="seg">${w.seg.map(s=>`<a href="${yt(w.y,s[0])}" target="_blank" rel="noopener">${s[2]} ${s[0]}~${s[1]}</a>`).join("")}</div></div><div><h4>해 보기</h4>${w.a}</div><div><h4>${i===17?"생각해 볼 질문":"다음 모임에서 나눌 질문"}</h4>${w.q}</div><a class="full-l" href="${yt(w.y)}" target="_blank" rel="noopener">강의 전체 보기 (${w.len})</a></div></details></div></div></article>`;
+$("t").innerHTML=[0,3,6,9,12,15].map(a=>`<section class="month" data-a="${a}"><div class="m"><div><b>${md(W[a])[0]}</b><span>월</span></div><p>습작 두 번,<br>글 한 편</p><span class="fin">이달 완주</span></div><div>${W.slice(a,a+3).map((w,j)=>row(w,a+j)).join("")}</div></section>`).join("");
+$("dots").innerHTML=W.map((w,i)=>`<li class="${i===ni?"now":""}"><a href="#w${i}" aria-label="${ko(w)} ${w.s}"></a></li>`).join("");
+function draw(){
+ for(const [k,id] of [["m","nm"],["w","nw"],["l","nl"]])$(id).textContent=W.filter((_,i)=>st[k+i]).length;
+ const c=W.map((_,i)=>["m","w","l"].filter(k=>st[k+i]).length);
+ document.querySelectorAll("#dots a").forEach((a,i)=>a.style.setProperty("--f",c[i]/3*100+"%"));
+ document.querySelectorAll(".month").forEach(m=>{const a=+m.dataset.a;m.classList.toggle("full",c[a]+c[a+1]+c[a+2]===9)})}
+$("t").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(x){}draw()});
+$("today").addEventListener("click",e=>{const i=e.target.dataset.open;if(i!=null)document.querySelector(`#w${i} details`).open=true});
+panel();draw();
+</script>
+</body>
+</html>
