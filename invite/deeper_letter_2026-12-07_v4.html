@@ -73,6 +73,19 @@ b,strong{font-weight:700}
 .box h3{margin-top:10px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.4}
 .box p{margin-top:.9em;font-size:16px;line-height:1.85;color:var(--body)}
 .box .note{font-size:14px;color:var(--mute)}
+.past{margin-top:34px;border-top:1px solid var(--ink);padding-top:18px}
+.past__h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.past__h b{font-size:17px;font-weight:700}
+.past__h span{font-family:var(--en);font-size:11px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.past ol{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.past li{border:1px solid var(--line);background:var(--bg);padding:14px 16px 12px;display:flex;flex-direction:column;gap:4px;transition:border-color .25s}
+.past li:hover{border-color:var(--ink)}
+.past .d{font-family:var(--en);font-size:11px;letter-spacing:.12em;color:var(--mute)}
+.past .t{font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.past .l{display:flex;gap:14px;margin-top:6px;font-size:13px}
+.past .l a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.past .l a:hover{border-color:var(--ink)}
+.past li.ody{background:var(--soft)}
 .box ul.dots{margin-top:14px}
 .box ul.dots li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.8;color:var(--body)}
 .box ul.dots li+li{margin-top:6px}
@@ -797,21 +810,23 @@ body{overflow-x:clip}
       <a class="cta" href="https://clbookslower.github.io/deeper-reading/odyssey_2026-12-14.html" target="_blank" rel="noopener">트리비움 안내 펼치기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <p class="note">디퍼님 누구나 · 들어오는 링크는 모임 날 카톡방에 올립니다 · 제11권부터 처음 오시는 분도 함께 읽습니다</p>
-    <p class="box__k" style="margin-top:28px">Deeper Reading · 지난 자리</p>
-    <ul class="dots">
-      <li>9월 5일 · 『마침내 특이점이 시작된다』 — <a href="https://clbookslower.github.io/deeper-reading/singularity_2026-09-05.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/singularity_voices_2026-09-05.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>9월 6일 · 『오뒷세이아』 제1·2권 — <a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-09-06.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-09-06.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>9월 19일 · 『생각하는 기계』 — <a href="https://clbookslower.github.io/deeper-reading/thinking_machine_2026-09-19.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/thinking_machine_voices_2026-09-19.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>9월 20일 · 『오뒷세이아』 제3·4권 — <a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-09-20.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-09-20.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 7일 · 『스케일링 시대』 — <a href="https://clbookslower.github.io/deeper-reading/scaling_era_2026-10-07.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/scaling_era_voices_2026-10-07.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 11일 · 『오뒷세이아』 제5·6권 — <a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-10-11.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-10-11.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 14일 · 기계가 언어를 사용한다는 것 — <a href="https://clbookslower.github.io/deeper-reading/communicative_ai_2026-10-14.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/communicative_ai_voices_2026-10-14.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 21일 · 『지능 파산』 — <a href="https://clbookslower.github.io/deeper-reading/intelligence_bankruptcy_2026-10-21.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/intelligence_bankruptcy_voices_2026-10-21.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 25일 · 『오뒷세이아』 제7·8권 — <a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-10-25.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-10-25.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-      <li>10월 28일 · 『시대예보: 수고인류의 시간』 — <a href="https://clbookslower.github.io/deeper-reading/sugo_humanity_2026-10-28.html" target="_blank" rel="noopener">트리비움 안내</a></li>
-      <li>11월 16일 · 『듀얼 브레인』 — <a href="https://clbookslower.github.io/deeper-reading/dual_brain_2026-11-16.html" target="_blank" rel="noopener">트리비움 안내</a></li>
-      <li>11월 30일 · 『오뒷세이아』 제9·10권 — <a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-11-30.html" target="_blank" rel="noopener">트리비움 안내</a> · <a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-11-30.html" target="_blank" rel="noopener">현장의 목소리</a></li>
-    </ul>
+    <div class="past">
+      <p class="past__h"><b>지난 디퍼리딩 다시 펼치기</b><span>12 Readings</span></p>
+      <ol>
+      <li><span class="d">2026 · 09.05</span><span class="t">『마침내 특이점이 시작된다』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/singularity_2026-09-05.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/singularity_voices_2026-09-05.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li class="ody"><span class="d">2026 · 09.06</span><span class="t">『오뒷세이아』 제1·2권</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-09-06.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-09-06.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li><span class="d">2026 · 09.19</span><span class="t">『생각하는 기계』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/thinking_machine_2026-09-19.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/thinking_machine_voices_2026-09-19.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li class="ody"><span class="d">2026 · 09.20</span><span class="t">『오뒷세이아』 제3·4권</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-09-20.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-09-20.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li><span class="d">2026 · 10.07</span><span class="t">『스케일링 시대』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/scaling_era_2026-10-07.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/scaling_era_voices_2026-10-07.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li class="ody"><span class="d">2026 · 10.11</span><span class="t">『오뒷세이아』 제5·6권</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-10-11.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-10-11.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li><span class="d">2026 · 10.14</span><span class="t">기계가 언어를 사용한다는 것</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/communicative_ai_2026-10-14.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/communicative_ai_voices_2026-10-14.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li><span class="d">2026 · 10.21</span><span class="t">『지능 파산』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/intelligence_bankruptcy_2026-10-21.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/intelligence_bankruptcy_voices_2026-10-21.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li class="ody"><span class="d">2026 · 10.25</span><span class="t">『오뒷세이아』 제7·8권</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-10-25.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-10-25.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      <li><span class="d">2026 · 10.28</span><span class="t">『시대예보: 수고인류의 시간』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/sugo_humanity_2026-10-28.html" target="_blank" rel="noopener">트리비움 안내</a></span></li>
+      <li><span class="d">2026 · 11.16</span><span class="t">『듀얼 브레인』</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/dual_brain_2026-11-16.html" target="_blank" rel="noopener">트리비움 안내</a></span></li>
+      <li class="ody"><span class="d">2026 · 11.30</span><span class="t">『오뒷세이아』 제9·10권</span><span class="l"><a href="https://clbookslower.github.io/deeper-reading/odyssey_2026-11-30.html" target="_blank" rel="noopener">트리비움 안내</a><a href="https://clbookslower.github.io/deeper-reading/odyssey_voices_2026-11-30.html" target="_blank" rel="noopener">현장의 목소리</a></span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
