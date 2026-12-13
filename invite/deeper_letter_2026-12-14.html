@@ -445,12 +445,9 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion: reduce){.dash__pane .to,.meter i,.rest__bar span{transition:none}}
 </style>
 <style>
-.plate__frame{position:relative;overflow:hidden}
-.plate__frame img.breathe{transform-origin:46% 18%;animation:heroBreathe 22s ease-in-out infinite alternate}
-@keyframes heroBreathe{from{transform:scale(1)}to{transform:scale(1.09) translateY(1.2%)}}
-.plate__frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 46% 20%,rgba(255,255,255,.9) 0,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 34%);animation:sunglow 6s ease-in-out infinite alternate}
-@keyframes sunglow{from{opacity:.15}to{opacity:.85}}
-@media (prefers-reduced-motion: reduce){.plate__frame img.breathe,.plate__frame::after{animation:none}}
+.plate img,.art img{filter:none!important}
+.essay blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:2px solid var(--ink);color:var(--ink);font-size:inherit;line-height:1.95}
+.essay blockquote .src{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
 </style>
 <style>
 /* 발췌 */
@@ -467,6 +464,7 @@ body{overflow-x:clip}
 .door3d__ov b{display:block;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.03em;font-weight:700}
 .door3d__ov span{font-family:var(--en);font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
 .door3d__hint{position:absolute;right:14px;top:12px;color:#fff;opacity:.55;font-size:12px;pointer-events:none}
+@media(max-width:600px){.door3d__stage{aspect-ratio:4/5}.door3d .comic__head span{display:none}.door3d__ov{padding:14px 16px}}
 .door3d__fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#fff}
 /* 빈자리 카드 */
 .vc{margin:0}
@@ -514,14 +512,14 @@ body{overflow-x:clip}
     <h1><span class="w">지금이</span> <span class="w">아니면</span> <span class="w">언제?</span></h1>
     <p class="en">If not now, when?</p>
     <p class="lead"><span>안녕하세요, 디퍼님.</span><span>12월 둘째 월요일 아침이에요.</span></p>
-    <p class="lead2">아직 해가 다 오르지 않은 월요일 아침에 이 글을 씁니다. 이런 시간에는 날짜가 잘 느껴지지 않습니다. 오늘이 12월의 둘째 월요일이라는 것도, 한 해가 저물어 간다는 것도 다른 사람의 달력에 적힌 일처럼 조금 멀게 들립니다.</p>
-    <p class="lead2">새해는 1월 1일에 온다고 우리는 배웠습니다. 그런데 저는 올해의 새해를 조금 일찍, 12월 안에서 먼저 맞이해 보려 합니다. 새 마음이 찾아오는 날을 달력이 정해 주지는 않으니까요. 어느 아침 오래 닫아 두었던 창 하나를 여는 손이 있다면, 그날이 그 사람의 새해일 것입니다.</p>
-    <p class="lead2">지난 한 주에는 끝과 시작이 겹쳐 있었습니다. 콤포스텔라 1기 별지기님들은 땅끝 피스테라에서 길을 마쳤습니다. 어젯밤에는 2기 별지기님들이 첫 밤을 열었습니다. 오래 걸어온 신발 끈을 푸는 손과 같은 자리에서 끈을 고쳐 매는 손. 오늘 아침 제 안에는 그 두 손이 나란히 놓여 있습니다.</p>
-    <p class="lead2">그래서 오늘은 한 사람의 소설 제목을 빌려 디퍼님께 묻고 싶습니다. 프리모 레비가 소설 제목으로 가져간, 2천 년 된 물음입니다. 지금이 아니면, 언제?</p>
+    <p class="lead2">해 뜨기 전에 이 글을 쓴다. 창밖이 아직 어둡다. 12월 둘째 월요일이라는 것도, 올해가 얼마 안 남았다는 것도 잘 실감이 나지 않는다.</p>
+    <p class="lead2">새해는 1월 1일에 온다고 배웠다. 올해는 조금 당겨서 12월 안에 새해를 맞아 보려 한다. 마음을 새로 먹는 날까지 달력이 정해 주지는 않으니까.</p>
+    <p class="lead2">지난주에는 끝과 시작이 같이 있었다. 콤포스텔라 1기 별지기님들은 땅끝 피스테라에서 길을 마쳤다. 어젯밤에는 2기 별지기님들이 첫 모임을 열었다. 한쪽은 신발 끈을 풀고, 한쪽은 끈을 맸다.</p>
+    <p class="lead2">그래서 오늘은 물음 하나를 빌려 온다. 2천 년 된 물음이다. 프리모 레비가 소설 제목으로 썼다. 지금이 아니면, 언제?</p>
   </div>
   <figure class="plate">
-    <div class="plate__frame"><img src="letter-2026-12-14/abstract-02h.jpg" class="breathe" alt="나무 한 그루의 검은 가지 사이로 해가 터지고, 흰 빛줄기가 하늘을 씻어 내리는 그림" fetchpriority="high"></div>
-    <figcaption class="cap"><span>찰스 버치필드, 「나무 사이로 비치는 해」 · 1917년 · 수채</span><i>The Cleveland Museum of Art · CC0</i></figcaption>
+    <div class="plate__frame"><img src="letter-2026-12-14/matisse-window.jpg" alt="활짝 열린 창 너머로 분홍 바다와 돛단배가 보이고, 창턱에 붉은 화분이 놓인 그림" fetchpriority="high"></div>
+    <figcaption class="cap"><span>앙리 마티스, 「열린 창, 콜리우르」 · 1905년 · 캔버스에 유채</span><i>워싱턴 국립미술관 · 퍼블릭 도메인</i></figcaption>
   </figure>
 </header>
 
@@ -532,11 +530,10 @@ body{overflow-x:clip}
     <li><a href="#c3"><span>03</span>나의 라이브러리를 짓는 다섯 걸음</a></li>
     <li><a href="#c4"><span>04</span>빈자리를 남기는 AI</a></li>
     <li><a href="#prompt"><span>05</span>따라 해 볼 프롬프트</a></li>
-    <li><a href="#vcard"><span>06</span>나의 빈자리 카드</a></li>
-    <li><a href="#reply"><span>07</span>마음 나누기</a></li>
-    <li><a href="#reading"><span>08</span>오늘 밤 디퍼리딩</a></li>
-    <li><a href="#books"><span>09</span>이번 주의 책 · AI 신간 둘</a></li>
-    <li><a href="#news"><span>10</span>모닝페이지 · 콤포스텔라 소식</a></li>
+    <li><a href="#reply"><span>06</span>마음 나누기</a></li>
+    <li><a href="#reading"><span>07</span>오늘 밤 디퍼리딩</a></li>
+    <li><a href="#books"><span>08</span>이번 주의 책 · AI 신간 둘</a></li>
+    <li><a href="#news"><span>09</span>모닝페이지 · 콤포스텔라 소식</a></li>
   </ol>
 </nav>
 
@@ -548,29 +545,26 @@ body{overflow-x:clip}
   <p class="part__k" style="margin-top:14px">Ⅰ · If Not Now, When?</p>
   <h2>지금이 아니면 언제</h2>
 
-  <p>2천 년 전, 랍비 힐렐은 세 줄의 물음을 남겼습니다.</p>
-  <div class="quote-han rv">
-    <p>내가 나를 위하지 않으면 누가 나를 위할까.<br>내가 나만을 위한다면 나는 무엇일까.<br>그리고 지금이 아니면, 언제일까.</p>
-    <span class="src">힐렐 · 『피르케이 아보트』 1장 14절</span>
-  </div>
-  <p>이 세 줄은 옛 가르침을 모은 책에 실려 오늘까지 건너왔습니다. 2천 년 동안 많은 사람이 이 물음을 읽고 외우고 서로에게 건넸습니다. 20세기의 한 작가는 마지막 줄을 소설 제목으로 가져갔습니다. 아우슈비츠에서 살아 돌아온 프리모 레비입니다.</p>
+  <p>2천 년 전 랍비 힐렐이 남긴 말이다.</p>
+  <blockquote>내가 나를 위하지 않으면 누가 나를 위할까.<br>내가 나만을 위한다면 나는 무엇일까.<br>그리고 지금이 아니면, 언제일까.<span class="src">힐렐 · 『피르케이 아보트』 1장 14절</span></blockquote>
+  <p>옛 랍비들의 말을 모은 책 『피르케이 아보트』에 실려 있다. 사람들은 이 세 줄을 2천 년 동안 외우고 서로에게 들려주었다. 20세기에 한 작가가 마지막 줄을 소설 제목으로 썼다. 아우슈비츠에서 살아 돌아온 프리모 레비다.</p>
 
-  <p class="gap">레비 이야기로 가기 전에 제 이야기를 조금 해야겠습니다. 저는 불가능을 배우며 자랐습니다. 디퍼님들 가운데에도 그런 분이 적지 않을 거예요.</p>
-  <p>그건 현실적이지 않다는 말, 먹고사는 일부터 챙기라는 말, 네 몫을 다하라는 말, 나중에 하라는 말, 지금은 때가 아니라는 말. 집에서도 학교에서도, 그리고 일터에서도 비슷한 말들을 들었습니다. 그 말들은 대개 사랑에서 나왔습니다. 그래서 더 오래 몸에 남았습니다. 어느 때부터인가 저는 꿈을 꾸기 전에 계산부터 하는 사람이 되어 있었습니다. 상상이 있던 자리에 책임이 들어와 앉았습니다. 생존과 모자람의 감각이 그 곁을 지켰습니다. 그것들이 저를 지켜 준 것도 사실입니다. 다만 그사이 무엇을 내려놓았는지는 오래 돌아보지 못했습니다.</p>
+  <p class="gap">레비 이야기를 하기 전에 내 이야기를 먼저 해야겠다. 나는 불가능을 배우며 자랐다. 디퍼님들 가운데에도 그런 분이 꽤 있을 것이다.</p>
+  <p>그건 현실적이지 않다. 먹고사는 일부터 챙겨라. 네 몫부터 해라. 나중에 해라. 지금은 때가 아니다. 집에서도 학교에서도 일터에서도 들은 말이다. 대개 나를 아끼는 사람들이 한 말이었다. 그래서 더 오래 남았다. 언제부턴가 나는 꿈을 꾸기 전에 계산부터 했다. 하고 싶은 것보다 해야 할 것을 먼저 셌다. 그 계산이 나를 먹여 살린 것도 맞다. 그동안 무엇을 내려놓았는지는 따져 보지 않았다.</p>
 
-  <p class="gap">레비의 첫 책 『이것이 인간인가』에는 제 마음에 오래 남아 있는 사람이 한 명 나옵니다. 레비가 수용소에서 만난 슈타인라우프라는 나이 든 수감자입니다. 그는 비누도 없이 더러운 물에 목과 어깨를 씻었습니다. 그것을 지켜보던 젊은 레비에게 그가 건넨 말을 레비는 책에 옮겨 두었습니다. 이곳은 우리를 짐승으로 만들려는 곳이니 짐승이 되지 않으려면 씻어야 한다는 말. 씻는 몸짓으로 아직 살아 있음을, 이곳에 동의하지 않음을 지킨다는 말이었습니다.</p>
-  <figure class="art tall side rv"><div class="im"><img src="letter-2026-12-14/abstract-01.jpg" alt="둥근 빛 하나에서 굽은 띠와 면들이 계단처럼 퍼져 내려오는 추상화" loading="lazy"></div><figcaption><b>오토 프로인틀리히, 「구성」</b> · 1924년 · 파스텔 · 클리블랜드 미술관 · CC0</figcaption></figure>
-  <p>이 장면을 떠올릴 때마다 저는 그 물을 생각합니다. 아주 적었을 물, 어쩌면 마시는 데 먼저 써야 했을 물. 그 적은 물이 한 사람의 얼굴을 지켰습니다. 내일이 어떻게 될지 아무도 모르던 곳에서, 그는 오늘의 얼굴을 씻었습니다.</p>
-  <p>그래서 힐렐의 마지막 물음은 제게 재촉으로 들리지 않습니다. 지금이 아니면 언제, 우리는 자유로울 수 있을까. 저는 이 물음을 저 자신에게 먼저 건네 봅니다.</p>
+  <p class="gap">레비의 첫 책 『이것이 인간인가』에 잊히지 않는 사람이 하나 나온다. 수용소에서 만난 나이 든 수감자 슈타인라우프. 그는 비누도 없이 더러운 물로 목과 어깨를 씻었다. 젊은 레비가 그걸 보고 있자 그가 말했다. 여기는 우리를 짐승으로 만들려는 곳이다. 짐승이 되지 않으려면 씻어야 한다. 씻는 것으로 아직 살아 있다는 것을, 이곳에 동의하지 않는다는 것을 지킨다고.</p>
+  <figure class="art tall side rv"><div class="im"><img src="letter-2026-12-14/matisse-blue.jpg" alt="푸른 창가 탁자 위에 꽃병과 작은 물건들이 놓이고 창밖에 둥근 나무가 보이는 그림" loading="lazy"></div><figcaption><b>앙리 마티스, 「푸른 창」</b> · 1913년 · 캔버스에 유채 · 뉴욕 현대미술관</figcaption></figure>
+  <p>이 대목을 읽을 때마다 그 물이 생각난다. 얼마 안 됐을 물. 마시는 데 먼저 써야 했을지도 모르는 물. 그 물로 그는 얼굴을 씻었다. 내일 어떻게 될지 모르는 곳에서, 오늘 씻었다.</p>
+  <p>그래서 힐렐의 마지막 줄이 나한테는 재촉으로 들리지 않는다. 지금이 아니면 언제 자유로울 수 있을까. 남에게 묻기 전에 나한테 먼저 묻는다.</p>
 
-  <p class="gap">AI를 쓰면서 저는 제 안의 오래된 습관을 자주 봅니다. 시키는 일만 시키는 손, 고쳐 달라고만 하는 손, 돌아온 답을 그대로 받아 적는 손. 불가능을 배운 손은 새 연장을 쥐고도 같은 몸짓을 되풀이했습니다. 그렇게 쓰는 동안 AI는 편리해졌습니다. 저는 조금씩 기대는 사람이 되어 갔습니다.</p>
-  <p>그러다 이런 생각에 닿았습니다. AI는 불가능을 배운 적이 없습니다. 가능만 배웠습니다. 안 된다는 말을 듣고 자란 쪽은 언제나 우리였습니다. 그렇다면 이 연장이 가장 멀리 가는 때는, 그것을 쥔 사람이 가장 사람다운 자리에 서 있을 때일지도 모릅니다. 진리를 묻는 마음, 자유를 바라는 마음, 오래 아껴 온 사랑하는 마음 같은 자리요. 저는 그 보드라운 것들이 AI와 함께 지켜지기를 바랍니다. 시스템을 사람답게 쓰는 한 시스템은 우리를 가질 수 없다고 믿습니다.</p>
-  <p>오늘 레터는 그 믿음을 따라 걸은 한 주의 기록입니다. 한 편의 강연에서 출발해 나만의 라이브러리를 짓는 다섯 걸음을 지나, 세 권의 책이 가리키는 빈자리까지 가 보려 합니다.</p>
+  <p class="gap">AI를 쓰면서 내 오래된 버릇을 자주 본다. 시키는 일만 시킨다. 고쳐 달라고만 한다. 돌아온 답을 그대로 옮겨 적는다. 새 도구를 쥐고도 하던 대로 한다. 그렇게 쓰는 동안 AI는 편해졌다. 나는 조금씩 기대게 되었다.</p>
+  <p>그러다 생각했다. AI는 불가능을 배운 적이 없다. 가능만 배웠다. 안 된다는 말을 듣고 자란 건 우리 쪽이다. 그렇다면 이 도구가 가장 멀리 가는 때는 쥔 사람이 가장 사람다울 때일지도 모른다. 진짜를 알고 싶은 마음, 자유롭고 싶은 마음, 누군가를 아끼는 마음. 그런 마음이 AI와 같이 지켜지면 좋겠다. 사람답게 쓰는 한 시스템이 우리를 가질 수는 없다고 나는 믿는다.</p>
+  <p>이번 레터는 그 믿음을 붙들고 지낸 한 주의 기록이다. 강연 하나를 듣고, 나만의 라이브러리를 짓는 다섯 걸음을 적고, 책 세 권을 읽었다.</p>
   <figure class="door3d rv" id="door3d">
-    <div class="comic__head"><b>Web 3D · 열리는 문</b><span>The Open Door · drag to look</span></div>
+    <div class="comic__head"><b>Web 3D · 열리는 문</b><span>The Open Door · tap to open</span></div>
     <div class="door3d__stage" id="door3d-stage" role="img" aria-label="어둠 속에 문 하나가 천천히 열리고, 문틈으로 흰 빛과 빛가루가 쏟아져 나오는 3D 장면">
       <div class="door3d__ov"><span>If not now, when?</span><b>지금이 아니면, 언제?</b></div>
-      <div class="door3d__hint">끌어서 둘러보기</div>
+      <div class="door3d__hint">눌러서 문 열기</div>
       <div class="door3d__fallback">지금이 아니면, 언제?</div>
     </div>
   </figure>
@@ -581,8 +575,8 @@ body{overflow-x:clip}
   <div class="rule"></div>
   <p class="part__k" style="margin-top:14px">Ⅱ · Five Ways to Ask</p>
   <h2>「고쳐 줘」 대신</h2>
-  <p>이번 레터를 준비하며 한 영상을 오래 들여다보았습니다. 「클로드 개발 리드는 클로드에게 '고쳐 줘'라고 하지 않는다」는 제목의 해설 영상이었어요. 영상이 다루는 강연의 주인은 펠릭스 리제버그입니다. 앤스로픽에서 클로드 코드와 코워크, 지금의 클로드 챗을 만든 팀을 이끄는 사람이에요. 지난 11월 영상으로 공개된 헬싱키 슬러시 강연의 제목은 「더 큰 꿈을 꾸라(Be More Ambitious)」였습니다. 해설 영상은 그 강연에서 다섯 가지를 추려 냈습니다.</p>
-  <p>보는 내내 그 다섯 가지가 기술보다 태도에 가깝다고 느꼈습니다. 불가능을 배운 손이 다시 배워야 할 태도요. 아래 표에 다섯 가지를 펼쳐 두었습니다. 왼쪽은 제가 늘 하던 말입니다. 오른쪽은 다시 배우고 싶은 말입니다.</p>
+  <p>이번 주에 영상 하나를 세 번 봤다. 「클로드 개발 리드는 클로드에게 '고쳐 줘'라고 하지 않는다」라는 해설 영상이다. 강연한 사람은 펠릭스 리제버그. 앤스로픽에서 클로드 코드와 코워크, 지금의 클로드 챗을 만든 팀을 이끈다. 11월에 공개된 헬싱키 슬러시 강연이다. 제목은 「더 큰 꿈을 꾸라(Be More Ambitious)」. 해설 영상은 그 강연에서 다섯 가지를 골랐다.</p>
+  <p>다섯 가지 모두 기술 이야기라기보다 태도 이야기였다. 아래 표에 펼쳐 둔다. 왼쪽은 내가 늘 하던 말, 오른쪽은 새로 배우고 싶은 말이다.</p>
 </section>
 
 <div class="dash rv" id="dash5" role="region" aria-label="AI에게 맡기는 다섯 가지 태도">
@@ -605,23 +599,23 @@ body{overflow-x:clip}
 </div>
 
 <section class="col part essay">
-  <p class="gap">해설 영상을 보고 나서 28분짜리 원본 강연을 처음부터 끝까지 들었습니다. 해설이 고른 다섯 가지는 편집자가 새로 묶은 것입니다. 펠릭스 자신은 높이와 깊이와 넓이라는 몇 개의 차원으로 이야기를 짰더군요. 원본을 들으며 제게 남은 것을 네 가지로 적어 둡니다.</p>
+  <p class="gap">해설을 보고 나서 28분짜리 원본 강연을 처음부터 끝까지 들었다. 다섯 가지는 해설 영상을 만든 사람이 묶은 것이었다. 펠릭스는 높이, 깊이, 넓이로 나눠 이야기했다. 원본에서 내게 남은 것을 넷만 적는다.</p>
 
   <h3 class="sub">하나 · 목표 뒤의 목표</h3>
-  <p>펠릭스는 오류 보고를 하나씩 건네며 고쳐 달라고 하던 날들을 이야기합니다. 그러다 「앱이 멈추지 않게 지켜 줘」라고 맡기기 시작했습니다. 그러려고 모델에게 컴퓨터와 모든 오류 기록, 세 가지 운영체제에서 돌려 볼 환경을 내주었습니다. 그는 이 일이 프롬프트 한 줄을 바꾸는 일로 끝나지 않는다고, 오히려 힘든 일이라고 덧붙입니다.</p>
-  <p>저는 이 대목에서 제 레터 작업을 떠올렸습니다. 문장을 다듬어 달라고 하던 손이, 읽는 분이 월요일 아침에 무엇을 느끼면 좋을지를 먼저 적어 건네기 시작했을 때 결과가 달라졌습니다. 그런데 그 한 줄을 적으려면 제가 먼저 오래 생각해야 했습니다. 일을 더 높이 맡길수록 사람은 생각을 덜 하는 게 아니라 더 깊이 하게 된다는 것. 펠릭스가 「힘든 일」이라고 부른 것이 그것이었다고 저는 읽었습니다.</p>
+  <p>펠릭스는 오류 보고를 하나씩 건네며 고쳐 달라고 하던 때를 이야기한다. 그러다 「앱이 멈추지 않게 지켜 줘」라고 맡기기 시작했다. 그러려고 모델에게 컴퓨터 한 대와 오류 기록 전부, 세 가지 운영체제에서 돌려 볼 환경을 내주었다. 프롬프트 한 줄 바꾸는 걸로 끝나는 일이 아니라고, 오히려 힘든 일이라고 그는 덧붙인다.</p>
+  <p>레터를 쓸 때 내가 그랬다. 문장을 다듬어 달라는 말만 하다가, 월요일 아침에 읽는 분이 무엇을 느끼면 좋을지를 먼저 적어 건넸더니 결과가 달라졌다. 그 한 줄을 쓰려면 내가 먼저 생각을 끝내 놓아야 했다. 높이 맡길수록 생각은 줄지 않았다. 더 깊어졌다. 펠릭스가 힘들다고 한 게 이거구나 싶었다.</p>
 
   <h3 class="sub">둘 · 아는 것을 의심하게 하기</h3>
-  <p>해설 영상에는 빠진 대목이 원본에 있습니다. 회사 안에서 다들 사실이라고 믿는 통념들, 예를 들면 고객이 왜 떠나는지에 대한 믿음을 모델에게 증명해 보라고 시켰더니 몇몇은 사실이 아니거나 증명할 수 없었다는 이야기입니다.</p>
-  <p>저에게는 이 대목이 가장 아팠습니다. 불가능을 배우며 자란 사람에게는 「원래 그래」라는 믿음이 많습니다. 우리 동네에선 안 된다, 내 나이엔 늦었다, 이런 책은 안 팔린다. 그 믿음들 가운데 몇 개나 증명된 적이 있었을까요. AI에게 제 믿음을 증명해 달라고 맡겨 보는 일은, 제가 오래 접어 둔 것을 다시 펼쳐 보는 일과 닮아 있었습니다.</p>
+  <p>해설 영상에는 없고 원본에만 있는 대목이 있다. 회사 안에서 다들 사실로 믿는 것들, 이를테면 고객이 왜 떠나는지에 대한 믿음을 모델에게 증명해 보라고 시켰다. 몇몇은 사실이 아니었고 몇몇은 증명할 수 없었다고 한다.</p>
+  <p>이 대목이 제일 아팠다. 불가능을 배우며 자란 사람한테는 「원래 그래」가 많다. 우리 동네에선 안 된다. 내 나이엔 늦었다. 이런 책은 안 팔린다. 그중 몇 개나 증명된 적이 있었나. AI한테 내 믿음을 증명해 보라고 해 보는 건, 접어 둔 종이를 다시 펴 보는 일 같았다.</p>
 
   <h3 class="sub">셋 · 명사를 동사로</h3>
-  <p>넓이를 이야기하며 펠릭스는 작은 요령 하나를 일러 줍니다. 명사를 동사로 바꾸라는 것. 「발표 자료」라고 쓰면 모델은 발표 자료를 만드는 사람들만 불러오지만, 「바쁜 사람을 설득한다」라고 쓰면 이야기꾼과 모션 디자이너까지 불러온다고요. 그날 그의 발표 화면에 흐르던 애니메이션도 그렇게 나왔다고 했습니다.</p>
-  <p>이 요령을 듣고 저는 디퍼에서 쓰는 낱말들을 하나씩 동사로 바꿔 보았습니다. 「레터」는 「월요일 아침에 한 사람 곁에 앉는다」가 되었습니다. 「살롱」은 「서로의 물음을 오래 들어 준다」가 되었습니다. 동사로 바꾸자 제가 하는 일이 조금 넓어졌습니다. 그 넓어진 자리에 어떤 연장이 필요한지도 보였습니다.</p>
+  <p>넓이 이야기를 하며 펠릭스는 요령 하나를 알려 준다. 명사를 동사로 바꾸라는 것. 「발표 자료」라고 쓰면 모델은 발표 자료 만드는 사람들만 불러온다. 「바쁜 사람을 설득한다」라고 쓰면 이야기꾼과 모션 디자이너까지 불러온다. 그날 발표 화면에 흐르던 애니메이션도 그렇게 만들었다고 했다.</p>
+  <p>듣고 나서 디퍼에서 쓰는 낱말을 동사로 바꿔 보았다. 「레터」는 「월요일 아침에 한 사람 곁에 앉는다」. 「살롱」은 「서로의 물음을 끝까지 들어 준다」. 바꾸고 나니 내가 하는 일이 조금 넓어졌다. 무슨 도구가 더 필요한지도 보였다.</p>
 
   <h3 class="sub">넷 · 불가능을 배운 적 없는 손</h3>
-  <p>해설 영상은 한 수학자의 일화로 끝납니다. 조지 댄치그라는 학생이 칠판에 적힌 두 문제를 숙제인 줄 알고 풀어 왔습니다. 알고 보니 오랫동안 아무도 풀지 못한 문제였습니다. 펠릭스는 클로드가 무엇이 불가능하고 무엇이 가능한지 배운 적이 없다고 말합니다. 그리고 원본 강연에서는 이런 이야기도 합니다. 마라톤 두 시간의 벽은 한 사람이 넘자 모두가 넘을 수 있는 것으로 믿게 되었다고.</p>
-  <p>이 레터의 첫 문장, 저는 불가능을 배우며 자랐다는 고백은 이 대목에서 왔습니다. 저는 칠판의 문제를 숙제로 볼 수 없는 사람이었습니다. 문제를 보기 전에 그것이 얼마나 어려운지부터 들었으니까요. 그런데 숙제로 보는 연장이 지금 제 책상 위에 있습니다. 그 연장 곁에서 저도 문제를 조금 다르게 보기 시작했습니다.</p>
+  <p>해설 영상은 수학자 이야기로 끝난다. 조지 댄치그라는 학생이 칠판에 적힌 문제 두 개를 숙제인 줄 알고 풀어 왔다. 오랫동안 아무도 못 푼 문제였다. 펠릭스는 클로드가 무엇이 불가능한지 배운 적이 없다고 말한다. 원본 강연에는 이런 이야기도 있다. 마라톤 두 시간 벽을 한 사람이 넘자, 다들 넘을 수 있다고 믿게 되었다고.</p>
+  <p>이 레터를 불가능을 배우며 자랐다는 말로 시작한 건 이 대목 때문이다. 나는 칠판의 문제를 숙제로 볼 수 없는 사람이었다. 문제를 보기도 전에 얼마나 어려운지부터 들었으니까. 지금 내 책상에는 그걸 숙제로 보는 도구가 있다. 그 옆에서 나도 조금씩 문제를 다르게 본다.</p>
   <p class="note-link"><a href="https://www.youtube.com/watch?v=qMaY2YdrClU" target="_blank" rel="noopener">해설 영상 보기 ↗</a>&nbsp;&nbsp;<a href="https://www.youtube.com/watch?v=ig6qrUzLd1c" target="_blank" rel="noopener">펠릭스의 강연 원본 ↗</a></p>
 </section>
 
@@ -630,13 +624,13 @@ body{overflow-x:clip}
   <div class="rule"></div>
   <p class="part__k" style="margin-top:14px">Ⅲ · Five Steps to a Library</p>
   <h2>나의 라이브러리를 짓는 다섯 걸음</h2>
-  <p>일이 버거운 날이면 저는 제 의지를 먼저 탓했습니다. 더 부지런하지 못해서, 더 꼼꼼하지 못해서. 그런데 들여다볼수록 어긋난 곳은 의지보다 기억이었습니다. 지난달에 잘 풀린 방법을 이번 달에 또 처음부터 찾고 있었습니다. 지난주에 걸려 넘어진 자리에서 이번 주에 또 넘어졌습니다. 일은 했는데 남은 것이 없었습니다.</p>
-  <p>이번 레터를 준비하며 논문들을 찾아 읽다가, 지난해 가을부터 AI 연구자들이 같은 문제를 붙들고 있다는 것을 알았습니다. 에이전트가 일할수록 똑똑해지려면 모델을 다시 가르치는 것보다, 일하며 배운 것을 꺼내 쓸 수 있는 꼴로 쌓아 두는 편이 낫다는 연구들입니다. 스탠퍼드 연구진은 그것을 「자라는 플레이북」이라 불렀고(ACE, 2025), 구글 연구진은 성공한 일과 실패한 일 모두에서 전략을 추려 「추론의 은행」에 넣었습니다(ReasoningBank, 2025). 앤스로픽은 일하는 방법을 폴더 하나에 담아 필요할 때만 꺼내 읽게 하고 그것을 스킬이라 부릅니다(Agent Skills, 2025). 올해 나온 연구들은 이것을 아예 「스킬 라이브러리」라고 부릅니다.</p>
-  <figure class="art tall side rv"><div class="im"><img src="letter-2026-12-14/now-03.jpg" alt="창으로 든 햇빛이 바닥에 네모로 눕고 한 여인이 창가에 서 있는 고요한 실내" loading="lazy"></div><figcaption><b>빌헬름 함메르쇠이, 「스트란가데, 햇빛」</b> · 1906년 무렵 · 클리블랜드 미술관 · CC0</figcaption></figure>
-  <p>읽다 보니 제가 볼트에서 해 온 일이 거기 있었습니다. 저는 그것을 라이브러리라고 부르기로 했습니다. 남의 책이 아니라 제 일하는 방법이 꽂힌 작은 서가요. 그 서가를 짓는 걸음을 다섯으로 적어 보았습니다.</p>
-  <p>첫째는 모으기입니다. 잘된 일만 남기지 않고 안 된 일도 남깁니다. 구글의 연구에서 실패는 다음번에 피할 길을 알려 주는 재료가 되었습니다. 둘째는 추리기입니다. 그날의 기록을 그대로 쌓지 않고 되풀이되는 흐름과 판단만 한 장으로 줄입니다. 셋째는 꽂기입니다. 이름과 한 줄 설명을 붙여 다음에 찾을 수 있는 자리에 둡니다. 넷째는 꺼내 쓰기입니다. 서가 전체를 늘 들고 다니지 않고 지금 일에 맞는 한 권만 꺼냅니다. 다섯째는 고쳐 꽂기입니다. 써 보고 어긋난 데가 있으면 그 한 줄만 고쳐 다시 꽂습니다.</p>
-  <p>다섯째 걸음에서 저는 오래 멈췄습니다. 스탠퍼드 연구진은 플레이북을 매번 통째로 다시 쓰게 하면 어떻게 되는지 보여 줍니다. 한 실험에서 1만 8천 토큰이 넘던 기록이 다시 쓰는 한 번 만에 122토큰으로 줄었습니다. 정확도는 66.7에서 57.1로 떨어졌습니다. 아무것도 배우지 않은 상태보다 낮은 점수였습니다. 그들은 이것을 「맥락의 붕괴」라 불렀습니다. 깔끔하게 요약하려다 애써 배운 세부를 잃어버린 것이지요. 저도 그런 적이 있습니다. 정리하겠다며 노트를 새로 쓰다가, 그 노트가 왜 그렇게 생겼는지를 잃어버린 적이요.</p>
-  <p>그래서 저는 고쳐 꽂는 손을 사람의 자리로 남겨 둡니다. 에이전트가 일을 마칠 때마다 한 칸을 적습니다. 같은 교훈이 두 번 통하면 서가에 꽂을 후보가 됩니다. 꽂을지 말지는 제가 정합니다. 아래 궤도의 걸음을 하나씩 눌러 보시면 어느 걸음을 AI가 돌리고 어느 자리에 사람이 서는지 보입니다.</p>
+  <p>일이 버거운 날이면 의지부터 탓했다. 더 부지런하지 못해서, 더 꼼꼼하지 못해서. 들여다보니 문제는 의지가 아니라 기억이었다. 지난달에 잘 풀린 방법을 이번 달에 또 처음부터 찾았다. 지난주에 넘어진 데서 이번 주에 또 넘어졌다. 일은 했는데 남은 게 없었다.</p>
+  <p>이번 레터를 쓰며 논문을 찾아 읽었다. 지난해 가을부터 AI 연구자들도 같은 문제를 붙들고 있었다. 에이전트를 일할수록 똑똑하게 만들려면, 모델을 다시 가르치기보다 일하며 배운 것을 꺼내 쓸 수 있게 쌓아 두는 편이 낫다는 연구들이다. 스탠퍼드 연구진은 이걸 「자라는 플레이북」이라고 불렀다(ACE, 2025). 구글 연구진은 성공한 일과 실패한 일 모두에서 전략을 뽑아 「추론의 은행」에 넣었다(ReasoningBank, 2025). 앤스로픽은 일하는 방법을 폴더 하나에 담아 필요할 때만 꺼내 읽게 한다. 이름은 스킬이다(Agent Skills, 2025). 올해 나온 연구들은 아예 「스킬 라이브러리」라고 부른다.</p>
+  <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-books.jpg" alt="촛대 곁에 낡은 책들이 쌓이고 펼친 책 한 권이 신문 위에 놓인 정물화" loading="lazy"></div><figcaption><b>앙리 마티스, 「책이 있는 정물」</b> · 1890년 · 캔버스에 유채</figcaption></figure>
+  <p>읽다 보니 내가 볼트에서 해 온 일이었다. 나는 이걸 라이브러리라고 부르기로 했다. 남의 책 말고 내가 일하는 방법이 꽂힌 작은 서가. 짓는 걸음을 다섯으로 적어 본다.</p>
+  <p>첫째, 모으기. 잘된 일만 남기지 않고 안 된 일도 남긴다. 구글 연구에서 실패는 다음에 피해 갈 길을 알려 주는 재료였다. 둘째, 추리기. 그날 기록을 그대로 쌓지 않는다. 되풀이되는 흐름과 판단만 한 장으로 줄인다. 셋째, 꽂기. 이름과 한 줄 설명을 붙여 다음에 찾을 수 있는 곳에 둔다. 넷째, 꺼내 쓰기. 서가를 통째로 들고 다니지 않는다. 지금 일에 맞는 한 권만 꺼낸다. 다섯째, 고쳐 꽂기. 써 보고 어긋난 데가 있으면 그 한 줄만 고쳐 다시 꽂는다.</p>
+  <p>다섯째 걸음에는 함정이 있다. 스탠퍼드 연구진은 플레이북을 매번 통째로 다시 쓰게 하면 어떻게 되는지 보여 준다. 한 실험에서 1만 8천 토큰이 넘던 기록이 한 번 다시 쓰자 122토큰으로 줄었다. 정확도는 66.7에서 57.1로 떨어졌다. 아무것도 배우지 않았을 때보다 낮은 점수다. 연구진은 이걸 「맥락의 붕괴」라고 불렀다. 깔끔하게 줄이다가 애써 배운 세부를 잃은 것이다. 나도 그런 적이 있다. 정리한다고 노트를 새로 쓰다가, 그 노트가 왜 그렇게 생겼는지를 잊어버렸다.</p>
+  <p>그래서 고쳐 꽂는 일은 내가 한다. 에이전트는 일을 마칠 때마다 한 줄을 적는다. 같은 교훈이 두 번 통하면 서가에 꽂을 후보가 된다. 꽂을지 말지는 내가 정한다. 아래 궤도에서 걸음을 하나씩 눌러 보면 어느 걸음을 AI가 돌리고 어디에 사람이 서는지 보인다.</p>
 </section>
 
 <div class="dash rv" id="dash6" role="region" aria-label="라이브러리를 짓는 다섯 걸음과 사람의 자리">
@@ -664,40 +658,12 @@ body{overflow-x:clip}
 
 <section class="col part essay">
   <h3 class="sub">어젯밤, 2기의 첫 밤</h3>
-  <p>이 이야기를 어젯밤 콤포스텔라 2기 별지기님들과 먼저 나누었습니다. 그 밤의 제목은 「각자의 옵티멀 폴리시를 찾는 여섯 달」이었습니다. 폴리시는 강화학습에서 쓰는 말로, 상황을 넣으면 행동이 나오는 규칙입니다. 견적이라는 말이 든 메일부터 연다, 이런 것도 폴리시입니다. 그 가운데 길게 보았을 때 가장 좋은 규칙을 옵티멀 폴리시라고 부릅니다. 당장 돌 몇 점을 따는 수가 아니라 판 전체를 이기는 수요.</p>
-  <p>그 밤에 저는 AI를 그냥 쓰는 것과 시스템을 갖추고 쓰는 것을 나누어 말씀드렸습니다. 그냥 쓰면 매번 처음부터입니다. 오늘 잘된 방법이 내일이면 사라집니다. 어제 틀린 자리에서 오늘 또 틀립니다. 시스템을 갖추면 해 보고, 결과를 보고, 고친 답이 규칙으로 남습니다. 다음 판은 그 규칙에서 시작합니다. 위의 다섯 걸음이 바로 그 시스템의 뼈대입니다. 라이브러리에 꽂힌 한 줄 한 줄이 모여 한 사람의 폴리시가 됩니다.</p>
-  <p>말하면서 저 스스로 다시 깨달은 것이 있습니다. 이 답은 누구도 대신 찾아 줄 수 없다는 것. 별지기님마다 해 온 일이 다르고 좋다고 여기는 기준이 다릅니다. 같은 강의를 듣고 같은 도구를 써도, 여섯 달 뒤 각자의 서가에 꽂혀 있을 책은 저마다 다를 겁니다. 저는 그게 이 여정에서 가장 귀한 점이라고 생각합니다. 남의 성공 공식을 빌려 입는 게 아니라, 내 일에서 길어 올린 나만의 규칙을 갖게 되는 것. 불가능을 배우며 자란 사람에게 그건 처음으로 자기 손으로 쓰는 규칙일지도 모릅니다.</p>
-  <p>혼자 돌려도 고리는 돕니다. 다만 혼자서는 잣대가 내 것 하나뿐이라, 연습 문제에만 맞춰지다 처음 보는 일 앞에서 무너지기 쉽습니다. 그래서 2기는 매주 토요일 밤 자정을 판이 끝나는 자리로 정했습니다. 각자 한 편을 올리고 서로의 글을 읽다가 내 규칙에서 고칠 줄을 발견합니다. 혼자였으면 미뤘을 한 주를 같이 걷는 별지기님들 덕분에 끝냅니다. 펠릭스가 말한 바깥의 심판이 우리에게는 서로였습니다.</p>
-  <p class="gap">그렇게 서가가 자라 일이 가벼워지면, 그 아낀 힘을 어디에 쓸까요. 제 손은 자꾸 일을 하나 더 집어 듭니다. 빈 시간 하나가 생기면 또 하나를 넣습니다. 불가능을 배운 몸은 빈자리를 오래 견디지 못하는가 봅니다. 그래서 이번 주에는 길을 조금 돌아, 일과는 상관없어 보이는 책들 쪽으로 걸어가 보았습니다.</p>
-  <figure class="comic wide rv" id="comic">
-    <div class="comic__head"><b>디퍼피 네 칸 · 비어 버린 한 시간</b><span>Deeppy · 4 panels</span></div>
-    <div class="strip">
-      <div class="pn p1" role="img" aria-label="1칸, 오전 9시. 햇빛 든 방에서 디퍼피가 종이를 날리며 깡충 뛴다. 오늘 일, 서가에 다 꽂았어요! 모으고 추리고 꽂기까지!">
-        <img class="bg" src="letter-2026-12-14/now-05.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="veil"></span><span class="time">AM 9:00</span>
-        <span class="pp a"></span><span class="pp b"></span><span class="pp c"></span>
-        <span class="bb" style="right:5cqw;top:14cqw">오늘 일, 서가에 다 꽂았어요!<br>모으고 추리고 꽂기까지!</span>
-        <img class="dp hop" src="letter-2026-12-07/deeppy1.webp" alt="" loading="lazy" style="left:12cqw">
-      </div>
-      <div class="pn p2" role="img" aria-label="2칸, 오전 9시 1분. 창가에서 디퍼피가 몸을 흔들며 묻는다. 한 시간이 비었어요. 일 하나 더 넣을까요?">
-        <img class="bg" src="letter-2026-12-14/now-03.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="veil"></span><span class="time">AM 9:01</span>
-        <span class="bb" style="left:5cqw;top:14cqw">한 시간이 비었어요.<br>일 하나 더 넣을까요?</span>
-        <img class="dp bob" src="letter-2026-12-07/deeppy2.webp" alt="" loading="lazy" style="right:10cqw">
-      </div>
-      <div class="pn p3" role="img" aria-label="3칸, 오전 9시 2분. 구름 사이로 빛이 내리는 들판 앞에서 디퍼피가 고개를 갸웃한다. 어? 넣지 말래요?">
-        <img class="bg" src="letter-2026-12-14/abstract-hero.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="veil"></span><span class="time">AM 9:02</span>
-        <span class="bb" style="left:5cqw;top:14cqw">어? 넣지 말래요?<br>그럼 이 칸은…</span>
-        <span class="qm">?</span>
-        <img class="dp tilt" src="letter-2026-12-07/deeppy3.webp" alt="" loading="lazy" style="left:33cqw">
-      </div>
-      <div class="pn p4" role="img" aria-label="4칸, 오전 10시. 잠든 목동 그림 앞에 디퍼피가 따라 누워 생각한다. 저는 가능만 배웠어요. 쉬는 법은 디퍼님이 알려 주세요.">
-        <img class="bg" src="letter-2026-12-14/now-06.jpg" alt="" loading="lazy" style="object-position:50% 60%"><span class="veil"></span><span class="time">AM 10:00</span>
-        <span class="bb cloud" style="left:5cqw;top:12cqw">저는 가능만 배웠어요.<br>쉬는 법은<br>디퍼님이 알려 주세요.</span>
-        <span class="dots"><i></i><i></i></span>
-        <img class="dp lie" src="letter-2026-12-07/deeppy4.webp" alt="" loading="lazy">
-      </div>
-    </div>
-    <figcaption class="comic__cap">디퍼피는 한 시간이 비면 일을 하나 더 넣자고 합니다. 저도 오래 그렇게 살았습니다.</figcaption>
-  </figure>
+  <p>이 이야기를 어젯밤 콤포스텔라 2기 별지기님들과 먼저 나눴다. 그날 제목은 「각자의 옵티멀 폴리시를 찾는 여섯 달」이었다. 폴리시는 강화학습에서 쓰는 말이다. 상황을 넣으면 행동이 나오는 규칙. 「견적」이라는 말이 든 메일부터 연다, 이런 것도 폴리시다. 그중 길게 봤을 때 가장 좋은 규칙을 옵티멀 폴리시라고 한다. 당장 돌 몇 개 따는 수가 아니라 판 전체를 이기는 수.</p>
+  <p>그 밤에 AI를 그냥 쓰는 것과 시스템을 갖추고 쓰는 것을 나눠서 이야기했다. 그냥 쓰면 매번 처음부터다. 오늘 잘된 방법이 내일이면 없다. 어제 틀린 데서 오늘 또 틀린다. 시스템을 갖추면 해 보고, 결과를 보고, 고친 답이 규칙으로 남는다. 다음 판은 그 규칙에서 시작한다. 위의 다섯 걸음이 그 시스템의 뼈대다. 서가에 꽂힌 한 줄 한 줄이 모여 한 사람의 폴리시가 된다.</p>
+  <p>이야기하다가 나도 다시 알았다. 이 답은 아무도 대신 찾아 줄 수 없다. 별지기님마다 해 온 일이 다르고 좋다고 여기는 것이 다르다. 같은 강의를 듣고 같은 도구를 써도 여섯 달 뒤 서가에 꽂혀 있을 책은 다 다를 것이다. 나는 그게 이 여정에서 제일 귀하다고 생각한다. 남이 성공한 방법을 빌려 오지 않고, 내 일에서 나온 내 규칙을 갖는 것. 불가능을 배우며 자란 사람한테는 처음으로 제 손으로 쓰는 규칙일 수도 있다.</p>
+  <p>혼자서도 고리는 돈다. 다만 혼자면 잣대가 내 것 하나뿐이다. 늘 하던 문제에만 맞춰지다가 처음 보는 일에서 무너지기 쉽다. 그래서 2기는 매주 토요일 자정을 마감으로 정했다. 각자 한 편씩 올리고, 서로의 글을 읽다가 내 규칙에서 고칠 줄을 찾는다. 혼자였으면 미뤘을 한 주를 같이 걷는 별지기님들 덕에 마친다. 펠릭스가 말한 바깥의 심판이 우리한테는 서로였다.</p>
+  <p class="gap">그렇게 서가가 자라 일이 가벼워지면, 남는 힘은 어디에 쓸까. 내 손은 자꾸 일을 하나 더 집는다. 빈 시간이 생기면 또 하나를 넣는다. 불가능을 배운 몸은 빈 시간을 오래 못 견디는 모양이다. 그래서 이번 주에는 일과 상관없어 보이는 책들을 폈다.</p>
+  
 </section>
 
 <!-- 04 · 빈자리 -->
@@ -705,61 +671,26 @@ body{overflow-x:clip}
   <div class="rule"></div>
   <p class="part__k" style="margin-top:14px">Ⅳ · The Empty Place</p>
   <h2>빈자리를 남기는 AI</h2>
-  <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/now-05.jpg" alt="창으로 든 햇빛이 벽과 바닥에 비스듬히 걸린 고요한 실내. 빈 의자 하나와 구석에서 책을 읽는 사람" loading="lazy"></div><figcaption><b>페테르 일스테드, 「실내의 햇빛」</b> · 1920년 · 메조틴트 · 클리블랜드 미술관 · CC0</figcaption></figure>
-  <p>요즘 곁에 두고 읽는 책이 셋입니다. 독일에서 글을 쓰는 철학자가 시몬 베유와 나눈 대화, 미국의 활동가가 쓴 쉼에 관한 선언, 그리고 한국 소설가의 단편 한 편. 한병철의 『신에 관하여』, 트리샤 허시의 『휴식은 저항이다』, 배수아의 「바우키스의 말」입니다. 셋은 서로 다른 말로 같은 자리를 가리킵니다. 비워 낸 자리, 침묵의 자리, 쉬는 자리.</p>
+  <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-bonheur.jpg" alt="풀밭과 나무 그늘 아래 사람들이 눕고 앉고 춤추며 쉬는 밝은 색의 그림" loading="lazy"></div><figcaption><b>앙리 마티스, 「삶의 기쁨」</b> · 1905~06년 · 캔버스에 유채 · 반스 재단</figcaption></figure>
+  <p>요즘 곁에 두고 읽는 책이 셋 있다. 한병철의 『신에 관하여』, 트리샤 허시의 『휴식은 저항이다』, 배수아의 단편 「바우키스의 말」. 한병철은 독일에서 글을 쓰는 철학자다. 이 책은 시몬 베유와 나누는 대화다. 허시는 미국의 활동가다. 이 책은 쉼에 관한 선언이다. 셋 다 비워 둔 곳을 이야기한다.</p>
 
   <h3 class="sub">바라보기와 먹기</h3>
-  <p>한병철의 『신에 관하여』 첫 장은 시몬 베유의 짧은 문장 하나로 문을 엽니다.</p>
-  <div class="quote-han rv">
-    <p>뗄 수 없는 한 쌍으로 맺어진 새 두 마리가 같은 나무에 앉아 있다. 한 마리는 나무 열매를 먹는데, 다른 한 마리는 먹지 않고 바라본다.</p>
-    <span class="src">시몬 베유 · 한병철 『신에 관하여』 11쪽</span>
-  </div>
-  <p>그다음 쪽에서 한병철은 오늘 우리의 눈이 어떻게 사는지를 적습니다. 저는 이 대목에서 제 하루를 돌아보았습니다.</p>
-  <div class="quote-han rv">
-    <p>지각은 정보 쓰레기와 소통 쓰레기, 소리 쓰레기와 광경 쓰레기를 먹고 살쪄 거의 비대해진다. 우리는 우리 자신을 소비 가축으로 변화시킨다. 지각은 점점 더 자극과 중독에 휘둘린다. 이제 지각은 먹는 일에만 몰두하므로 더는 바라보지 않는다.</p>
-    <span class="src">한병철 『신에 관하여』 12쪽</span>
-  </div>
-  <p>그리고 다시 베유의 목소리를 데려옵니다.</p>
-  <div class="quote-han rv">
-    <p>바라보기와 먹기는 여기 지상에서 서로 다르다. 둘 중 하나를 선택해야 한다. 둘 다 사랑으로 불린다.</p>
-    <span class="src">시몬 베유 · 한병철 『신에 관하여』 12쪽</span>
-  </div>
-  <p>둘 다 사랑으로 불린다는 말이 오래 남았습니다. 먹는 것도 사랑이고 바라보는 것도 사랑이라면, 저는 그동안 어떤 사랑을 더 많이 했을까요. 두 쪽 뒤에 이 문장이 있습니다.</p>
-  <div class="quote-han rv">
-    <p>관조적인 주의는 사물을 소유하려는, 섭취하여 흡수통일하려는 의지 없이 바라본다. 바라볼 수 있는 자는 자기를 비워, 아무도 아닌 자가 된다. 자기 안에 빈자리를 조성한다.</p>
-    <span class="src">한병철 『신에 관하여』 14쪽</span>
-  </div>
-  <p>같은 쪽에 베유의 문장이 하나 더 인용되어 있습니다. 사람은 빈자리를 일일이 메우려 애쓰는 상상력이 다그치는 대로 행동한다는 문장입니다. 저는 거기서 제 달력을 보았습니다. 비어 있는 칸마다 무언가를 적어 넣던 손을요.</p>
+  <p>『신에 관하여』는 시몬 베유가 그린 새 두 마리로 시작한다. 같은 나무에 앉은 한 쌍이다. 한 마리는 열매를 먹고, 다른 한 마리는 먹지 않고 바라본다. 베유는 먹는 것도 바라보는 것도 둘 다 사랑이라고 썼다. 한병철은 요즘 우리 눈이 먹는 쪽으로만 산다고 말한다. 정보를 먹고, 자극을 먹고, 더는 바라보지 않는다고.</p>
+  <p>읽다가 뜨끔했다. AI와 일하면서 내 하루는 먹는 쪽으로 기울어 있었다. 요약을 받아 읽고, 답을 받아 옮기고, 에이전트가 하나를 끝내면 다음 하나를 넣었다. 일이 빨라진 만큼 먹는 양이 늘었다. 빈칸이 생기면 바로 메웠다. 베유는 사람이 빈자리를 일일이 메우려는 상상력에 끌려다닌다고 썼다. 내 달력이 그랬다.</p>
+  <blockquote>관조적인 주의는 사물을 소유하려는, 섭취하여 흡수통일하려는 의지 없이 바라본다. 바라볼 수 있는 자는 자기를 비워, 아무도 아닌 자가 된다. 자기 안에 빈자리를 조성한다.<span class="src">한병철 『신에 관하여』 14쪽</span></blockquote>
+  <p>바라보려면 먼저 비워야 한다. 나는 그동안 비우는 법을 배운 적이 없었다. 채우는 법만 배웠다.</p>
 
   <h3 class="sub">휴식은 특권이 아니다</h3>
-  <figure class="art tall side rv"><div class="im"><img src="letter-2026-12-14/now-06.jpg" alt="넝쿨 그늘 아래 목동이 양 떼 곁에서 잠들어 있는 동판화" loading="lazy"></div><figcaption><b>새뮤얼 파머, 「잠든 목동」</b> · 1857년 · 에칭 · 클리블랜드 미술관 · CC0</figcaption></figure>
-  <p>트리샤 허시의 『휴식은 저항이다』를 펼치면 문장들이 기도문처럼 읽힙니다. 42쪽은 이렇게 시작합니다.</p>
-  <div class="quote-han rv">
-    <p>당신은 쉴 자격이 있다. 휴식을 얻어낼 필요가 없다.</p>
-    <span class="src">트리샤 허시 『휴식은 저항이다』 42쪽</span>
-  </div>
-  <p>저는 쉬는 것을 늘 무언가를 다 해낸 뒤에 받는 상으로 여겨 왔습니다. 다음 쪽에서 허시는 자기 몸의 목소리로 선언합니다.</p>
-  <div class="quote-han rv">
-    <p>단언컨대 내 몸이, 세포가, 피부가, 심장이, 숨결이 나로 하여금 계속 휴식에 몰두하게 한다. 그러니 기꺼이 휴식을 가장 깊은 자유와 돌봄의 자리로서 내 삶의 중심에 둘 것이다. 나는 체제의 소유물이 아니다. 그들은 나를 가질 수 없다.</p>
-    <span class="src">트리샤 허시 『휴식은 저항이다』 43쪽</span>
-  </div>
-  <p>그 선언 바로 뒤에, 서두르는 사람에게 건네는 문장이 이어집니다. 저는 이 대목을 가장 아낍니다.</p>
-  <div class="quote-han rv">
-    <p>감사하게도 우리가 살아갈 날이 아직 남아 있기에 급히 치유하려 서두를 필요가 없다. 우리에게는 내일이 있다. 천천히 가도 된다. 깊이 들어가도 된다. 틈새를 파고들 수 있다.</p>
-    <span class="src">트리샤 허시 『휴식은 저항이다』 43쪽</span>
-  </div>
-  <p>같은 쪽에서 허시가 일러 주는 쉼은 아주 작습니다. 오늘은 언제, 어디서 쉴 수 있을까 하고 아침에 묻는 것. 책상 앞에서 10분 쉬는 시간을 정해 두는 것, 주말에 30분 낮잠을 자는 것, 눈을 감고 1분을 쉬는 것. 그리고 71쪽에는 이런 문장이 있습니다.</p>
-  <div class="quote-han rv">
-    <p>우리는 크고 작은 휴식의 공간을 마련해야 한다. 당신이 재상상해낸 그 방식이 당신의 매일의 수행이 되기를 바란다. 당신 몸의 전문가는 당신이다.</p>
-    <span class="src">트리샤 허시 『휴식은 저항이다』 71쪽</span>
-  </div>
+  <p>나는 쉬는 걸 늘 다 해낸 다음에 받는 상으로 여겼다. 할 일을 다 지워야 누울 수 있었다. 할 일은 다 지워지는 법이 없었다. 트리샤 허시는 『휴식은 저항이다』에서 그 생각을 정면으로 뒤집는다. 쉴 자격은 얻어 내는 것이 아니라고. 그리고 서두르는 사람한테 이렇게 쓴다.</p>
+  <blockquote>감사하게도 우리가 살아갈 날이 아직 남아 있기에 급히 치유하려 서두를 필요가 없다. 우리에게는 내일이 있다. 천천히 가도 된다. 깊이 들어가도 된다. 틈새를 파고들 수 있다.<span class="src">트리샤 허시 『휴식은 저항이다』 43쪽</span></blockquote>
+  <p>허시가 권하는 쉼은 아주 작다. 책상 앞에서 10분. 주말에 30분 낮잠. 눈 감고 1분. 작아서 좋다. 다 해낸 뒤를 기다리지 않아도 되니까. 불가능을 배운 몸한테는 이 1분도 연습이 필요하다. 그래도 1분이면 오늘 해 볼 수 있다.</p>
 
   <h3 class="sub">바우키스의 오두막</h3>
-  <p>바우키스는 오비디우스의 『변신 이야기』에 나오는 가난한 노부부의 아내 이름입니다. 마을의 모든 집이 문을 닫았을 때, 바우키스와 필레몬만 작은 오두막의 문을 열어 낯선 나그네 둘을 들였습니다. 그 나그네들은 유피테르와 메르쿠리우스, 신이었지요. 배수아 작가는 단편 「바우키스의 말」에 그 이름을 붙였습니다.</p>
-  <p>이 단편을 읽고 제게 남은 것은 소리 하나였습니다. 끝없는 나선형 계단을 내려가는 발소리. 그리고 그 발소리가 사라진 뒤에 따라올 침묵이요. 저는 그 침묵을 오래 생각했습니다. 누구도 떠나지 않고 영원히 머무는 순간 같은 침묵, 아득한 곳을 향한 그리움이 머무는 자리 같은 침묵. 가진 것이 적어 비어 있던 오두막이 손님을 들일 수 있었던 것처럼, 그런 침묵은 비워 둔 곳에만 찾아오는 것 같습니다.</p>
+  <p>바우키스는 오비디우스의 『변신 이야기』에 나오는 가난한 할머니다. 마을 사람들이 모두 문을 닫았을 때, 바우키스와 남편 필레몬만 오두막 문을 열고 낯선 나그네 둘을 들였다. 나그네는 유피테르와 메르쿠리우스, 신이었다. 배수아는 이 이름을 단편 제목에 썼다.</p>
+  <p>이 단편을 덮고 나서 소리 하나가 남았다. 끝없는 나선형 계단을 내려가는 발소리. 그리고 그 발소리가 사라진 뒤에 올 침묵. 아무도 떠나지 않고 영원히 머무는 순간 같은 침묵. 아득한 곳을 그리워하게 되는 침묵. 가진 게 적어 비어 있던 오두막이 손님을 들였던 것처럼, 그런 침묵도 비워 둔 데에만 오는 것 같다.</p>
 
-  <p class="gap">서가가 자라고 AI가 다섯 걸음을 대신 돌려 주어 시간이 생긴다면, 저는 그 시간을 다시 일로 메우지 않으려 합니다. 바라보는 새처럼 비워 두고 싶습니다. 발소리가 사라진 뒤의 침묵이 들어설 수 있게, 아득한 것을 그리워할 자리가 남아 있게요. AI로 빈자리를 만들고 그 자리에 사람이 머무는 것. 이번 겨울 제가 AI에게 바라는 일은 그것입니다.</p>
-  <p>슈타인라우프가 적은 물로 지킨 것을 다시 생각합니다. 제게는 비워 둔 한 시간이 그 물이 될 수 있을까요.</p>
+  <p class="gap">서가가 자라고 AI가 다섯 걸음을 대신 돌려서 시간이 남으면, 그 시간을 다시 일로 채우지 않으려 한다. 바라보는 새처럼 비워 두고 싶다. 발소리가 사라진 뒤의 침묵이 들어올 수 있게. 아득한 것을 그리워할 틈이 남아 있게. AI로 시간을 비우고 그 시간에 사람이 머무는 것. 이번 겨울 내가 AI에게 바라는 건 그거다.</p>
+  <p>슈타인라우프가 얼마 안 되는 물로 지킨 것을 다시 생각한다. 비워 둔 한 시간이 내게 그 물이 될 수 있을까.</p>
 </section>
 
 <!-- 05 · 프롬프트 -->
@@ -819,28 +750,9 @@ body{overflow-x:clip}
   </div>
 </section>
 
-<!-- 06 · 빈자리 카드 -->
-<section class="box quiz" id="vcard">
-  <div class="box__in">
-    <p class="box__k">Corner · Card of the Empty Seat</p>
-    <h3>나의 빈자리 카드 — 세 갈림길에서 고르면 한 장이 뒤집힙니다</h3>
-    <p>지난주 「나의 AI 결」이 열두 물음이었다면, 이번에는 세 번만 고릅니다. 갈림길마다 두 장 가운데 요즘의 나에게 가까운 쪽을 누르면, 마지막에 오늘 레터 속 인물 여덟 가운데 한 사람의 카드가 뒤집힙니다. 정답은 없습니다.</p>
-    <div id="vc-q"></div>
-    <div class="vc__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="vc__card" id="vc-card" hidden aria-live="polite">
-      <div class="vc__inner">
-        <div class="vc__face vc__back"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" fill="#fff"/></svg><span style="font-family:var(--en);letter-spacing:.2em;font-size:12px">DEEPER · 2026.12.14</span></div>
-        <div class="vc__face vc__front" id="vc-front"></div>
-      </div>
-    </div>
-    <div class="acts vc__again" id="vc-again" hidden><button type="button" class="ghost" id="vc-reset">다시 고르기</button></div>
-  </div>
-</section>
-
-<!-- 07 · 마음 나누기 -->
+<!-- 06 · 마음 나누기 -->
 <section class="box" id="reply">
-  <div class="box__in peek">
-    <img class="peek__dp" src="letter-2026-12-07/deeppy2.webp" alt="" loading="lazy">
+  <div class="box__in">
     <p class="box__k">Share · 마음 나누기</p>
     <h3>오래 「불가능」이라고 접어 두었던 꿈 하나를, 지금 다시 펼쳐 본다면 무엇인가요?</h3>
     <p>거창하지 않아도 됩니다. 다시 그리고 싶은 그림이어도, 쓰다 만 책이어도, 가 보고 싶던 길이어도 좋아요. 한 줄이어도 됩니다.</p>
@@ -925,9 +837,9 @@ body{overflow-x:clip}
 
 <section class="close">
   <div class="close__in">
-    <figure class="art rv"><div class="im"><img src="letter-2026-12-14/now-07.jpg" alt="남매가 나란히 앉아 서로 손을 맞잡고 있는 오래된 은판사진" loading="lazy"></div><figcaption><b>작자 미상, 「손을 맞잡은 남매」</b> · 1860~65년 무렵 · 은판사진 · 클리블랜드 미술관 · CC0</figcaption></figure>
-    <p>오늘 제 달력에서도 비워 둘 한 칸을 찾아보려 합니다. 그 칸에서 무엇을 바라보게 될지는 아직 모르겠습니다.</p>
-    <p>새해를 조금 일찍 맞이하는 12월입니다. 새 마음은 언제든 먹을 수 있습니다. 지금 이 순간 여기는 이토록 소중하니까요. 다음 월요일 아침에 다시 찾아뵙겠습니다.</p>
+    <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-dance.jpg" alt="붉은 몸의 다섯 사람이 푸른 하늘과 초록 언덕 위에서 손을 잡고 원을 그리며 춤추는 그림" loading="lazy"></div><figcaption><b>앙리 마티스, 「춤」</b> · 1910년 · 캔버스에 유채 · 에르미타주 미술관</figcaption></figure>
+    <p>오늘은 제 달력에서도 비워 둘 칸을 하나 찾아보려 합니다. 거기서 무엇을 보게 될지는 아직 모르겠습니다.</p>
+    <p>새해를 조금 일찍 맞는 12월입니다. 마음은 언제든 새로 먹을 수 있으니까요. 다음 월요일 아침에 다시 찾아뵙겠습니다.</p>
     <p class="sign">퍼핀 드림</p>
     <div class="acts">
       <a class="ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSeEEpF6dL18ZnPwxl5yc65UTvbipam1qeM79CnuX15YfNQglw/viewform">마음 나누기</a>
@@ -939,14 +851,10 @@ body{overflow-x:clip}
   <details>
     <summary>그림 · 인용 출처</summary>
     <ol>
-      <li>찰스 버치필드, 「나무 사이로 비치는 해」(The Sun Through the Trees), 1917 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/1930.849" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>오토 프로인틀리히, 「구성」(Composition), 1924 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/1992.277" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>빌헬름 함메르쇠이, 「스트란가데, 햇빛」(Strandgade, Sunshine), 1906년 무렵 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/2023.38" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>페테르 일스테드, 「실내의 햇빛」(Sunshine in an Interior), 1920 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/2001.58" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>새뮤얼 파머, 「잠든 목동」(The Sleeping Shepherd), 1857 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/1966.186" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>작자 미상, 「손을 맞잡은 남매」(Brother and sister clasping hands), 1860~65년 무렵 · 클리블랜드 미술관 · CC0 · <a href="https://clevelandart.org/art/2021.96" target="_blank" rel="noopener">소장 기록</a></li>
-      <li>그림은 클리블랜드 미술관 오픈 액세스(CC0)에서 받아 흑백으로 바꾸었습니다. 책 표지는 소개를 위해 실었습니다.</li>
-      <li>펠릭스 리제버그, 「Be More Ambitious」, Slush 2026 · <a href="https://www.youtube.com/watch?v=ig6qrUzLd1c" target="_blank" rel="noopener">강연 영상</a> · 해설 영상 <a href="https://www.youtube.com/watch?v=qMaY2YdrClU" target="_blank" rel="noopener">원장코딩</a></li>
+      <li>그림은 모두 앙리 마티스(1869~1954)의 1931년 이전 작품으로, 한국·유럽·미국에서 저작권 보호 기간이 끝난 퍼블릭 도메인입니다. 이미지는 위키미디어 공용에서 받았습니다.</li>
+      <li>「열린 창, 콜리우르」 1905 · 워싱턴 국립미술관 / 「푸른 창」 1913 · 뉴욕 현대미술관 / 「책이 있는 정물」 1890 / 「삶의 기쁨」 1905~06 · 반스 재단 / 「춤」 1910 · 에르미타주 미술관</li>
+      <li>책 표지는 소개를 위해 실었습니다.</li>
+      <li>펠릭스 리제버그, 「Be More Ambitious」, Slush 2026 · <a href="https://www.youtube.com/watch?v=ig6qrUzLd1c" target="_blank" rel="noopener">강연 영상</a> · 해설 영상 <a href="https://www.youtube.com/watch?v=qMaY2YdrClU" target="_blank" rel="noopener">「클로드 개발 리드는 클로드에게 '고쳐 줘'라고 하지 않는다」</a></li>
       <li>펠릭스의 강연과 해설 영상의 내용은 퍼핀이 읽고 요약한 것입니다. 인용한 책 문장은 사진으로 찍은 해당 쪽에서 옮겼습니다.</li>
     </ol>
   </details>
@@ -1009,11 +917,11 @@ body{overflow-x:clip}
 
   /* 다섯 걸음 */
   var six = [
-    {h:'모으기', p:'잘된 일만 남기지 않고 안 된 일도 남깁니다. 구글의 ReasoningBank 연구에서 실패는 다음번에 피할 길을 알려 주는 재료가 되었습니다. 에이전트가 일을 마칠 때마다 한 칸씩 적습니다.', who:'AI가 맡는 걸음'},
-    {h:'추리기', p:'그날의 기록을 그대로 쌓지 않고 되풀이되는 흐름과 판단만 한 장으로 줄입니다(Agent Workflow Memory, 2024). 초안은 AI가 쓰고, 무엇이 정말 되풀이되는지는 사람이 알아봅니다.', who:'AI가 쓰고 사람이 알아봄', me:true},
-    {h:'꽂기', p:'이름과 한 줄 설명을 붙여 다음에 찾을 수 있는 자리에 둡니다. 앤스로픽의 스킬은 폴더 하나에 일하는 방법을 담고, 맨 위에 이름과 설명을 적어 둡니다.', who:'AI가 맡는 걸음'},
-    {h:'꺼내 쓰기', p:'서가 전체를 늘 들고 다니지 않습니다. 평소에는 이름과 설명만 보고 있다가, 지금 일에 맞는 한 권만 그때 펼칩니다. 앤스로픽은 이것을 「점진적 공개」라고 부릅니다.', who:'AI가 맡는 걸음'},
-    {h:'고쳐 꽂기', p:'써 보고 어긋난 한 줄만 고쳐 다시 꽂습니다. 통째로 다시 쓰면 애써 배운 세부가 사라집니다(ACE, 2025). 같은 교훈이 두 번 통하면 후보가 되고, 꽂을지 말지는 사람이 결재합니다.', who:'사람의 결재', me:true}
+    {h:'모으기', e:'Collect', p:'잘된 일만 남기지 않고 안 된 일도 남깁니다. 구글의 ReasoningBank 연구에서 실패는 다음번에 피할 길을 알려 주는 재료가 되었습니다. 에이전트가 일을 마칠 때마다 한 칸씩 적습니다.', who:'AI가 맡는 걸음'},
+    {h:'추리기', e:'Distill', p:'그날의 기록을 그대로 쌓지 않고 되풀이되는 흐름과 판단만 한 장으로 줄입니다(Agent Workflow Memory, 2024). 초안은 AI가 쓰고, 무엇이 정말 되풀이되는지는 사람이 알아봅니다.', who:'AI가 쓰고 사람이 알아봄', me:true},
+    {h:'꽂기', e:'Shelve', p:'이름과 한 줄 설명을 붙여 다음에 찾을 수 있는 자리에 둡니다. 앤스로픽의 스킬은 폴더 하나에 일하는 방법을 담고, 맨 위에 이름과 설명을 적어 둡니다.', who:'AI가 맡는 걸음'},
+    {h:'꺼내 쓰기', e:'Retrieve', p:'서가 전체를 늘 들고 다니지 않습니다. 평소에는 이름과 설명만 보고 있다가, 지금 일에 맞는 한 권만 그때 펼칩니다. 앤스로픽은 이것을 「점진적 공개」라고 부릅니다.', who:'AI가 맡는 걸음'},
+    {h:'고쳐 꽂기', e:'Revise', p:'써 보고 어긋난 한 줄만 고쳐 다시 꽂습니다. 통째로 다시 쓰면 애써 배운 세부가 사라집니다(ACE, 2025). 같은 교훈이 두 번 통하면 후보가 되고, 꽂을지 말지는 사람이 결재합니다.', who:'사람의 결재', me:true}
   ];
   var svg=document.getElementById('orbit-svg');
   if(svg){
@@ -1021,10 +929,10 @@ body{overflow-x:clip}
     var oh=document.getElementById('o-h'), op=document.getElementById('o-p'), on=document.getElementById('o-n'), ow=document.getElementById('o-who'), run=document.getElementById('orbit-runner');
     six.forEach(function(s,i){
       var a=-Math.PI/2+i*2*Math.PI/six.length, x=cx+R*Math.cos(a), y=cy+R*Math.sin(a);
-      var g=document.createElementNS(NS,'g'); g.setAttribute('class','node'); g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',s.h);
+      var g=document.createElementNS(NS,'g'); g.setAttribute('class','node'); g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',s.e+' · '+s.h);
       var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',x); c.setAttribute('cy',y); c.setAttribute('r',30);
-      var t=document.createElementNS(NS,'text'); t.setAttribute('x',x); t.setAttribute('y',y); t.textContent=s.h.length>4? s.h.replace(' ',' '):s.h;
-      if(s.h.length>5){t.style.fontSize='10.5px';}
+      var t=document.createElementNS(NS,'text'); t.setAttribute('x',x); t.setAttribute('y',y); t.textContent=s.e;
+      t.style.letterSpacing='.02em'; if(s.e.length>6){t.style.fontSize='11px';}
       g.appendChild(c); g.appendChild(t); svg.appendChild(g); nodes.push({g:g,a:a});
       function pick(){otouched=true; if(otimer){clearInterval(otimer);otimer=null;} oshow(i);}
       g.addEventListener('click',pick); g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
@@ -1034,7 +942,7 @@ body{overflow-x:clip}
     function oshow(i){
       var prev=oi; oi=i; var s=six[i];
       nodes.forEach(function(n,j){n.g.classList.toggle('on',j===i);});
-      on.textContent='0'+(i+1); oh.textContent=s.h; op.textContent=s.p; ow.textContent=s.who; ow.classList.toggle('me',!!s.me);
+      on.textContent='0'+(i+1); oh.textContent=s.e+' · '+s.h; op.textContent=s.p; ow.textContent=s.who; ow.classList.toggle('me',!!s.me);
       var na=nodes[i].a; while(na<ang-0.001) na+=2*Math.PI; target=na; if(!raf) raf=requestAnimationFrame(step);
     }
     oshow(0);
@@ -1057,119 +965,100 @@ body{overflow-x:clip}
 })();
 </script>
 
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* 빈자리 카드 */
-  var Q=[
-    {q:'일정 사이에 한 시간이 비었습니다.',a:{i:'＋',b:'하나 더 넣는다',s:'비어 있는 칸을 보면 마음이 먼저 바빠집니다.'},b:{i:'○',b:'그대로 둔다',s:'빈칸이 생기면 그 칸이 반갑습니다.'}},
-    {q:'AI에게 일을 맡길 때 저는 대개',a:{i:'▢',b:'한 건씩 건넨다',s:'「이거 고쳐 줘」, 「이거 요약해 줘」.'},b:{i:'△',b:'목표를 건넨다',s:'「이 일이 끝나면 무엇이 달라지면 좋을지」부터.'}},
-    {q:'오래 접어 둔 꿈 하나는 지금',a:{i:'✉',b:'아직 접혀 있다',s:'서랍 안쪽 어딘가에 그대로 있습니다.'},b:{i:'✦',b:'조금씩 펼치는 중',s:'구김이 남은 채로 한 귀퉁이를 열어 보았습니다.'}}
-  ];
-  var T={
-    '000':{n:'신발 끈을 매는 사람',e:'Lacing Up',d:'지금은 손이 가장 바쁜 때입니다. 콤포스텔라 2기의 첫 밤처럼, 길을 나서기 전 끈을 고쳐 매는 자리에 서 있어요. 꿈은 접혀 있어도 신발은 신었습니다.',s:'레터 머리말 · 끈을 푸는 손과 고쳐 매는 손',x:'자주 하는 일 하나로 라이브러리 첫 칸을 지어 보는 것. 다섯째 프롬프트가 그 자리입니다.'},
-    '001':{n:'새벽에 깬 사람',e:'Woken at Dawn',d:'꿈은 이미 펼쳤는데 손은 아직 한 건씩 일하고 있습니다. 해가 다 오르기 전, 날짜가 잘 느껴지지 않는 시간에 깨어 있는 사람이에요.',s:'레터 머리말 · 해가 다 오르지 않은 월요일 아침',x:'펼친 꿈을 목표 한 줄로 적어 AI에게 건네 보는 것. 첫째 프롬프트가 그 자리입니다.'},
-    '010':{n:'높이 맡기는 손',e:'Altitude',d:'일보다 목표를 건네는 데 익숙합니다. 다만 그 높이를 아직 내 꿈에는 써 보지 않았어요. 오류를 고쳐 달라던 손이 「멈추지 않게 지켜 줘」로 바뀐 이야기의 주인공과 닮았습니다.',s:'펠릭스 리제버그 · 「더 큰 꿈을 꾸라」',x:'접어 둔 꿈 하나를 터무니없는 목표로 말해 보는 것. 셋째 프롬프트가 그 자리입니다.'},
-    '011':{n:'칠판 앞의 학생',e:'The Blackboard',d:'목표를 건네고, 꿈도 펼치고, 시간은 가득 채웁니다. 오래 풀리지 않던 문제를 숙제인 줄 알고 풀어 온 학생처럼, 불가능이라는 말을 잘 듣지 않는 사람이에요.',s:'조지 댄치그 일화 · 펠릭스 강연의 끝',x:'빠르게 달린 만큼 한 칸을 비워 두는 것. 바깥의 심판을 세우는 넷째 프롬프트도 곁에 둘 만합니다.'},
-    '100':{n:'물 한 줌을 아끼는 사람',e:'A Handful of Water',d:'빈칸을 지킬 줄 압니다. 그 칸이 작아도 괜찮다는 것을 알아요. 적은 물로 얼굴을 씻던 사람처럼, 작은 몸짓으로 자기를 지키는 사람입니다.',s:'프리모 레비 『이것이 인간인가』 · 슈타인라우프',x:'접어 둔 꿈을 한 줄만 꺼내 보는 것. 마음 나누기 물음이 그 자리입니다.'},
-    '101':{n:'오두막지기',e:'Baucis',d:'가진 것이 적어 비어 있던 집, 그래서 손님을 들일 수 있던 오두막의 주인입니다. 비워 둔 자리에 꿈이 먼저 찾아와 앉았어요.',s:'오비디우스 『변신 이야기』 · 배수아 「바우키스의 말」',x:'한 건씩 넘기던 일 하나를 목표로 바꿔 건네 보는 것. 첫째 프롬프트가 그 자리입니다.'},
-    '110':{n:'낮잠의 저항자',e:'Rest as Resistance',d:'목표를 건넬 줄 알고, 빈칸도 지킵니다. 쉬는 일을 애써 얻어 내는 상으로 여기지 않는 사람이에요. 접어 둔 꿈은 그 쉼 속에서 천천히 펴질 차례를 기다립니다.',s:'트리샤 허시 『휴식은 저항이다』',x:'「오늘은 언제, 어디서 쉴 수 있을까?」를 아침에 한 번 묻는 것.'},
-    '111':{n:'바라보는 새',e:'The Bird Who Looks',d:'열매를 먹지 않고 바라보는 새입니다. 목표를 건네고 빈자리를 지키고, 꿈도 펼쳐 두었어요. 자기를 비워 만든 자리에 무엇이 깃드는지 아는 사람입니다.',s:'한병철 『신에 관하여』 · 시몬 베유의 두 마리 새',x:'그 빈자리의 이야기를 별지기님들과 나누는 것. 마음 나누기가 그 자리입니다.'}
-  };
-  var box=document.getElementById('vc-q'); if(!box) return;
-  var dots=document.querySelectorAll('#vcard .vc__dots span'), card=document.getElementById('vc-card'), front=document.getElementById('vc-front'), again=document.getElementById('vc-again');
-  var ans='';
-  function sparkle(x,y){ if(reduce) return; for(var k=0;k<10;k++){var s=document.createElement('i');s.className='sparkle';s.style.left=x+'px';s.style.top=y+'px';var a=Math.random()*6.28,r=30+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(function(el){return function(){el.remove();};}(s),950);} }
-  function render(){
-    dots.forEach(function(d,i){d.classList.toggle('on',i<ans.length);});
-    if(ans.length===3){ box.innerHTML=''; reveal(); return; }
-    var q=Q[ans.length];
-    box.innerHTML='<p class="vc__step">갈림길 '+(ans.length+1)+' / 3</p><p class="vc__q">'+q.q+'</p><div class="vc__pick"></div>';
-    var pk=box.querySelector('.vc__pick');
-    [['0',q.a],['1',q.b]].forEach(function(o){
-      var b=document.createElement('button'); b.type='button';
-      b.innerHTML='<i aria-hidden="true">'+o[1].i+'</i><b>'+o[1].b+'</b><small>'+o[1].s+'</small>';
-      b.addEventListener('click',function(ev){ sparkle(ev.clientX,ev.clientY); ans+=o[0]; render(); });
-      pk.appendChild(b);
-    });
-  }
-  function reveal(){
-    var t=T[ans];
-    front.innerHTML='<span class="k">My Card · 나의 빈자리 카드</span><h4>'+t.n+'</h4><span class="en">'+t.e+'</span><p>'+t.d+'</p><p class="nx">다음 한 걸음 · '+t.x+'</p><span class="src">이 카드의 인물 · '+t.s+'</span>';
-    card.hidden=false; again.hidden=false; card.classList.remove('flip');
-    setTimeout(function(){card.classList.add('flip');}, reduce?0:500);
-  }
-  document.getElementById('vc-reset').addEventListener('click',function(){ans='';card.hidden=true;again.hidden=true;render();});
-  render();
-})();
-</script>
 <script type="module">
 const stage=document.getElementById('door3d-stage');
 if(stage){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hint=stage.querySelector('.door3d__hint');
   let THREE;
-  try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){ stage.querySelector('.door3d__fallback').style.display='flex'; }
+  try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){}
   const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}})();
-  if(THREE && ok){
-    const r=new THREE.WebGLRenderer({antialias:true,alpha:false}); r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setClearColor(0x050505);
+  if(!THREE||!ok){ stage.querySelector('.door3d__fallback').style.display='flex'; if(hint) hint.style.display='none'; }
+  else{
+    const r=new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2));
+    r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.outputColorSpace=THREE.SRGBColorSpace;
+    r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap;
     stage.prepend(r.domElement);
-    const sc=new THREE.Scene(); sc.fog=new THREE.Fog(0x050505,6,18);
-    const cam=new THREE.PerspectiveCamera(42,1,.1,60); cam.position.set(0,1.5,7.2);
-    // 바닥
-    const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x111111,roughness:.95}));
-    floor.rotation.x=-Math.PI/2; sc.add(floor);
-    // 벽과 문틀
-    const wallM=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.9});
-    const L=new THREE.Mesh(new THREE.BoxGeometry(6,4.4,.3),wallM); L.position.set(-3.7,2.2,0); sc.add(L);
-    const R=L.clone(); R.position.x=3.7; sc.add(R);
-    const T=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.6,.3),wallM); T.position.set(0,3.6,0); sc.add(T);
-    // 문틈의 빛
-    const glow=new THREE.Mesh(new THREE.PlaneGeometry(1.4,2.8),new THREE.MeshBasicMaterial({color:0xffffff}));
-    glow.position.set(0,1.4,-.2); sc.add(glow);
-    // 문짝 (경첩 축)
-    const hinge=new THREE.Group(); hinge.position.set(-.7,0,.05); sc.add(hinge);
-    const door=new THREE.Mesh(new THREE.BoxGeometry(1.4,2.8,.08),new THREE.MeshStandardMaterial({color:0x2c2c2c,roughness:.6,metalness:.1}));
-    door.position.set(.7,1.4,0); hinge.add(door);
-    const knob=new THREE.Mesh(new THREE.SphereGeometry(.05,16,16),new THREE.MeshStandardMaterial({color:0xdddddd,metalness:.8,roughness:.2}));
-    knob.position.set(1.22,1.35,.07); hinge.add(knob);
-    // 바닥에 눕는 빛
-    const beam=new THREE.Mesh(new THREE.PlaneGeometry(1.4,6),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));
-    beam.rotation.x=-Math.PI/2; beam.position.set(0,.01,3); sc.add(beam);
+    const sc=new THREE.Scene(); sc.background=new THREE.Color(0x0b0b0b); sc.fog=new THREE.FogExp2(0x0b0b0b,.05);
+    const cam=new THREE.PerspectiveCamera(38,1,.1,80);
+    function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+    const dotT=tex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.6)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
+    // 방
+    const wallM=new THREE.MeshStandardMaterial({color:0x1e1e1e,roughness:.95});
+    const floorM=new THREE.MeshStandardMaterial({color:0x141414,roughness:.32,metalness:.3});
+    const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),floorM); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; sc.add(floor);
+    const W=1.5,H=3.0;
+    const wl=new THREE.Mesh(new THREE.BoxGeometry(8,6,.35),wallM); wl.position.set(-(4+W/2),3,0); wl.receiveShadow=true; sc.add(wl);
+    const wr=wl.clone(); wr.position.x=4+W/2; sc.add(wr);
+    const wt=new THREE.Mesh(new THREE.BoxGeometry(W,6-H,.35),wallM); wt.position.set(0,H+(6-H)/2,0); sc.add(wt);
+    // 문틀(몰딩)
+    const trimM=new THREE.MeshStandardMaterial({color:0x262626,roughness:.7});
+    [[-W/2-.09,H/2,.12,H+.18],[W/2+.09,H/2,.12,H+.18]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.18,a[3],.12),trimM);m.position.set(a[0],a[1],.2);sc.add(m);});
+    const tt=new THREE.Mesh(new THREE.BoxGeometry(W+.36,.18,.12),trimM); tt.position.set(0,H+.09,.2); sc.add(tt);
+    // 문 너머 — 빛의 들판
+    const sky=new THREE.Mesh(new THREE.PlaneGeometry(30,18),new THREE.MeshBasicMaterial({fog:false,map:tex(512,512,(x,w,h)=>{
+      const g=x.createRadialGradient(w*.5,h*.62,0,w*.5,h*.62,w*.75); g.addColorStop(0,'#fffaf0'); g.addColorStop(.35,'#efe6d6'); g.addColorStop(.75,'#b9b0a2'); g.addColorStop(1,'#6f685f'); x.fillStyle=g; x.fillRect(0,0,w,h);})}));
+    sky.position.set(0,4,-12); sc.add(sky);
+    const starM={opacity:0}; const sg={attributes:{position:{array:[],needsUpdate:false}}}; const SN=0, sv=[];
+    // 문짝 — 판재 네 칸
+    const hinge=new THREE.Group(); hinge.position.set(-W/2,0,.02); sc.add(hinge);
+    const doorM=new THREE.MeshStandardMaterial({color:0x111111,roughness:.7,metalness:.05});
+    const slab=new THREE.Mesh(new THREE.BoxGeometry(W,H,.09),doorM); slab.position.set(W/2,H/2,0); slab.castShadow=true; hinge.add(slab);
+    const panM=new THREE.MeshStandardMaterial({color:0x171717,roughness:.6});
+    [[.42,2.15,.9],[1.08,2.15,.9],[.42,.85,1.2],[1.08,.85,1.2]].forEach(a=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.5,a[2],.03),panM);m.position.set(a[0],a[1],.06);hinge.add(m);});
+    const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,24,24),new THREE.MeshStandardMaterial({color:0xd8b46a,metalness:.9,roughness:.25}));
+    knob.position.set(W-.16,1.4,.1); hinge.add(knob);
+    // 문틈 빛
+    const gapM=new THREE.MeshBasicMaterial({color:0xfff4e0,transparent:true,opacity:.9,fog:false});
+    const gap=new THREE.Mesh(new THREE.PlaneGeometry(.025,H),gapM); gap.position.set(W/2-.01,H/2,.06); sc.add(gap);
+    const sill=new THREE.Mesh(new THREE.PlaneGeometry(W,.03),gapM); sill.position.set(0,.015,.07); sc.add(sill);
+    // 바닥으로 쏟아지는 빛, 빛기둥
+    const beamTex=tex(64,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,246,230,.9)');g.addColorStop(1,'rgba(255,246,230,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
+    const beamG=new THREE.BufferGeometry(); beamG.setAttribute('position',new THREE.Float32BufferAttribute([-W/2,0,0, W/2,0,0, 2.4,0,7, -2.4,0,7],3)); beamG.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2)); beamG.setIndex([0,2,1,0,3,2]);
+    const beamM=new THREE.MeshBasicMaterial({map:beamTex,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+    const beam=new THREE.Mesh(beamG,beamM); beam.position.y=.012; sc.add(beam);
+    const shaftG=new THREE.BufferGeometry(); shaftG.setAttribute('position',new THREE.Float32BufferAttribute([-W/2,H,0, W/2,H,0, 2.2,0,6.5, -2.2,0,6.5],3)); shaftG.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,1,1,1,0,0,0],2)); shaftG.setIndex([0,2,1,0,3,2]);
+    const shaftM=beamM.clone(); const shaft=new THREE.Mesh(shaftG,shaftM); sc.add(shaft);
     // 빛가루
-    const N=420, g=new THREE.BufferGeometry(), pos=new Float32Array(N*3), sp=new Float32Array(N);
-    for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*1.6;pos[i*3+1]=Math.random()*3;pos[i*3+2]=-Math.random()*.3;sp[i]=.004+Math.random()*.012;}
+    const N=220,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),spd=new Float32Array(N);
+    const seed=i=>{pos[i*3]=(Math.random()-.5)*W;pos[i*3+1]=Math.random()*H;pos[i*3+2]=Math.random()*.4;};
+    for(let i=0;i<N;i++){seed(i);pos[i*3+2]=Math.random()*5;spd[i]=.006+Math.random()*.014;}
     g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    const dust=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.85})); sc.add(dust);
-    // 별
-    const sg=new THREE.BufferGeometry(), spos=new Float32Array(300*3);
-    for(let i=0;i<300;i++){spos[i*3]=(Math.random()-.5)*30;spos[i*3+1]=Math.random()*12+1;spos[i*3+2]=-8-Math.random()*8;}
-    sg.setAttribute('position',new THREE.BufferAttribute(spos,3));
-    sc.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:.05,transparent:true,opacity:.6})));
-    sc.add(new THREE.AmbientLight(0xffffff,.25));
-    const pl=new THREE.PointLight(0xffffff,0,14,1.6); pl.position.set(0,1.4,-.6); sc.add(pl);
+    const dustM=new THREE.PointsMaterial({map:dotT,color:0xfff0c8,size:.03,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+    sc.add(new THREE.Points(g,dustM));
+    // 조명
+    sc.add(new THREE.HemisphereLight(0xd8d4cc,0x080808,.22));
+    const warm=new THREE.SpotLight(0xfff3e0,0,26,.62,.55,1.2); warm.position.set(0,2.6,-3.2); warm.target.position.set(0,0,4); warm.castShadow=true; sc.add(warm); sc.add(warm.target);
     function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
     size(); addEventListener('resize',size);
-    let tx=0,ty=0,drag=false,lx=0,ly=0,open=0,t0=null,vis=false;
-    stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.style.cursor='grabbing';});
-    addEventListener('pointerup',()=>{drag=false;stage.style.cursor='grab';});
-    stage.addEventListener('pointermove',e=>{ if(drag){tx=Math.max(-.9,Math.min(.9,tx+(e.clientX-lx)*.004));ty=Math.max(-.3,Math.min(.5,ty-(e.clientY-ly)*.003));lx=e.clientX;ly=e.clientY;} });
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting; if(vis&&t0===null) t0=performance.now();}).observe(stage);
+    let tx=0,ty=0,drag=false,moved=0,lx=0,ly=0,vis=false,open=0,target=0;
+    stage.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;});
+    addEventListener('pointerup',()=>{ if(drag&&moved<6){ target=target?0:1; if(hint) hint.textContent=target?'다시 누르면 닫혀요':'눌러서 문 열기'; } drag=false; });
+    stage.addEventListener('pointermove',e=>{ if(drag){const dx=e.clientX-lx,dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy); tx=Math.max(-.6,Math.min(.6,tx+dx*.004)); ty=Math.max(-.2,Math.min(.4,ty-dy*.003)); lx=e.clientX; ly=e.clientY;} });
+    stage.style.cursor='pointer';
+    if(hint) hint.textContent='눌러서 문 열기';
+    new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(stage);
+    let last=performance.now();
     function frame(now){
-      requestAnimationFrame(frame); if(!vis) return;
-      const t=reduce?1:Math.min(1,(now-(t0||now))/5200);
-      open=1-Math.pow(1-t,3);
-      hinge.rotation.y=-open*1.45;
-      pl.intensity=open*9; beam.material.opacity=open*.16; glow.material.color.setScalar(.35+open*.65);
+      requestAnimationFrame(frame); const dt=Math.min(.05,(now-last)/1000); last=now; if(!vis) return;
+      open+= (target-open)*(reduce?1:Math.min(1,dt*1.6));
+      const e=open*open*(3-2*open);
+      hinge.rotation.y=-e*1.62;
+      const pulse=reduce?0:(Math.sin(now*.003)*.5+.5);
+      gapM.opacity=(1-e)*(.55+pulse*.45);
+      beamM.opacity=e*.42; shaftM.opacity=e*.1; dustM.opacity=e*.55; starM.opacity=.25+e*.75;
+      warm.intensity=e*42;
       const p=g.attributes.position.array;
-      for(let i=0;i<N;i++){p[i*3+1]+=reduce?0:sp[i];p[i*3+2]+=reduce?0:sp[i]*open*1.4;p[i*3]+=reduce?0:Math.sin(now*.0006+i)*.0015;
-        if(p[i*3+1]>3.2||p[i*3+2]>5){p[i*3]=(Math.random()-.5)*1.4;p[i*3+1]=Math.random()*.6;p[i*3+2]=-.25;}}
+      if(!reduce) for(let i=0;i<N;i++){p[i*3+2]+=spd[i]*(.3+e); p[i*3+1]+=Math.sin(now*.0008+i)*.0015; p[i*3]+=Math.cos(now*.0006+i)*.0012; if(p[i*3+2]>6) seed(i);}
       g.attributes.position.needsUpdate=true;
-      const ax=tx+(reduce?0:Math.sin(now*.00025)*.12);
-      cam.position.x=Math.sin(ax)*7.2; cam.position.z=Math.cos(ax)*7.2; cam.position.y=1.5+ty*2;
-      cam.lookAt(0,1.4,0); r.render(sc,cam);
+      const q=sg.attributes.position.array; if(!reduce) for(let i=0;i<SN;i++){q[i*3+1]+=Math.sin(now*.0005+sv[i])*.002;} sg.attributes.position.needsUpdate=true;
+      const ax=tx+(reduce?0:Math.sin(now*.0002)*.06);
+      const dist=8.2-e*2.6;
+      cam.position.set(Math.sin(ax)*dist,1.55+ty*2-e*.15,Math.cos(ax)*dist);
+      cam.lookAt(0,1.45,-e*2); r.render(sc,cam);
     }
     requestAnimationFrame(frame);
-  } else if(!THREE || !ok){ stage.querySelector('.door3d__fallback').style.display='flex'; }
+  }
 }
 </script>
 <script>
