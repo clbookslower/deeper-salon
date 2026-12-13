@@ -544,7 +544,7 @@ body{overflow-x:clip}
     <li><a href="#c3"><span>03</span>나의 라이브러리를 짓는 다섯 걸음</a></li>
     <li><a href="#c4"><span>04</span>빈자리를 남기는 AI</a></li>
     <li><a href="#prompt"><span>05</span>따라 해 볼 프롬프트</a></li>
-    <li><a href="#skill"><span>06</span>이번 주 스킬 · skill-creator</a></li>
+    <li><a href="#skill"><span>06</span>이번 주 스킬 · discernment-nudge</a></li>
     <li><a href="#reply"><span>06</span>마음 나누기</a></li>
     <li><a href="#reading"><span>07</span>오늘 밤 디퍼리딩</a></li>
     <li><a href="#books"><span>08</span>이번 주의 책 · AI 신간 둘</a></li>
@@ -805,17 +805,16 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <section class="box" id="skill">
   <div class="box__in">
-    <p class="box__k">Skill of the Week · skill-creator</p>
-    <h3>이번 주 스킬 · skill-creator</h3>
+    <p class="box__k">Skill of the Week · discernment-nudge</p>
+    <h3>이번 주 스킬 · discernment-nudge</h3>
     <p class="note">GitHub 별 20만 개(2026-12-14 기준) · 앤스로픽이 직접 공개한 스킬 저장소 anthropics/skills</p>
-    <p>스킬을 만드는 스킬입니다. 오늘 레터의 「나의 라이브러리」에서 첫 칸을 실제로 꽂는 도구입니다. 내가 자주 하는 일을 말하면, 그 일을 어떻게 하는지 묻고 스킬 한 장으로 적어 줍니다. 써 보고 어긋난 곳이 있으면 그 한 줄만 고쳐 다시 꽂게 도와줍니다. 다섯 걸음으로 치면 꽂기와 고쳐 꽂기를 맡습니다.</p>
+    <p>AI가 답을 내놓은 뒤에 물음 두세 개를 덧붙이는 스킬입니다. 계획이나 제안서, 메일 초안처럼 그대로 받아 쓰기 쉬운 답일수록 그렇게 합니다. 이 숫자는 어디서 왔는지, 이 전제가 내 경우에도 맞는지, 빠진 사정은 없는지. 답을 받아 든 사람이 한 번 더 따져 보게 만드는 장치입니다.</p>
+    <p>오늘 레터에서 펠릭스는 바깥의 심판을 일의 맨 앞에 두라고 했습니다. 이 스킬은 그 심판 자리를 사람에게 돌려줍니다. 고르는 일은 여전히 디퍼님의 몫으로 남습니다.</p>
     <p><b>깔기</b> — 클로드 코드 창에 두 줄을 차례로 붙여 넣으세요. 한 번만 하시면 됩니다.</p>
     <pre style="white-space:pre-wrap;overflow-wrap:anywhere">/plugin marketplace add anthropics/skills
-/plugin install example-skills@anthropic-agent-skills</pre>
-    <p><b>쓰기</b> — 클로드 코드를 새로 연 다음, 이렇게 적으세요.</p>
-    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">skill-creator로 내 스킬 하나를 같이 만들자. 내가 매주 하는 일은 [예: 월요일 공지 쓰기]야. 잘된 때와 안 된 때를 먼저 물어보고, 한국어로 진행해 줘.</pre>
-    <p>다 만들면 스킬 이름을 부르는 것만으로 그 일을 같은 방식으로 다시 꺼내 쓸 수 있습니다. 위 프롬프트 ⑤에서 지은 첫 칸을 그대로 스킬로 옮겨도 좋습니다.</p>
-    <div class="acts"><a class="ghost" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener">원작 스킬 보기</a></div>
+/plugin install discernment-nudge@anthropic-agent-skills</pre>
+    <p><b>쓰기</b> — 따로 부르지 않아도 됩니다. 깔아 두면 그대로 받아 쓸 만한 답을 줄 때 끝에 물음이 붙어 나옵니다. 한 대화에 한 번만 붙고, 간단한 질문에는 붙지 않습니다.</p>
+    <div class="acts"><a class="ghost" href="https://github.com/anthropics/skills/tree/main/skills/discernment-nudge" target="_blank" rel="noopener">원작 스킬 보기</a></div>
     <p class="note">원작: github.com/anthropics/skills · 써 보신 이야기는 카톡방에서 나눠 주세요</p>
   </div>
 </section>
