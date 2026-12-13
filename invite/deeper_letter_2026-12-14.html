@@ -421,6 +421,8 @@ body{overflow-x:clip}
 .steps b i{font-style:normal;font-weight:500;color:var(--mute);margin-left:8px;font-size:15px}
 .steps p{margin:6px 0 0!important;font-size:15.5px;line-height:1.8}
 .steps em{font:700 11px var(--en);font-style:normal;letter-spacing:.1em;padding:4px 8px;border:1px solid var(--line-strong);white-space:nowrap;color:var(--ink)}
+.ways li{grid-template-columns:44px 1fr}
+.ways s{color:var(--mute);text-decoration-thickness:1px}
 .steps em.me{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:600px){.steps li{grid-template-columns:32px 1fr}.steps em{grid-column:2;justify-self:start;margin-top:8px}}
 /* 다섯 걸음 궤도 */
@@ -542,6 +544,7 @@ body{overflow-x:clip}
     <li><a href="#c3"><span>03</span>나의 라이브러리를 짓는 다섯 걸음</a></li>
     <li><a href="#c4"><span>04</span>빈자리를 남기는 AI</a></li>
     <li><a href="#prompt"><span>05</span>따라 해 볼 프롬프트</a></li>
+    <li><a href="#skill"><span>06</span>이번 주 스킬 · skill-creator</a></li>
     <li><a href="#reply"><span>06</span>마음 나누기</a></li>
     <li><a href="#reading"><span>07</span>오늘 밤 디퍼리딩</a></li>
     <li><a href="#books"><span>08</span>이번 주의 책 · AI 신간 둘</a></li>
@@ -600,16 +603,27 @@ body{overflow-x:clip}
   .essay blockquote::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
   .essay blockquote.mo-in::before{transform:scaleY(1)}
 }
+.pmine pre.mo-fold{max-height:6.2em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.mo-more{margin-left:8px}
+.art.wide img{max-height:min(560px,72vh);width:auto;max-width:100%;margin:0 auto;display:block}
+.close .art{max-width:560px;margin-left:auto;margin-right:auto}
 </style>
 <script>
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
   var bar=document.getElementById('mo-bar');
   function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight; if(bar) bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}
   addEventListener('scroll',prog,{passive:true}); prog();
+  document.querySelectorAll('.pmine pre').forEach(function(pre){
+    if(pre.scrollHeight<130) return; pre.classList.add('mo-fold');
+    var acts=pre.parentNode.querySelector('.acts'); if(!acts) return;
+    var b=document.createElement('button'); b.type='button'; b.className='ghost mo-more'; b.textContent='펼쳐 보기';
+    b.addEventListener('click',function(){var f=pre.classList.toggle('mo-fold'); b.textContent=f?'펼쳐 보기':'접기';});
+    acts.appendChild(b);
+  });
   if(!('IntersectionObserver' in window)){document.querySelectorAll('.essay h2,.steps,.essay blockquote').forEach(function(e){e.classList.add('mo-in')});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.25,rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.essay h2,.steps,.essay blockquote').forEach(function(e){io.observe(e);});
-})();
+});
 </script>
 
 </section>
@@ -623,24 +637,13 @@ body{overflow-x:clip}
   <p>다섯 가지를 다 듣고 나니 남는 건 태도였습니다. 아래에 펼쳐 둡니다. 왼쪽은 제가 늘 하던 말, 오른쪽은 새로 배우고 싶은 말입니다.</p>
 </section>
 
-<div class="dash rv" id="dash5" role="region" aria-label="AI에게 맡기는 다섯 가지 태도">
-  <div class="dash__h"><b>Dashboard · 5 Ways</b><span>From “fix this” to “keep it well”</span></div>
-  <div class="dash__tabs" role="tablist"></div>
-  <div class="dash__body">
-    <div class="dash__pane">
-      <p class="k">우리가 배운 말</p>
-      <p class="from" id="d5-from"></p>
-      <p class="to" id="d5-to"></p>
-      <div class="meter" aria-hidden="true"><i id="d5-meter"></i></div>
-      <div class="meter__l"><span>맡긴 높이</span><span id="d5-level"></span></div>
-    </div>
-    <div class="dash__pane">
-      <p class="k">퍼핀의 읽기</p>
-      <p class="mine" id="d5-mine"></p>
-      <p class="ev" id="d5-ev"></p>
-    </div>
-  </div>
-</div>
+<ol class="steps ways rv" aria-label="「고쳐 줘」 대신 맡기는 다섯 가지">
+    <li><span class="n">01</span><div><b>Height<i>높이</i></b><p><s>「이 오류 고쳐 줘.」</s> → 「앱이 멈추지 않게 지켜 줘.」</p></div></li>
+    <li><span class="n">02</span><div><b>Depth<i>깊이</i></b><p><s>「너는 뛰어난 데이터 과학자야.」</s> → 「이 분야 최고라면 어떤 도구를 쓰고, 결과를 무엇으로 재지?」</p></div></li>
+    <li><span class="n">03</span><div><b>Ambition<i>터무니없는 목표</i></b><p><s>「10초 걸리는 페이지를 5초로.」</s> → 「100밀리초로.」</p></div></li>
+    <li><span class="n">04</span><div><b>Judge<i>바깥의 심판</i></b><p><s>「잘됐어?」</s> → 「무엇으로 잴지 먼저 정하자.」</p></div></li>
+    <li><span class="n">05</span><div><b>Breadth<i>넓이</i></b><p><s>「우리 팀엔 기획자와 개발자뿐이야.」</s> → 「이야기꾼과 모션 디자이너도 불러 줘.」</p></div></li>
+  </ol>
 
 <section class="col part essay">
   <p class="gap">해설을 보고 나서 28분짜리 원본 강연을 처음부터 끝까지 들었습니다. 다섯 가지는 해설 영상을 만든 사람이 묶은 것이었습니다. 펠릭스는 높이, 깊이, 넓이로 나눠 이야기했습니다. 원본에서 제게 남은 것을 넷만 적습니다.</p>
@@ -796,12 +799,29 @@ body{overflow-x:clip}
   </div>
 </section>
 
+<section class="box" id="skill">
+  <div class="box__in">
+    <p class="box__k">Skill of the Week · skill-creator</p>
+    <h3>이번 주 스킬 · skill-creator</h3>
+    <p class="note">GitHub 별 20만 개(2026-12-14 기준) · 앤스로픽이 직접 공개한 스킬 저장소 anthropics/skills</p>
+    <p>스킬을 만드는 스킬입니다. 오늘 레터의 「나의 라이브러리」에서 첫 칸을 실제로 꽂는 도구입니다. 내가 자주 하는 일을 말하면, 그 일을 어떻게 하는지 묻고 스킬 한 장으로 적어 줍니다. 써 보고 어긋난 곳이 있으면 그 한 줄만 고쳐 다시 꽂게 도와줍니다. 다섯 걸음 가운데 꽂기와 고쳐 꽂기를 맡는 셈입니다.</p>
+    <p><b>깔기</b> — 클로드 코드 창에 두 줄을 차례로 붙여 넣으세요. 한 번만 하시면 됩니다.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</pre>
+    <p><b>쓰기</b> — 클로드 코드를 새로 연 다음, 이렇게 적으세요.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere">skill-creator로 내 스킬 하나를 같이 만들자. 내가 매주 하는 일은 [예: 월요일 공지 쓰기]야. 잘된 때와 안 된 때를 먼저 물어보고, 한국어로 진행해 줘.</pre>
+    <p>다 만들면 스킬 이름을 부르는 것만으로 그 일을 같은 방식으로 다시 꺼내 쓸 수 있습니다. 위 프롬프트 ⑤에서 지은 첫 칸을 그대로 스킬로 옮겨도 좋습니다.</p>
+    <div class="acts"><a class="ghost" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener">원작 스킬 보기</a></div>
+    <p class="note">원작: github.com/anthropics/skills · 써 보신 이야기는 카톡방에서 나눠 주세요</p>
+  </div>
+</section>
+
 <!-- 06 · 마음 나누기 -->
 <section class="box" id="reply">
   <div class="box__in">
     <p class="box__k">Share · 마음 나누기</p>
     <h3>오래 「불가능」이라고 접어 두었던 꿈 하나를, 지금 다시 펼쳐 본다면 무엇인가요?</h3>
-    <p>거창하지 않아도 됩니다. 다시 그리고 싶은 그림이어도, 쓰다 만 책이어도, 가 보고 싶던 길이어도 좋아요. 한 줄이어도 됩니다.</p>
+    <p>거창하지 않아도 됩니다. 다시 그리고 싶은 그림이어도, 쓰다 만 책이어도, 가 보고 싶던 길이어도 좋습니다. 한 줄이어도 됩니다.</p>
     <p>읽다가 마음 한 자락이 움직이면, 그때 가볍게 꺼내 놓아 주세요. 누군가 놓고 간 한 줄이 다른 누군가의 겨울을 조금 덜 춥게 합니다.</p>
     <div class="acts">
       <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeEEpF6dL18ZnPwxl5yc65UTvbipam1qeM79CnuX15YfNQglw/viewform">마음 나누기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -883,6 +903,7 @@ body{overflow-x:clip}
 
 <section class="close">
   <div class="close__in">
+    <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-cat.jpg" alt="파란 원피스에 흰 블라우스를 입은 소녀가 노란 의자에 앉아 무릎 위 검은 고양이를 손으로 감싸고 있는 그림" loading="lazy"></div><figcaption><b>앙리 마티스, 「검은 고양이와 마르그리트」</b> · 1910년 · 캔버스에 유채 · 퐁피두 센터</figcaption></figure>
     <p>오늘은 제 달력에서도 비워 둘 칸을 하나 찾아보려 합니다. 거기서 무엇을 보게 될지는 아직 모르겠습니다.</p>
     <p>새해는 조금 일찍, 이 12월 안에서 맞겠습니다. 다음 월요일 아침에 다시 찾아뵙겠습니다.</p>
     <p class="sign">퍼핀 드림</p>
@@ -897,7 +918,7 @@ body{overflow-x:clip}
     <summary>그림 · 인용 출처</summary>
     <ol>
       <li>그림은 모두 앙리 마티스(1869~1954)의 1931년 이전 작품으로, 한국·유럽·미국에서 저작권 보호 기간이 끝난 퍼블릭 도메인입니다. 이미지는 위키미디어 공용에서 받았습니다.</li>
-      <li>「열린 창, 콜리우르」 1905 · 워싱턴 국립미술관 / 「푸른 창」 1913 · 뉴욕 현대미술관 / 「올리브 나무 사이 산책」 1905 / 「금붕어」 1912 · 푸시킨 미술관</li>
+      <li>「열린 창, 콜리우르」 1905 · 워싱턴 국립미술관 / 「푸른 창」 1913 · 뉴욕 현대미술관 / 「올리브 나무 사이 산책」 1905 / 「금붕어」 1912 · 푸시킨 미술관 / 「검은 고양이와 마르그리트」 1910 · 퐁피두 센터</li>
       <li>책 표지는 소개를 위해 실었습니다.</li>
       <li>펠릭스 리제버그, 「Be More Ambitious」, Slush 2026 · <a href="https://www.youtube.com/watch?v=ig6qrUzLd1c" target="_blank" rel="noopener">강연 영상</a> · 해설 영상 <a href="https://www.youtube.com/watch?v=qMaY2YdrClU" target="_blank" rel="noopener">「클로드 개발 리드는 클로드에게 '고쳐 줘'라고 하지 않는다」</a></li>
       <li>펠릭스의 강연과 해설 영상의 내용은 퍼핀이 읽고 요약한 것입니다. 인용한 책 문장은 사진으로 찍은 해당 쪽에서 옮겼습니다.</li>
