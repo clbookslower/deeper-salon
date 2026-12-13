@@ -572,14 +572,7 @@ body{overflow-x:clip}
   <p class="gap">AI를 쓰면서 제 오래된 버릇을 자주 봅니다. 시키는 일만 시킵니다. 고쳐 달라고만 합니다. 돌아온 답을 그대로 옮겨 적습니다. 새 도구를 쥐고도 하던 대로 합니다. 그렇게 쓰니 편했습니다. 편한 만큼 조금씩 기대게 되었습니다.</p>
   <p>그러다 생각했습니다. AI는 불가능을 배운 적이 없습니다. 안 된다는 말을 듣고 자란 건 우리 쪽입니다. 그렇다면 이 도구가 가장 멀리 가는 때는 쥔 사람이 가장 사람다울 때일지도 모릅니다. 제게 사람다움은 진짜를 알고 싶고 자유롭고 싶고 누군가를 아끼는 마음입니다. AI를 쓰는 동안에도 그 마음만은 제 손에 두고 싶습니다. 사람답게 쓰는 한 시스템이 우리를 가질 수는 없다고 저는 믿습니다.</p>
   <p>이번 레터는 그 믿음을 붙들고 지낸 한 주의 기록입니다. 강연 하나를 듣고, 나만의 라이브러리를 짓는 다섯 걸음을 적고, 책 세 권을 읽었습니다.</p>
-  <figure class="door3d rv" id="door3d">
-    <div class="comic__head"><b>Web 3D · 나만의 세계로</b><span>Into My Own World · tap to open</span></div>
-    <div class="door3d__stage" id="door3d-stage" role="img" aria-label="어둠 속에 문 하나가 천천히 열리고, 문틈으로 흰 빛과 빛가루가 쏟아져 나오는 3D 장면">
-      <div class="door3d__ov"><span>If not now, when?</span><b>지금이 아니면, 언제?</b></div>
-      <div class="door3d__hint">눌러서 문 열기</div>
-      <div class="door3d__fallback">지금이 아니면, 언제?</div>
-    </div>
-  </figure>
+  
 </section>
 
 <!-- 02 · 다섯 가지 -->
@@ -979,84 +972,7 @@ body{overflow-x:clip}
 })();
 </script>
 
-<script type="module">
-const stage=document.getElementById('door3d-stage');
-if(stage){
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hint=stage.querySelector('.door3d__hint');
-  let THREE;
-  try{ THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js'); }catch(e){}
-  const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'));}catch(e){return false;}})();
-  if(!THREE||!ok){ stage.querySelector('.door3d__fallback').style.display='flex'; if(hint) hint.style.display='none'; }
-  else{
-    const r=new THREE.WebGLRenderer({antialias:true}); r.setPixelRatio(Math.min(devicePixelRatio,2));
-    r.toneMapping=THREE.ACESFilmicToneMapping; r.outputColorSpace=THREE.SRGBColorSpace;
-    stage.prepend(r.domElement);
-    const sc=new THREE.Scene(); sc.background=new THREE.Color(0x020207);
-    const cam=new THREE.PerspectiveCamera(50,1,.05,200);
-    function tex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-    const dotT=tex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);});
-    const neb=(c1,c2)=>tex(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,c1);g.addColorStop(.45,c2);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);});
-    // 먼 별
-    {const N=1500,g=new THREE.BufferGeometry(),a=new Float32Array(N*3);for(let i=0;i<N;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(60+Math.random()*60);a.set([v.x,v.y,v.z],i*3);}g.setAttribute('position',new THREE.BufferAttribute(a,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({map:dotT,size:.5,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xbfd0ff})));}
-    // 문 너머 우주: 은하 소용돌이
-    const gal=new THREE.Group(); gal.position.set(0,1.5,-26); sc.add(gal);
-    {const N=9000,g=new THREE.BufferGeometry(),a=new Float32Array(N*3),c=new Float32Array(N*3);const ci=new THREE.Color(0xffe2b0),co=new THREE.Color(0x6a4cff),cm=new THREE.Color(0x29b6ff);
-     for(let i=0;i<N;i++){const arm=i%3,rad=Math.pow(Math.random(),.7)*14,ang=rad*.55+arm*2.094+(Math.random()-.5)*.6;a.set([Math.cos(ang)*rad+(Math.random()-.5)*.8,(Math.random()-.5)*.6*(1-rad/16),Math.sin(ang)*rad+(Math.random()-.5)*.8],i*3);const t=rad/14,col=ci.clone().lerp(t<.5?cm:co,Math.min(1,t*1.4));c.set([col.r,col.g,col.b],i*3);}
-     g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
-     const pts=new THREE.Points(g,new THREE.PointsMaterial({map:dotT,size:.28,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pts.rotation.x=1.15;gal.add(pts);}
-    [['rgba(255,230,190,1)','rgba(255,170,90,.35)',7,0,0],['rgba(140,110,255,.8)','rgba(60,40,180,.25)',22,-3,1],['rgba(60,190,255,.6)','rgba(20,80,200,.2)',18,4,-2]].forEach(n=>{const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:neb(n[0],n[1]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sp.scale.set(n[2],n[2],1);sp.position.set(n[3],n[4],0);gal.add(sp);});
-    // 별의 터널(워프)
-    const TN=1400,tg=new THREE.BufferGeometry(),tp=new Float32Array(TN*3),tsp=new Float32Array(TN);
-    const seedT=i=>{const ang=Math.random()*6.283,rad=.6+Math.random()*2.4;tp[i*3]=Math.cos(ang)*rad;tp[i*3+1]=1.5+Math.sin(ang)*rad;tp[i*3+2]=-25+Math.random()*2;};
-    for(let i=0;i<TN;i++){seedT(i);tp[i*3+2]=-25+Math.random()*24;tsp[i]=.5+Math.random();}
-    tg.setAttribute('position',new THREE.BufferAttribute(tp,3));
-    const tunM=new THREE.PointsMaterial({map:dotT,size:.09,color:0xdfe8ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
-    sc.add(new THREE.Points(tg,tunM));
-    // 문틀(벽에 뚫린 문) — 검은 벽이 우주를 가린다
-    const W=1.6,H=3.0,wallM=new THREE.MeshBasicMaterial({color:0x030306});
-    const mk=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),wallM);m.position.set(x,y,0);sc.add(m);};
-    mk(40,30,-(20+W/2),1.5); mk(40,30,20+W/2,1.5); mk(W,20,0,H+10); mk(W,20,0,-10);
-    // 빛나는 문테
-    const frameM=new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.85,blending:THREE.AdditiveBlending});
-    [[-W/2,H/2,.035,H],[W/2,H/2,.035,H]].forEach(a=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(a[2],a[3]),frameM);m.position.set(a[0],a[1],.01);sc.add(m);});
-    {const m=new THREE.Mesh(new THREE.PlaneGeometry(W+.035,.035),frameM);m.position.set(0,H,.01);sc.add(m);}
-    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:neb('rgba(255,215,160,.55)','rgba(140,110,255,.15)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(6,7,1);halo.position.set(0,1.5,-.2);sc.add(halo);
-    // 문짝
-    const hinge=new THREE.Group(); hinge.position.set(-W/2,0,.02); sc.add(hinge);
-    const door=new THREE.Mesh(new THREE.BoxGeometry(W,H,.06),new THREE.MeshBasicMaterial({color:0x0b0b12}));door.position.set(W/2,H/2,0);hinge.add(door);
-    const edgeM=new THREE.LineBasicMaterial({color:0x8a7bd8,transparent:true,opacity:.5});
-    {const ed=new THREE.LineSegments(new THREE.EdgesGeometry(door.geometry),edgeM);ed.position.copy(door.position);hinge.add(ed);}
-    const knob=new THREE.Mesh(new THREE.SphereGeometry(.05,16,16),new THREE.MeshBasicMaterial({color:0xffd27a}));knob.position.set(W-.16,1.4,.06);hinge.add(knob);
-    function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-    size(); addEventListener('resize',size);
-    let tx=0,ty=0,drag=false,moved=0,lx=0,ly=0,vis=false,open=0,target=0;
-    stage.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ly=e.clientY;});
-    addEventListener('pointerup',()=>{ if(drag&&moved<6){ target=target?0:1; if(hint) hint.textContent=target?'다시 누르면 돌아와요':'눌러서 문 열기'; } drag=false; });
-    stage.addEventListener('pointermove',e=>{ if(drag){const dx=e.clientX-lx,dy=e.clientY-ly; moved+=Math.abs(dx)+Math.abs(dy); tx=Math.max(-.5,Math.min(.5,tx+dx*.003)); ty=Math.max(-.3,Math.min(.3,ty-dy*.003)); lx=e.clientX; ly=e.clientY;} });
-    stage.style.cursor='pointer'; if(hint) hint.textContent='눌러서 문 열기';
-    new IntersectionObserver(es=>{vis=es[0].isIntersecting;}).observe(stage);
-    let last=performance.now();
-    function frame(now){
-      requestAnimationFrame(frame); const dt=Math.min(.05,(now-last)/1000); last=now; if(!vis) return;
-      open+=(target-open)*(reduce?1:Math.min(1,dt*1.3)); const e=open*open*(3-2*open);
-      hinge.rotation.y=-Math.min(1,e*1.4)*1.75;
-      const pulse=reduce?.5:(Math.sin(now*.0025)*.5+.5);
-      frameM.opacity=.45+pulse*.4; halo.material.opacity=.35+pulse*.25+e*.4;
-      gal.rotation.z+=reduce?0:dt*.05; gal.rotation.y+=reduce?0:dt*.02;
-      tunM.opacity=e*.95; tunM.size=.06+e*.08;
-      const p=tg.attributes.position.array, v=(2+e*30)*dt;
-      if(!reduce) for(let i=0;i<TN;i++){p[i*3+2]+=v*tsp[i]; if(p[i*3+2]>1.2) seedT(i);}
-      tg.attributes.position.needsUpdate=true;
-      const z=7.5-e*7.2, ax=tx+(reduce?0:Math.sin(now*.00025)*.05);
-      cam.position.set(Math.sin(ax)*z*.35+ax,1.5+ty*1.5,z);
-      cam.fov=50+e*22; cam.updateProjectionMatrix();
-      cam.lookAt(0,1.5,-20); r.render(sc,cam);
-    }
-    requestAnimationFrame(frame);
-  }
-}
-</script>
+
 <script>
 {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
