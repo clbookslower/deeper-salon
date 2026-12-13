@@ -186,7 +186,7 @@ const lit=new Set();seed=3;while(lit.size<20)lit.add(Math.floor(rnd()*N));
 F.grid=mk(i=>{const c=i%28,r=Math.floor(i/28);return[(c-13.5)*.27,(r-12)*.27,0,lit.has(i)?1:.13]});
 F.helix=mk(i=>{const n=i%18,t=n/17,a=t*Math.PI*3;const big=n===8||n===17;const s=big?.32:.12;return[-6+t*12+R()*s,Math.sin(a)*1.1+R()*s,Math.cos(a)*1.1+R()*s,big?1:n===0?.8:.35]});
 F.orbits=mk(i=>{const o=i%14,k=Math.floor(i/14),a=k/50*Math.PI*2,r=.9+o*.2,ti=o*.45;const x=Math.cos(a)*r,y=Math.sin(a)*r;return[x,y*Math.cos(ti),y*Math.sin(ti),k>46?1:.22]});
-F.converge=mk(i=>{const o=i%14,k=Math.floor(i/14),a=o/14*Math.PI*2,t=Math.pow(k/50,1.4),r=5.2*(1-t);return[Math.cos(a)*r,Math.sin(a)*r*.62,R()*.1*(1-t),.15+.85*t]});
+F.converge=mk(i=>{if(i<520){let x,y;do{const a=rnd()*Math.PI*2,r=2.3*Math.sqrt(rnd());x=Math.cos(a)*r;y=Math.sin(a)*r}while((x-1)**2+(y-.45)**2<2.1**2);return[x+.6,y,R()*.12,.55+.3*rnd()]}if(i<534){const k=i-520,a=k/14*Math.PI*2+.3;return[Math.cos(a)*4.1+.6,Math.sin(a)*2.6,R()*.6,1]}return[R()*8,R()*4.6,R()*3-1,.08+.18*rnd()]});
 F.paths=mk(i=>{const o=i%14,k=Math.floor(i/14),t=k/49,a=o/14*Math.PI*2,ex=Math.cos(a)*(2.2+(o%3)*.7),ey=1.2+((o*37)%14)/14*2.4,ez=Math.sin(a)*(2.2+(o%3)*.7);const top=k>=44,j=top?.16:0;return[ex*t+R()*j,-3.6+(ey+3.6)*Math.sqrt(t)+R()*j,ez*t+R()*j,top?1:.12+.4*t]});
 F.star=mk(()=>{const r=Math.pow(rnd(),2.4)*3.4,u=R(),a=rnd()*Math.PI*2,s=Math.sqrt(1-u*u);return[Math.cos(a)*s*r,u*r,Math.sin(a)*s*r,Math.max(.12,1-r/2.6)]});
 
@@ -222,10 +222,10 @@ if(three){
   renderer.render(scene,cam);requestAnimationFrame(tick)};
  tick();
 }
-const SPIN={sphere:{y:.25,x:.2},drift:{y:.08,x:0},stream:{y:0,x:0},tree:{y:.12,x:0},layers:{y:.15,x:.35},envelope:{y:0,x:0},ring:{y:.6,x:.5},grid:{y:0,x:0},helix:{y:.06,x:.1},orbits:{y:.3,x:.25},converge:{y:0,x:0},paths:{y:.22,x:-.1},star:{y:.15,x:0},drift2:{y:0,x:0},steps:{y:.1,x:0},pent:{y:.25,x:.1},sky:{y:.08,x:-.1},ring2:{y:.5,x:.5}};
+const SPIN={sphere:{y:.25,x:.2},drift:{y:.08,x:0},stream:{y:0,x:0},tree:{y:.12,x:0},layers:{y:.15,x:.35},envelope:{y:0,x:0},ring:{y:.6,x:.5},grid:{y:0,x:0},helix:{y:.06,x:.1},orbits:{y:.3,x:.25},converge:{y:.04,x:0},paths:{y:.22,x:-.1},star:{y:.15,x:0},drift2:{y:0,x:0},steps:{y:.1,x:0},pent:{y:.25,x:.1},sky:{y:.08,x:-.1},ring2:{y:.5,x:.5}};
 
 let at=0;const n=document.getElementById('n'),bar=document.getElementById('bar');
-const show=i=>{at=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));const f=S[i].dataset.f;tg=F[f];spin=SPIN[f];if(grp&&(f==='grid'||f==='envelope'||f==='stream'||f==='converge'))grp.rotation.y=0;n.textContent=(i+1)+' / '+S.length;bar.style.width=((i+1)/S.length*100)+'%'};
+const show=i=>{at=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));const f=S[i].dataset.f;tg=F[f];spin=SPIN[f];if(grp&&(f==='grid'||f==='envelope'||f==='stream'))grp.rotation.y=0;n.textContent=(i+1)+' / '+S.length;bar.style.width=((i+1)/S.length*100)+'%'};
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)show(S.indexOf(e.target))},{root:deck,threshold:[.6]});
 S.forEach(s=>io.observe(s));
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:still?'auto':'smooth',inline:'start'})};
