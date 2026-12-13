@@ -42,7 +42,7 @@ nav button:hover,nav button:focus-visible{border-color:var(--ink);outline:none}
 .s>*{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .s.on>*{opacity:1;transform:none}
 .s.on>*:nth-child(2){transition-delay:.15s}.s.on>*:nth-child(3){transition-delay:.3s}.s.on>*:nth-child(4){transition-delay:.45s}.s.on>*:nth-child(5){transition-delay:.6s}
-h1,h2,.sub,.k{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:700px){.s{padding:12vh 7vw 16vh;background:linear-gradient(to top,rgba(12,12,11,.92) 0,rgba(12,12,11,.7) 45%,rgba(12,12,11,0) 75%)}.s.c{background:rgba(12,12,11,.55)}.logo{width:52px}h2{font-size:clamp(30px,8.6vw,96px)}.huge{font-size:clamp(84px,30vw,300px)}}
 @media(prefers-reduced-motion:reduce){.s>*{transition:none}}
 </style>
@@ -210,7 +210,7 @@ if(three){
  grp=new THREE.Group();grp.add(pts);scene.add(grp);
  gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(G*3),3));
  glow=new THREE.Points(gg,new THREE.PointsMaterial({size:.34,map:pts.material.map,color:0xf2f2ef,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));grp.add(glow);
- const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<h?15:11;cam.updateProjectionMatrix();grp.position.x=w>900?1.6:0};
+ const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<h?15:11;cam.updateProjectionMatrix();grp.position.x=w>900?1.6:0;grp.position.y=w<h?1.6:0;grp.scale.setScalar(w<h?Math.max(.5,w/h*1.05):1)};
  addEventListener('resize',size);size();
  let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  const tick=()=>{const k=still?1:.055,P=geo.attributes.position.array,C=geo.attributes.color.array;
