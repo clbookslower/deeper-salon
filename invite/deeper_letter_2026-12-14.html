@@ -573,6 +573,45 @@ body{overflow-x:clip}
   <p>그러다 생각했습니다. AI는 불가능을 배운 적이 없습니다. 안 된다는 말을 듣고 자란 건 우리 쪽입니다. 그렇다면 이 도구가 가장 멀리 가는 때는 쥔 사람이 가장 사람다울 때일지도 모릅니다. 제게 사람다움은 진짜를 알고 싶고 자유롭고 싶고 누군가를 아끼는 마음입니다. AI를 쓰는 동안에도 그 마음만은 제 손에 두고 싶습니다. 사람답게 쓰는 한 시스템이 우리를 가질 수는 없다고 저는 믿습니다.</p>
   <p>이번 레터는 그 믿음을 붙들고 지낸 한 주의 기록입니다. 강연 하나를 듣고, 나만의 라이브러리를 짓는 다섯 걸음을 적고, 책 세 권을 읽었습니다.</p>
   
+<div class="mo-progress" aria-hidden="true"><span id="mo-bar"></span></div>
+<style>
+.mo-progress{position:fixed;left:0;top:0;right:0;height:2px;z-index:60;pointer-events:none}
+.mo-progress span{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+@media (prefers-reduced-motion: no-preference){
+  .plate img{animation:moDrift 18s cubic-bezier(.25,.1,.25,1) both}
+  @keyframes moDrift{from{transform:scale(1.08) translateY(-1.5%)}to{transform:none}}
+  .plate{overflow:hidden}
+  .art{overflow:hidden}
+  .art img{clip-path:inset(0 0 100% 0);transform:scale(1.06);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),transform 2.4s cubic-bezier(.2,.7,.1,1)}
+  .art.in img{clip-path:inset(0 0 0 0);transform:none}
+  .art figcaption{opacity:0;transition:opacity .8s ease 1s}
+  .art.in figcaption{opacity:1}
+  .essay h2{position:relative}
+  .essay h2::after{content:"";position:absolute;left:0;bottom:-10px;height:1.5px;width:44px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.7,0,.2,1) .2s}
+  .essay h2.mo-in::after{transform:scaleX(1)}
+  .steps li{opacity:0;transform:translateX(-14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+  .steps.mo-in li{opacity:1;transform:none}
+  .steps.mo-in li:nth-child(2){transition-delay:.12s}.steps.mo-in li:nth-child(3){transition-delay:.24s}
+  .steps.mo-in li:nth-child(4){transition-delay:.36s}.steps.mo-in li:nth-child(5){transition-delay:.48s}
+  .steps em.me{position:relative;overflow:hidden}
+  .steps.mo-in em.me::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:moSheen 1.6s ease 1.2s 1 both}
+  @keyframes moSheen{to{transform:translateX(120%)}}
+  .essay blockquote{border-left-color:transparent!important;position:relative}
+  .essay blockquote::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+  .essay blockquote.mo-in::before{transform:scaleY(1)}
+}
+</style>
+<script>
+(function(){
+  var bar=document.getElementById('mo-bar');
+  function prog(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight; if(bar) bar.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')';}
+  addEventListener('scroll',prog,{passive:true}); prog();
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.essay h2,.steps,.essay blockquote').forEach(function(e){e.classList.add('mo-in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.25,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.essay h2,.steps,.essay blockquote').forEach(function(e){io.observe(e);});
+})();
+</script>
+
 </section>
 
 <!-- 02 · 다섯 가지 -->
@@ -631,7 +670,7 @@ body{overflow-x:clip}
   <h2>나의 라이브러리를 짓는 다섯 걸음</h2>
   <p>일이 버거운 날이면 의지부터 탓했습니다. 더 부지런하지 못해서, 더 꼼꼼하지 못해서. 들여다보니 모자란 건 기억이었습니다. 지난달에 잘 풀린 방법을 이번 달에 또 처음부터 찾았습니다. 지난주에 넘어진 데서 이번 주에 또 넘어졌습니다. 일은 했는데 남은 게 없었습니다.</p>
   <p>이번 레터를 쓰며 논문을 찾아 읽었습니다. 지난해 가을부터 AI 연구자들도 같은 문제를 붙들고 있었습니다. 에이전트를 일할수록 똑똑하게 만들려면, 모델을 다시 가르치기보다 일하며 배운 것을 꺼내 쓸 수 있게 쌓아 두는 편이 낫다는 연구들입니다. 스탠퍼드 연구진은 이걸 「자라는 플레이북」이라고 불렀습니다(ACE, 2025). 구글 연구진은 성공한 일과 실패한 일 모두에서 전략을 뽑아 「추론의 은행」에 넣었습니다(ReasoningBank, 2025). 앤스로픽은 일하는 방법을 폴더 하나에 담아 필요할 때만 꺼내 읽게 합니다. 이름은 스킬입니다(Agent Skills, 2025). 올해 나온 연구들은 아예 「스킬 라이브러리」라고 부릅니다.</p>
-  <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-books.jpg" alt="촛대 곁에 낡은 책들이 쌓이고 펼친 책 한 권이 신문 위에 놓인 정물화" loading="lazy"></div><figcaption><b>앙리 마티스, 「책이 있는 정물」</b> · 1890년 · 캔버스에 유채</figcaption></figure>
+  <figure class="art wide rv"><div class="im"><img src="letter-2026-12-14/matisse-redstudio.jpg" alt="온통 붉은 화실 벽에 그동안 그린 그림들이 걸리고 기대어 있고, 탁자와 의자가 선으로만 그려진 그림" loading="lazy"></div><figcaption><b>앙리 마티스, 「붉은 화실」</b> · 1911년 · 캔버스에 유채 · 뉴욕 현대미술관</figcaption></figure>
   <p>읽다 보니 제가 볼트에서 해 오던 일과 같았습니다. 저는 이걸 라이브러리라고 부르기로 했습니다. 남의 책 말고 제가 일하는 방법이 꽂힌 작은 서가. 짓는 걸음을 다섯으로 적어 봅니다.</p>
   <ol class="steps rv" aria-label="나의 라이브러리를 짓는 다섯 걸음">
     <li><span class="n">01</span><div><b>Collect<i>모으기</i></b><p>잘된 일만 남기지 않고 안 된 일도 남깁니다. 구글 연구에서 실패는 다음에 피해 갈 길을 알려 주는 재료였습니다.</p></div><em>AI</em></li>
@@ -859,7 +898,7 @@ body{overflow-x:clip}
     <summary>그림 · 인용 출처</summary>
     <ol>
       <li>그림은 모두 앙리 마티스(1869~1954)의 1931년 이전 작품으로, 한국·유럽·미국에서 저작권 보호 기간이 끝난 퍼블릭 도메인입니다. 이미지는 위키미디어 공용에서 받았습니다.</li>
-      <li>「열린 창, 콜리우르」 1905 · 워싱턴 국립미술관 / 「푸른 창」 1913 · 뉴욕 현대미술관 / 「책이 있는 정물」 1890 / 「금붕어」 1912 · 푸시킨 미술관 / 「춤」 1910 · 에르미타주 미술관</li>
+      <li>「열린 창, 콜리우르」 1905 · 워싱턴 국립미술관 / 「푸른 창」 1913 · 뉴욕 현대미술관 / 「붉은 화실」 1911 · 뉴욕 현대미술관 / 「금붕어」 1912 · 푸시킨 미술관 / 「춤」 1910 · 에르미타주 미술관</li>
       <li>책 표지는 소개를 위해 실었습니다.</li>
       <li>펠릭스 리제버그, 「Be More Ambitious」, Slush 2026 · <a href="https://www.youtube.com/watch?v=ig6qrUzLd1c" target="_blank" rel="noopener">강연 영상</a> · 해설 영상 <a href="https://www.youtube.com/watch?v=qMaY2YdrClU" target="_blank" rel="noopener">「클로드 개발 리드는 클로드에게 '고쳐 줘'라고 하지 않는다」</a></li>
       <li>펠릭스의 강연과 해설 영상의 내용은 퍼핀이 읽고 요약한 것입니다. 인용한 책 문장은 사진으로 찍은 해당 쪽에서 옮겼습니다.</li>
