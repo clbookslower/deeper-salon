@@ -1,0 +1,131 @@
+{
+  "images": [
+    {
+      "file": "now-01.jpg",
+      "title": "Sunrise in the Clearing",
+      "who": "George Percival Gaskell (British, 1868–1934)",
+      "date": "1883–1934",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/1951.471",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "mezzotint",
+      "설명": "동틀 녘 숲 사이 빈터로 빛이 번져 오는 풍경. 메조틴트의 부드러운 명암.",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-02.jpg",
+      "title": "The Doorway",
+      "who": "James McNeill Whistler (American, 1834–1903)",
+      "date": "1880",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/1940.813",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "etching, drypoint and roulette",
+      "설명": "베네치아 운하에 닿은 오래된 문이 활짝 열려 있고, 안쪽 어둠 속에 사람들이 서 있다.",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-03.jpg",
+      "title": "Strandgade, Sunshine",
+      "who": "Vilhelm Hammershøi (Danish, 1864–1916)",
+      "date": "c. 1906",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/2023.38",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "oil on canvas",
+      "설명": "코펜하겐 스트란가데의 고요한 실내. 창으로 든 햇빛이 바닥에 네모로 눕고, 한 여인이 닫힌 문 곁 창가에 서 있다.",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-04.jpg",
+      "title": "Camp Meeting Sketches:  Morning Ablutions",
+      "who": "Winslow Homer (American, 1836–1910)",
+      "date": "1858",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/1942.1355.b",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "wood engraving",
+      "설명": "천막이 늘어선 야영지의 아침, 사람들이 물통과 대야로 저마다 얼굴을 씻는다(잡지 목판화).",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-05.jpg",
+      "title": "Sunshine in an Interior",
+      "who": "Peter Vilhelm Ilsted (Danish, 1861–1933)",
+      "date": "1920",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/2001.58",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "mezzotint",
+      "설명": "창으로 들어온 햇빛이 벽과 바닥에 비스듬히 걸린 빈방 같은 실내. 빈 의자 하나, 구석에서 책을 읽는 사람.",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-06.jpg",
+      "title": "The Sleeping Shepherd",
+      "who": "Samuel Palmer (British, 1805–1881)",
+      "date": "1857",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/1966.186",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "etching",
+      "설명": "넝쿨 그늘 아래 목동이 양 떼 곁에서 잠들어 있고, 멀리 언덕에서는 농부가 소로 밭을 간다.",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    },
+    {
+      "file": "now-07.jpg",
+      "title": "Brother and sister clasping hands",
+      "who": "작자 미상",
+      "date": "c. 1860–65",
+      "museum": "The Cleveland Museum of Art",
+      "rec": "https://clevelandart.org/art/2021.96",
+      "license": "CC0 1.0 (Cleveland Museum of Art Open Access)",
+      "medium": "daguerreotype, half-plate",
+      "설명": "남매가 나란히 앉아 서로 손을 맞잡고 있는 초기 은판사진 초상(원본은 금빛 타원 액자).",
+      "가공": "흑백 변환(ImageOps.grayscale)·긴 변 1600·quality 82"
+    }
+  ],
+  "books": [
+    {
+      "file": "book-han.jpg",
+      "title": "신에 관하여 — 시몬 베유와의 대화",
+      "who": "한병철 지음, 전대호 옮김",
+      "publisher": "김영사",
+      "date": "2025-12-15",
+      "original": "Sprechen über Gott: Ein Dialog mit Simone Weil",
+      "rec": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=379969828",
+      "license": "출판사 표지 이미지(알라딘 상품 이미지) — 도서 소개 목적 인용"
+    },
+    {
+      "file": "book-hersey.jpg",
+      "title": "휴식은 저항이다",
+      "who": "트리샤 허시 지음, 장상미 옮김",
+      "publisher": "갈라파고스",
+      "date": "2024-11-06",
+      "original": "Rest Is Resistance: A Manifesto",
+      "rec": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=351093104",
+      "license": "출판사 표지 이미지(알라딘 상품 이미지) — 도서 소개 목적 인용"
+    },
+    {
+      "file": "book-bauc.jpg",
+      "title": "바우키스의 말 — 제18회 김유정문학상 수상작품집",
+      "who": "배수아(수상작) 외 문지혁·박지영·예소연·이서수·전춘화",
+      "publisher": "은행나무",
+      "date": "2024-10-10",
+      "original": "",
+      "rec": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=349229058",
+      "license": "출판사 표지 이미지(알라딘 상품 이미지) — 도서 소개 목적 인용"
+    },
+    {
+      "file": "book-levi.jpg",
+      "title": "지금이 아니면 언제?",
+      "who": "프리모 레비 지음, 이현경 옮김",
+      "publisher": "돌베개",
+      "date": "2017-04-24",
+      "original": "Se non ora, quando? (1982)",
+      "rec": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=108233843",
+      "license": "출판사 표지 이미지(알라딘 상품 이미지) — 도서 소개 목적 인용",
+      "note": "구판: 김종돈 옮김, 노마드북스, 2010-08-20"
+    }
+  ]
+}
