@@ -19,8 +19,8 @@
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200..700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <script>document.documentElement.className='js'</script>
 <style>
 :root{--bg:#fff;--ink:#0a0a0a;--body:#2a2a2a;--mute:#8c8c8c;--line:#e4e4e4;--g:clamp(16px,2.2vw,32px);--en:Montserrat,Pretendard,sans-serif;--ko:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--rise:cubic-bezier(.2,.7,0,1);color-scheme:light}
@@ -44,7 +44,7 @@ header{height:54px;border-bottom:1px solid var(--ink);display:flex;align-items:c
 header svg:first-child{height:11px;width:auto}header svg+svg{height:9px;width:auto}
 
 /* 1 첫 화면 */
-.hero{height:1330px;padding:0}.hero canvas{inset:0;width:100%;height:100%}
+.hero{height:1060px;padding:0}.hero canvas{inset:0;width:100%;height:100%}
 .hero h1{position:absolute;left:var(--g);top:36px;font:600 min(10.8vw,44px)/.98 var(--en);letter-spacing:-.04em}
 .hero h1 span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.hero h1 i{display:block;font-style:normal}
 .js .hero h1 i{animation:up 1.1s var(--rise) both}.hero h1 span:nth-child(2) i{animation-delay:.08s}.hero h1 span:nth-child(3) i{animation-delay:.16s}
@@ -55,7 +55,7 @@ header svg:first-child{height:11px;width:auto}header svg+svg{height:9px;width:au
 .hero .t p{font-size:15px;line-height:1.65}
 .won{display:flex;align-items:baseline;gap:10px;margin-top:8px;font-size:13px;color:var(--body);flex-wrap:wrap}
 .won strong,.n35{font:600 26px/1.2 var(--en);letter-spacing:-.045em;color:var(--ink);white-space:nowrap}.won strong i,.n35 i{font:700 .68em var(--ko);letter-spacing:-.02em;margin-left:3px}
-.hero .stop{position:absolute;left:48px;right:16px;top:1180px}.stop b{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.35}.stop p{font-size:15px;line-height:1.65}
+.hero .stop{position:absolute;left:48px;right:16px;top:914px}.stop b{display:block;font-size:22px;letter-spacing:-.04em;line-height:1.35}.stop p{font-size:15px;line-height:1.65}
 
 /* 2 대화창 */
 .bars li{padding-bottom:56px}.bars i{display:block;height:8.7px;background:var(--ink);width:calc(64vw);margin-left:calc(var(--g)*-1);transform-origin:0 50%}
@@ -137,6 +137,21 @@ section{padding:158px var(--g)}header{height:60px}
 .end{min-height:900px}.end .x{left:calc(50% + 60px);top:250px}.end .en{font-size:clamp(44px,5vw,72px)}.cta{left:calc(50% + 24px);right:auto;width:420px}.end .y{left:calc(50% + 24px);top:632px}
 .bar{height:64px}.bar div{display:flex;align-items:center;gap:20px;font-size:15px;padding-top:0}.bar a{width:260px}
 }
+/* 휴대폰 */
+@media(max-width:1023px){
+section{padding:80px var(--g)}.ko{margin:14px 0 36px}p{line-height:1.75}
+.hero .t p,.stop p{font-size:16px;line-height:1.6}.won{font-size:14px}.hero .t b{font-size:18px;line-height:1.5}.stop b{font-size:24px}
+.bars li{padding-bottom:40px}.bars li:last-child{padding-bottom:32px}
+.ex{font-size:14px}.hand small{font-size:14px}.hand .s{min-height:112px}.hand .q{min-height:184px}.say{font-size:16px}.hand .me{min-height:178px}
+.made{padding-top:40px}.js .plan{height:960px}.js .plan li{width:140px}.plan em{font-size:12px}.plan span{font-size:14px}
+.lv{height:548px;margin-top:20px}.lv .gd{font-size:14px}.what{margin-top:40px}.what li{padding:22px 0 28px}.what h3 small{font-size:15px;line-height:1.5;margin-top:2px}
+.halt li{height:80px}.halt{margin-bottom:32px}
+.way li{padding:20px 0}.way p,.more p,.more li,details p,.end .info{font-size:16px}.more{padding:56px var(--g) 40px}.more .e,.more em{font-size:14px}.more em{line-height:27px}
+summary{padding:20px 0;min-height:64px}
+.end{min-height:900px}footer{padding:40px var(--g) calc(104px + env(safe-area-inset-bottom))}footer a{padding:11px 0;min-height:48px}
+.bar{height:calc(66px + env(safe-area-inset-bottom))}.bar div{font-size:13px;padding-top:8px}.bar a{width:150px;font-size:17px}
+}
+@media(max-width:374px){.hero .ko{font-size:19px}.hero .t{top:228px}.hero .t b{font-size:17px}.tri .btn{font-size:15px}.halt b{font-size:34px;width:74px;margin-left:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -170,13 +185,13 @@ section{padding:158px var(--g)}header{height:60px}
 <section class="k two made"><div class="stick"><h2 class="en" lang="en">This page was made on this system.</h2><div class="ko">디퍼가 실제로 쓰는 설계도</div>
 <p>발행인이 맨 위에서 한 문장으로 맡기면, 역할을 나눈 에이전트들이 기록과 기준을 읽고 일합니다. 바깥으로 나가는 일은 관문에서 멈추고 발행인의 결재를 기다립니다.</p></div>
 <div class="plan" id="plan"><canvas aria-hidden="true"></canvas><ol>
-<li><b>사람</b><em lang="en">Human in the lead</em><span>맡기고, 정하고, 결재합니다</span></li>
-<li><b>관문</b><em lang="en">Gate</em><span>결재 전에는 나가지 않습니다</span></li>
+<li><b>사람</b><em lang="en">Human in the lead</em><span>맡기고 결재합니다</span></li>
+<li><b>관문</b><em lang="en">Gate</em><span>결재를 기다립니다</span></li>
 <li><b>에이전트 팀</b><em lang="en">Agents</em><span>제작, 검수, 정비, 편집, 발신</span></li>
-<li><b>고슴도치</b><em lang="en">Judgment</em><span>판단 기준과 결정을 잇습니다</span></li>
-<li><b>사막여우</b><em lang="en">Second brain</em><span>기록을 모아 읽을 수 있게 합니다</span></li>
-<li><b>하네스</b><em lang="en">Harness</em><span>Claude Code와 스킬이 움직입니다</span></li>
-<li><b>모델</b><em lang="en">Rented model</em><span>빌려 씁니다. 바뀌어도 기록은 남습니다</span></li></ol></div></section>
+<li><b>고슴도치</b><em lang="en">Judgment</em><span>기준과 결정을 잇습니다</span></li>
+<li><b>사막여우</b><em lang="en">Second brain</em><span>기록을 모아 잇습니다</span></li>
+<li><b>하네스</b><em lang="en">Harness</em><span>Claude Code와 스킬</span></li>
+<li><b>모델</b><em lang="en">Rented model</em><span>빌려 씁니다</span></li></ol></div></section>
 
 <section><h2 class="en" lang="en">Pick the setup that fits.</h2><div class="ko" style="margin-bottom:20px">하시는 일에 맞는 쪽으로</div>
 <p>멀티 에이전트 시스템은 사막여우와 에이전트 팀으로 이루어집니다. 1인 기업 OS에는 고슴도치 경영실이 더해지며, 비용은 따로 안내합니다.</p>
@@ -232,10 +247,10 @@ all('[data-on]').forEach(function(e){seen(e,.3,function(){e.classList.add('on')}
 
 /* 1 */
 var hero=$('#hero'),hc=hero.querySelector('canvas'),q=0,tail=0,intro=0,stopped=false;
-function drawHero(){var f=fit(hc,'#0a0a0a'),g=f.g,w=f.w,m=wide(),x0=m?w/2+24:20,y0=m?0:240,y1=m?1236:1186,mid=m?w*.74:w*.5,W=m?w*.235:w*.475,p=m?.24:.17,a=m?.04:.17,z=m?.44:.5,b=m?.52:.56,lw=m?.9:.75,gap=m?72:56;g.lineWidth=lw;
+function drawHero(){var f=fit(hc,'#0a0a0a'),g=f.g,w=f.w,m=wide(),x0=m?w/2+24:20,y0=m?0:240,y1=m?1236:920,mid=m?w*.74:w*.5,W=m?w*.235:w*.475,p=m?.24:.17,a=m?.04:.2,z=m?.44:.54,b=m?.52:.58,lw=m?.9:.75,gap=m?72:56;g.lineWidth=lw;
 for(var i=0;i<48;i++){var t=(i-23.5)/23.5,d=.02*t,qi=q-.05*(1-q)*((i*37)%48)/47;g.beginPath();for(var s=0;s<=220;s++){var u=s/220;if(u>qi)break;var e=ss(a+d,z+d,u)*(1-ss(b+d,.93,u));g.lineTo(x0+t*23.5*p*(1-e)+e*(mid-x0+W*shape(t,u)),y0+u*(y1-y0))}g.stroke()}
 if(tail>0){var k=47*p+lw;g.fillRect(x0-k/2,y1+gap,k,(f.h-y1-gap)*tail)}}
-function heroTarget(){var m=wide(),y0=m?0:240,y1=m?1236:1186,top=hero.getBoundingClientRect().top;return Math.min(1,Math.max(0,(-top+innerHeight*.88-y0)/(y1-y0)))}
+function heroTarget(){var m=wide(),y0=m?0:240,y1=m?1236:920,top=hero.getBoundingClientRect().top;return Math.min(1,Math.max(0,(-top+innerHeight*.88-y0)/(y1-y0)))}
 function heroStep(){var n=still?1:heroTarget()*intro;if(n>q){q=n;drawHero()}if(q>=1&&!stopped){stopped=true;$('#stop').classList.add('on');setTimeout(function(){tween(500,function(p){tail=p;drawHero()})},still?0:600)}}
 
 /* 3 */
@@ -257,8 +272,8 @@ if(a==='fix'){say.textContent='고칠 곳을 적어 다시 맡깁니다.';sent=0
 
 /* 4 */
 var plan=$('#plan'),pc=plan.querySelector('canvas'),pli=all('#plan li'),pq=0;
-var net=(function(){var a=[],x=7,n=function(){x=(x*73+41)%997;return x/997-.5};for(var i=0;i<36;i++)a.push([((i%6)-2.5)*.31+n()*.24,(Math.floor(i/6)-2.5)*.31+n()*.24]);return a})();
-function drawPlan(){var f=fit(pc,'#f2f2ef'),g=f.g,w=f.w,m=w>560,S=m?184:154,top=m?110:96,A=m?210:Math.min(124,w*.315),B=A*.5,cx=w-A-2,tip=pq*(f.h+120);
+var net=(function(){var a=[],x=7,n=function(){x=(x*73+41)%997;return x/997-.5};for(var i=0;i<36;i++)a.push([((i%6)-2.5)*.31+n()*.24,(Math.floor(i/6)-2.5)*.31+n()*.24]);return a})(),edge=[];net.forEach(function(p,i){net.map(function(q,j){return[Math.hypot(p[0]-q[0],p[1]-q[1]),j]}).sort(function(a,b){return a[0]-b[0]}).slice(1,4).forEach(function(z){edge.push([p,net[z[1]]])})});
+function drawPlan(){var f=fit(pc,'#f2f2ef'),g=f.g,w=f.w,m=w>560,S=m?184:134,top=m?110:92,A=m?210:Math.min(124,w*.315),B=A*.5,cx=w-A-2,tip=pq*(f.h+120);
 var yc=function(k){return top+k*S};
 function P(u,v,y){return[cx+(u-v)/2*A,y+(u+v)/2*B]}
 function poly(pts,y,close){g.beginPath();pts.forEach(function(p){var q=P(p[0],p[1],y);g.lineTo(q[0],q[1])});if(close)g.closePath()}
@@ -276,7 +291,7 @@ g.lineWidth=.75;
 if(k===1){poly(sq(.34),y0,true);g.stroke()}
 if(k===2)for(i=-2;i<=2;i++){var c=i*.36;poly([[c-.12,-.78],[c+.12,-.78],[c+.12,.78],[c-.12,.78]],y0,true);if(i===0)g.stroke();else g.stroke();}
 if(k===3)for(i=1;i<=6;i++){poly(sq(i*.145),y0,true);g.stroke()}
-if(k===4){net.forEach(function(p,i){net.map(function(q,j){return[Math.hypot(p[0]-q[0],p[1]-q[1]),j]}).sort(function(a,b){return a[0]-b[0]}).slice(1,4).forEach(function(z){poly([p,net[z[1]]],y0);g.stroke()})});net.forEach(function(p,i){var q=P(p[0],p[1],y0);g.beginPath();g.arc(q[0],q[1],i%6?1.8:3.4,0,7);g.fill()})}
+if(k===4){edge.forEach(function(e){poly(e,y0);g.stroke()});net.forEach(function(p,i){var q=P(p[0],p[1],y0);g.beginPath();g.arc(q[0],q[1],i%6?1.8:3.4,0,7);g.fill()})}
 if(k===5)for(i=1;i<8;i++){var z=-1+i*.25;poly([[z,-1],[z,1]],y0);g.stroke();poly([[-1,z],[1,z]],y0);g.stroke()}
 g.globalAlpha=1}}
 function planStep(){var b=plan.getBoundingClientRect(),n=still?1:Math.min(1,Math.max(0,(innerHeight*.9-b.top)/(b.height+60)));if(n>pq){pq=n;drawPlan()}}
@@ -300,7 +315,7 @@ function drawEnd(){var f=fit(ec,'#f2f2ef'),g=f.g,w=f.w,x0=wide()?w/2+24:20;for(v
 
 /* 띠 */
 var bar=$('#bar'),s3=$('#s3');
-function barStep(){var h=innerHeight,b=s3.getBoundingClientRect(),v=Math.min(h,b.bottom)-Math.max(0,b.top);bar.classList.toggle('on',scrollY>h*.9&&v<h*.12&&end.getBoundingClientRect().top>h*.92)}
+function barStep(){var h=innerHeight,b=s3.getBoundingClientRect(),v=Math.min(h,b.bottom)-Math.max(0,b.top);bar.classList.toggle('on',(wide()?scrollY>h*.9:intro>=1)&&v<h*(wide()?.12:.3)&&end.getBoundingClientRect().top+(wide()?0:420)>h*.92)}
 
 function all3(){drawHero();drawHand();drawPlan();drawLv();drawEnd()}
 function tick(){heroStep();planStep();barStep()}
