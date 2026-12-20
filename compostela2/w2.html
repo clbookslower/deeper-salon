@@ -54,7 +54,7 @@ h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:700px){.s{padding:12vh 7vw 16vh;background:linear-gradient(to top,rgba(12,12,11,.92) 0,rgba(12,12,11,.7) 45%,rgba(12,12,11,0) 75%)}.s.c{background:rgba(12,12,11,.55)}.logo{width:52px}h2{font-size:clamp(30px,8.6vw,96px)}.huge{font-size:clamp(84px,30vw,300px)}}
 @media(prefers-reduced-motion:reduce){.s>*{transition:none}}
 .s a,.s button{pointer-events:auto}
-.s h1,.s h2,.s .sub,.s .f,.s .k{text-shadow:0 0 18px #0c0c0b,0 0 6px #0c0c0b}.f{max-width:40em}.src{margin-top:26px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--faint)}
+.s h1,.s h2,.s .sub,.s .f,.s .k{text-shadow:0 0 18px #0c0c0b,0 0 6px #0c0c0b}.f{max-width:40em}.dash{justify-content:center;padding:11vh 7vw 13vh}.dash h2{font-size:clamp(28px,3.4vw,54px)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}.grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:rgba(242,242,239,.025);border:1px solid var(--line);border-radius:14px;padding:12px 16px 15px;color:var(--ink);font:500 14px/1.4 Pretendard;cursor:pointer;transition:border-color .2s}.grid button:hover,.grid button:focus-visible{border-color:var(--ink);outline:none}.grid i{display:block;width:100%;height:17vh}.grid b{font-size:clamp(15px,1.25vw,20px);font-weight:700}.grid span{color:#a9a9a4;font-size:clamp(12px,1vw,15px);word-break:keep-all}@media(max-width:700px){.s.dash{background:none;justify-content:flex-start;padding:10vh 5vw 12vh}.dash .k{margin-bottom:8px}.grid{grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.grid button{padding:6px 11px 8px;gap:0}.grid i{height:7.4vh}.grid b{font-size:14px}.grid span{font-size:11.5px}}#ov{width:auto;padding:0 16px;border-radius:99px;font:600 13px/1 Pretendard}.src{margin-top:26px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--faint)}
 .src:hover,.links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}.links a{color:var(--ink);font-size:clamp(14px,1.3vw,18px);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--faint)}
 .box{margin-top:26px;max-width:40em;border:1px solid var(--faint);border-radius:14px;padding:18px 22px;background:rgba(12,12,11,.78);font-size:clamp(15px,1.4vw,20px);line-height:1.6;white-space:pre-wrap;word-break:keep-all}
@@ -75,6 +75,10 @@ h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
 
 <section class="s" data-f="ridge">
  <div class="k">한 주 나눔</div><h2>이번 주,<br>AI 에이전트를<br>어떻게 쓰셨나요?</h2><div class="sub dim">화면 공유도 좋고, 말씀으로 나누셔도 좋아요.</div>
+</section>
+
+<section class="s dash" data-f="dash">
+ <div class="k">스탠퍼드 CS329Z 1강 · 누르면 그 장으로 가요</div><h2>1강 한눈에</h2><div class="grid"><button type="button" data-go="iris"><i></i><b>에이전트</b><span>지각하고 행동한다</span></button><button type="button" data-go="ctx"><i></i><b>맥락 내 학습</b><span>가중치는 그대로</span></button><button type="button" data-go="links"><i></i><b>사고의 연쇄</b><span>단계를 밟아 푼다</span></button><button type="button" data-go="react"><i></i><b>ReAct</b><span>생각, 행동, 관찰</span></button><button type="button" data-go="vote"><i></i><b>자기 일관성</b><span>여러 번 풀고 고른다</span></button><button type="button" data-go="refl"><i></i><b>리플렉션</b><span>틀린 이유를 다음에 쓴다</span></button><button type="button" data-go="multi"><i></i><b>여럿의 추론</b><span>토론과 오케스트레이션</span></button><button type="button" data-go="mem"><i></i><b>기억</b><span>일화, 의미, 절차</span></button><button type="button" data-go="tool"><i></i><b>도구 호출</b><span>결과가 맥락으로</span></button><button type="button" data-go="layers"><i></i><b>세 층</b><span>시스템, 데이터, 평가</span></button></div>
 </section>
 
 <section class="s" data-f="iris">
@@ -118,7 +122,15 @@ h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
 </section>
 
 <section class="s" data-f="mem">
- <div class="k">기억의 세 종류</div><h2>무엇을<br>기억하게 할까</h2><div class="chips"><span><b>일화 기억</b>있었던 일을 그대로</span><span><b>의미 기억</b>중요한 내용을 간추려</span><span><b>절차 기억</b>일하는 방법, 곧 스킬</span></div><a class="src" href="https://www.youtube.com/watch?v=DGI4vucR71w&t=2690s" target="_blank" rel="noopener">1강 44:50 보기</a>
+ <div class="k">기억의 세 종류</div><h2>무엇을<br>기억하게 할까</h2><div class="chips"><span><b>일화 기억</b>있었던 일을 그대로</span><span><b>의미 기억</b>중요한 내용을 간추려</span><span><b>절차 기억</b>일하는 방법, 곧 스킬</span></div><div class="f">지난 일을 맥락 창에 다 담을 수 없고, 담아도 필요한 것을 찾기 어려워서 기억이 따로 필요해요</div><a class="src" href="https://www.youtube.com/watch?v=DGI4vucR71w&t=2690s" target="_blank" rel="noopener">1강 44:50 보기</a>
+</section>
+
+<section class="s" data-f="tool">
+ <div class="k">도구 호출 · tool calling</div><h2>고르고 실행하고<br>맥락으로</h2><div class="sub">도구를 고르고, 필요한 값을 채워 검사한 뒤 실행해요. 결과는 맥락으로 돌아와 다음 판단에 쓰여요.</div><a class="src" href="https://www.youtube.com/watch?v=DGI4vucR71w&t=3525s" target="_blank" rel="noopener">1강 58:45 보기</a>
+</section>
+
+<section class="s" data-f="layers">
+ <div class="k">에이전트를 보는 세 층</div><h2>어느 층의<br>문제일까</h2><div class="chips"><span><b>시스템</b>무엇을 어떻게 연결했나</span><span><b>데이터</b>무엇을 배우고 맥락으로 받나</span><span><b>평가</b>잘했는지 어떻게 재나</span></div><div class="f">에이전트가 기대만큼 일하지 못할 때 먼저 던질 질문이에요</div><a class="src" href="https://www.youtube.com/watch?v=DGI4vucR71w&t=3279s" target="_blank" rel="noopener">1강 54:39 보기</a>
 </section>
 
 <section class="s" data-f="wf">
@@ -225,7 +237,7 @@ description: 질문 하나를 서로 모르는 세 에이전트가 따로 풀고
 남겨 달라고 하면 이 스킬 폴더의 `notes.md` 끝에 날짜와 그 한 줄만 더한다. 이름, 연락처, 고객 정보, 돈에 관한 값은 적지 않는다. 대답이 없으면 남기지 않는다.
 ===== 스킬 끝 =====
 </pre>
-<nav><button id="pv" aria-label="이전 장">←</button><span id="n"></span><button id="nx" aria-label="다음 장">→</button></nav>
+<nav><button id="ov" type="button">1강 한눈에</button><button id="pv" aria-label="이전 장">←</button><span id="n"></span><button id="nx" aria-label="다음 장">→</button></nav>
 <div class="bar" id="bar"></div>
 
 <script>
@@ -240,14 +252,14 @@ const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,
 const hs=n=>fr(sin(n*127.1+3.7)*43758.5453);
 const size=()=>{W=innerWidth;H=innerHeight;D=min(devicePixelRatio||1,W>1600?1.5:2);cvs.width=W*D;cvs.height=H*D;if(cur)place(cur)};
 // 장면 자리: [가로 중심, 세로 중심, 크기], 넓은 화면 기준
-const AT={mind:[.73,.46,.43],ridge:[.5,.5,.5],iris:[.715,.36,.225],gyro:[.72,.42,.235],ctx:[.715,.35,.225],links:[.7,.36,.225],faith:[.725,.37,.225],react:[.74,.43,.265],pct:[.66,.32,.235],vote:[.68,.34,.215],refl:[.72,.33,.225],multi:[.72,.35,.225],mem:[.725,.35,.22],wf:[.72,.37,.225],braid:[.7,.36,.25],sheet:[.79,.37,.29],ask:[.8,.38,.27],doubt:[.7,.24,.17],duo:[.74,.34,.2],sky:[.74,.42,.34]};
-const place=f=>{const p=AT[f];if(W>900){cx=W*p[0];cy=H*p[1];U=min(H*p[2],W*p[2]*.6)}else{cx=W*.5;cy=H*(f==='ask'||f==='sheet'?.25:.28);U=min(W*.225,H*.14)*({mind:1.6,sky:1.4,react:1.15,sheet:1.15,ask:1.1,duo:.95}[f]||1);if(f==='pct')cx=W*.4;if(f==='vote')cx=W*.45}};
+const AT={mind:[.73,.46,.43],ridge:[.5,.5,.5],iris:[.715,.36,.225],gyro:[.72,.42,.235],ctx:[.715,.35,.225],links:[.7,.36,.225],faith:[.725,.37,.225],react:[.74,.43,.265],pct:[.66,.32,.235],vote:[.68,.34,.215],refl:[.72,.33,.225],multi:[.72,.35,.225],mem:[.725,.35,.22],tool:[.72,.33,.225],layers:[.7,.36,.215],dash:[.5,.5,.3],wf:[.72,.37,.225],braid:[.7,.36,.25],sheet:[.79,.37,.29],ask:[.8,.38,.27],doubt:[.7,.24,.17],duo:[.74,.34,.2],sky:[.74,.42,.34]};
+const place=f=>{const p=AT[f];if(W>900){cx=W*p[0];cy=H*p[1];U=min(H*p[2],W*p[2]*.6)}else{cx=W*.5;cy=H*(f==='ask'||f==='sheet'?.25:.28);U=min(W*.225,H*.14)*({mind:1.6,sky:1.4,react:1.15,sheet:1.15,ask:1.1,duo:.95}[f]||1);if(f==='pct')cx=W*.4;if(f==='vote')cx=W*.45;if(f==='layers'){cx=W*.42;cy=H*.235;U*=.85}}};
 const X=x=>cx+x*U,Y=y=>cy-y*U,C=a=>`rgba(242,242,239,${a<0?0:a>1?1:a})`;
 const pl=(P,a,w=1)=>{if(a<=.004||P.length<2)return;g.strokeStyle=C(a);g.lineWidth=w;g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)g.lineTo(P[i][0],P[i][1]);g.stroke()};
 const cv=(f,a,b,n)=>{const r=[];for(let i=0;i<=n;i++)r.push(f(a+(b-a)*i/n));return r};
 const halo=document.createElement('canvas');halo.width=halo.height=128;{const x=halo.getContext('2d'),q=x.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,252,1)');q.addColorStop(.08,'rgba(250,250,246,.85)');q.addColorStop(.25,'rgba(242,242,239,.22)');q.addColorStop(.6,'rgba(242,242,239,.05)');q.addColorStop(1,'rgba(242,242,239,0)');x.fillStyle=q;x.fillRect(0,0,128,128)}
 const gl=(x,y,r,a=1)=>{if(a<=.004)return;g.globalAlpha=cl(a);g.drawImage(halo,x-r,y-r,r*2,r*2);g.globalAlpha=1};
-const tx=(s,x,y,a=.8,z=15,al='center')=>{g.font=`600 ${max(12,z*(W>900?min(1.25,W/1440):.86))}px Pretendard,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=C(a);g.fillText(s,x,y)};
+let mute=false;const tx=(s,x,y,a=.8,z=15,al='center')=>{if(mute)return;g.font=`600 ${max(12,z*(W>900?min(1.25,W/1440):.86))}px Pretendard,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=C(a);g.fillText(s,x,y)};
 // 길 f(0~1)을 따라 달리는 빛과 꼬리
 const run=(f,h,len=.16,a=1,w=2.4,r=.16)=>{if(h<=0)return;const e=min(h,1),n=18;let p=f(max(0,h-len));for(let i=1;i<=n;i++){const u=max(0,h-len+len*i/n);if(u>1)break;const q=f(u);pl([p,q],a*pow(i/n,1.7),w);p=q}if(h<=1)gl(...f(e),U*r,a)};
 const r3=(x,y,z,ry,rx)=>{const c=cos(ry),s=sin(ry),x1=x*c+z*s,z1=z*c-x*s,d=cos(rx),e=sin(rx),y1=y*d-z1*e,z2=y*e+z1*d,k=4.2/(4.2-z2);return[X(x1*k),Y(y1*k),z2]};
@@ -277,7 +289,7 @@ faith(t,k){const a=u=>[X(mix(-1.9,1.9,u)),Y(.72+.03*sin(u*9+t))],b=u=>{const e=s
 react(t,k){const per=10,u=fr(t/per),N=3,f=v=>{const a=PI/2-v*N*T2,r=mix(1.12,.34,v)*(1+.05*sin(v*40));return[X(cos(a)*r*1.12),Y(sin(a)*r)]};for(let j=-5;j<6;j++)pl(cv(v=>{const p=f(v);return[p[0]+j*1.5*cos(v*8+t*.4),p[1]+j*1.5*sin(v*6+t*.3)]},0,k,220),j?.07:.22);const h=min(1,u*1.18),L=['생각','행동','관찰'];run(f,h,.14,1,3.4,.26);for(let i=0;i<3;i++){const a=PI/2-i*T2/3,ph=abs(fr(h*N-i/3+.5)-.5),on=pow(1-cl(ph*5),1.5)*(h<1?1:0),x=X(cos(a)*1.42),y=Y(sin(a)*1.24);gl(X(cos(a)*1.25),Y(sin(a)*1.12),U*(.16+.35*on),.45+.55*on);tx(L[i],x+(i===1?U*.2:i===2?-U*.2:0),y-(i?-U*.12:U*.08),.5+.5*on,18)}const z=ez((h-.93)/.07)*(1-ez((u-.95)/.05));gl(X(0),Y(0),U*(.3+1.1*z),.25+.75*z);ringO(X(0),Y(0),U*.2,.5)},
 // 틀린 답 100개 가운데 환각이 원인인 것
 pct(t,k){const u=fr(t/8),off=ez((u-.42)/.2)*(1-ez((u-.94)/.06)),s=.185;let c=0;for(let i=0;i<100;i++){const x=(i%10-4.5)*s,y=(4.5-floor(i/10))*s,on=i<56,r=cl(k*2.2-i/90);pl([[X(x)-U*.07,Y(y)-U*.07],[X(x)+U*.07,Y(y)-U*.07],[X(x)+U*.07,Y(y)+U*.07],[X(x)-U*.07,Y(y)+U*.07],[X(x)-U*.07,Y(y)-U*.07]],.2*r);if(on){const d=cl(off*1.8-hs(i)*.8),a=hs(i+9)*T2,q=d*d*(1.6+hs(i+4)*1.6),px=X(x+cos(a)*q),py=Y(y+sin(a)*q),w=U*.07*(1-d*.6);if(d<1){c+=d<.5;g.save();g.translate(px,py);g.rotate(d*5*(hs(i+2)-.5));g.fillStyle=C(.93*r*(1-d));g.fillRect(-w,-w,w*2,w*2);g.restore();if(d>0)gl(px,py,U*.3*(1-d),.7*(1-d))}}}
- const na=k*min(1,abs(off-.5)*2.4);tx(off<.5?'사고의 연쇄':'ReAct',X(1.75),Y(.32),na,18);g.font=`200 ${U*.5}px Montserrat`;g.fillStyle=C(na);g.textAlign='center';g.fillText(off<.5?'56%':'0%',X(1.75),Y(-.08))},
+ const na=k*min(1,abs(off-.5)*2.4);tx(off<.5?'사고의 연쇄':'ReAct',X(1.75),Y(.32),na,18);if(!mute){g.font=`200 ${U*.5}px Montserrat`;g.fillStyle=C(na);g.textAlign='center';g.fillText(off<.5?'56%':'0%',X(1.75),Y(-.08))}},
 // 자기 일관성: 일곱 번 따로 풀고 많이 모인 답을 고른다
 vote(t,k){const u=fr(t/7),h=u*1.5,A=[0,1,0,0,1,0,0];let a=0,b=0;A.forEach((q,j)=>{const f=v=>{const e=sin(v*PI),y1=q?-.72:.5;return[X(mix(-1.9,1.35,v)),Y(mix(0,y1,ez(v))+e*((j-3)*.3+.16*sin(v*13+j*2.1)+.08*sin(v*29+j)))]};for(let i=-2;i<3;i++)pl(cv(v=>{const p=f(v);return[p[0],p[1]+i*2]},0,k,64),i?.07:.24);const hh=h*(1+.18*hs(j+3))-.04*j;run(f,hh,.22,1,2.6,.15);if(hh>=1)q?b++:a++});const z=ez((h-1.1)/.15)*(1-ez((u-.95)/.05));gl(X(-1.9),Y(0),U*.3,k);ringO(X(1.35),Y(.5),U*.18,.6*k);ringO(X(1.35),Y(-.72),U*.18,.35*k);gl(X(1.35),Y(.5),U*(a*.1+.95*z),.35+.65*z);gl(X(1.35),Y(-.72),U*b*.1,.5);if(z)ringO(X(1.35),Y(.5),U*(.18+.9*fr(t*.6)),.5*z*(1-fr(t*.6)));tx('답 A  '+a,X(1.95),Y(.5),.95*k,17);tx('답 B  '+b,X(1.95),Y(-.72),.5*k,17)},
 // 리플렉션: 빗나간 이유를 적고 다시 시도한다
@@ -289,6 +301,23 @@ multi(t,k){const c=-1.1,P=[0,1,2,3].map(i=>{const a=i/4*T2+PI/4+t*.06;return[X(c
 mem(t,k){const x0=-1.55,x1=0,x2=1.55;for(let i=0;i<9;i++){const u=fr(i/9+t*.05),y=mix(-.75,.75,u),z=mix(.3,-.3,u),a=sin(u*PI)*k,w=.48;const P=[[x0-w+z*.4,y-.12],[x0+w+z*.4,y-.12],[x0+w+z*.4+.13,y+.13],[x0-w+z*.4+.13,y+.13],[x0-w+z*.4,y-.12]].map(p=>[X(p[0]),Y(p[1])]);pl(P,.75*a,1.3);pl([[X(x0-.35+z*.4),Y(y)],[X(x0-.35+z*.4+.7*hs(i)),Y(y)]],.9*a,2)}
  for(let i=0;i<70;i++){const a=hs(i)*T2,u=fr(t*.16+hs(i+50)),r=mix(.92,.06,ez(u)),e=a+(1-u)*.9,q=r+.14*(1-u)+.02;pl([[X(x1+cos(e)*r),Y(sin(e)*r)],[X(x1+cos(e+.05)*q),Y(sin(e+.05)*q)]],.75*sin(u*PI)*k,1.3)}gl(X(x1),Y(0),U*(.5+.07*sin(t*2)),k);
  const f=v=>{const a=v*T2;return[X(x2+sin(a)*.58),Y(sin(a*2)*.36)]};for(let j=-4;j<5;j++)pl(cv(v=>{const p=f(v);return[p[0]+j*2*cos(v*T2),p[1]+j*2]},0,k,90),j?.13:.5);const h=fr(t*.26);for(let i=0;i<26;i++)pl([f(h-i*.007),f(h-(i+1)*.007)],1-i/26,3);gl(...f(h),U*.22,k);tx('일화 기억',X(x0+.06),Y(1.18),.9*k);tx('의미 기억',X(x1),Y(1.18),.9*k);tx('절차 기억',X(x2),Y(1.18),.9*k)},
+// 도구 호출: 고르고, 채우고, 검사하고, 실행한 결과가 맥락으로 돌아온다
+tool(t,k){const L=['선택','인자','검증','실행','결과'],u=fr(t/8)*7.2,xs=i=>-1.72+i*.86,R=.3,back=v=>[X(mix(xs(4),xs(0),v)),Y(.18-R-.02-sin(v*PI)*.72)];for(let j=-2;j<3;j++)pl(cv(v=>{const p=back(v);return[p[0],p[1]+j*3]},0,k,50),j?.07:.28);tx('맥락',X(0),Y(-1.1),.85*k,16);
+ for(let i=0;i<5;i++){const x=xs(i),y=.18,d=u-i*1.05,on=d>0?(d<1.05?1:.45*(1-ez((u-6.9)/.3))):0,q=cl(d/.8);if(i<4){pl([[X(x+R+.02),Y(y)],[X(xs(i+1)-R-.02),Y(y)]],.25*k);run(v=>[X(mix(x+R,xs(i+1)-R,v)),Y(y)],(d-.75)*3.2,.6,1,3,.12)}ringO(X(x),Y(y),U*R,.22+.75*on,1.2+on);if(on===1)gl(X(x),Y(y),U*.75,.5*sin(q*PI));const a=.25+.75*on;
+ if(i===0)for(let m=0;m<3;m++){const s=m===1&&d>.35;ringO(X(x+(m-1)*.16),Y(y),U*.05,s?1:a*.6,s?2:1);if(s)gl(X(x),Y(y),U*.18,on+.3)}
+ if(i===1)for(let m=0;m<3;m++){pl([[X(x-.15),Y(y+.11-m*.11)],[X(x+.15),Y(y+.11-m*.11)]],.2);pl([[X(x-.15),Y(y+.11-m*.11)],[X(x-.15+.3*cl(q*3-m)),Y(y+.11-m*.11)]],d>0?a:0,2.6)}
+ if(i===2){const P=[[X(x-.13),Y(y)],[X(x-.03),Y(y-.11)],[X(x+.15),Y(y+.12)]];pl(P,.2,2);if(d>0)pl(cv(v=>v<.4?[mix(P[0][0],P[1][0],v/.4),mix(P[0][1],P[1][1],v/.4)]:[mix(P[1][0],P[2][0],(v-.4)/.6),mix(P[1][1],P[2][1],(v-.4)/.6)],0,q,20),a,3)}
+ if(i===3)for(let m=0;m<18;m++){const e=m/18*T2+t*(on===1?2.2:.2),r1=.07,r2=.07+(.07+.1*abs(sin(m*2.3+t*5)))*(on===1?1:.5);pl([[X(x+cos(e)*r1),Y(y+sin(e)*r1)],[X(x+cos(e)*r2),Y(y+sin(e)*r2)]],a,1.6)}
+ if(i===4){pl([[X(x-.11),Y(y+.15)],[X(x+.11),Y(y+.15)],[X(x+.11),Y(y-.15)],[X(x-.11),Y(y-.15)],[X(x-.11),Y(y+.15)]],a,1.4);for(let m=0;m<3;m++)pl([[X(x-.06),Y(y+.08-m*.08)],[X(x-.06+.12*cl(q*3-m)),Y(y+.08-m*.08)]],a,2)}
+ tx(L[i],X(x),Y(.72),(.45+.55*on)*k,16)}run(back,(u-5.1)/1.5,.35,1,3.4,.2);gl(...back(1),U*.6,ez((u-6.5)/.2)*(1-ez((u-6.95)/.25)))},
+// 세 층: 빛이 층마다 멈추며 어디가 문제인지 묻는다
+layers(t,k){const L=['시스템','데이터','평가'],at=fr(t/7.5)*3,ry=.55+.1*sin(t*.3)+mx*.3,rx=.62;for(let s=2;s>=0;s--){const y=.78-s*.78+(1-k)*(1-s)*.5,on=ez(1-abs(at-s-.5)*1.5),q=(x,z)=>r3(x,y,z,ry,rx),a=.3+.65*on;for(let e=0;e<3;e++)pl([[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(p=>{const v=q(p[0]*(1-e*.02),p[1]*(1-e*.02));return[v[0],v[1]+e*3]}),a*(e?.3:1),1.4);
+ if(s===0){const P=[[0,0],[-.65,-.55],[.65,-.55],[.65,.55],[-.65,.55]].map(p=>q(...p));for(let i=1;i<5;i++){pl([P[0],P[i]],a*.7,1.3);run(v=>[mix(P[0][0],P[i][0],v),mix(P[0][1],P[i][1],v)],fr(t*.5+i*.25),.3,on,2,.08)}P.forEach((p,i)=>{gl(p[0],p[1],U*(i?.16:.28),a);ringO(p[0],p[1],U*.05,a)})}
+ if(s===1)for(let m=0;m<9;m++){const z=(m-4)*.2,f=fr(t*.12+hs(m));pl(cv(v=>q(-.85+1.7*v,z),0,1,8),a*.25);for(let n=0;n<5;n++){const v=fr(f+n/5),w=.05+.1*hs(m*5+n);pl([q(-.85+1.6*v,z),q(-.85+min(1.7,1.6*v+w),z)],a*sin(v*PI),2.4)}}
+ if(s===2)for(let m=0;m<7;m++){const x=(m-3)*.25,h=(.18+.5*hs(m+3)+.07*sin(t*1.6+m))*k,p=r3(x,y,.1,ry,rx),e=r3(x,y+h,.1,ry,rx);pl([p,e],a,U*.05);gl(e[0],e[1],U*.14,on)}
+ const c=q(1,-.2);tx(L[s],X(1.62),Y(y*.9),.45+.55*on,18,'left');pl([[c[0]+8,c[1]],[X(1.55),Y(y*.9)]],.15+.4*on);if(on>.05){const m=q(0,0);gl(m[0],m[1],U*1.7,.22*on)}}},
+// 한눈에: 칸마다 작은 장면이 함께 움직인다
+dash(t,k){const sv=[cx,cy,U];mute=true;S[at].querySelectorAll('[data-go]').forEach((b,i)=>{const r=b.querySelector('i').getBoundingClientRect(),f=b.dataset.go,wd={iris:4.5,ctx:4.2,links:4.3,react:3,vote:3.7,refl:4.1,multi:4.1,mem:4.5,tool:4.4,layers:3.2}[f],hg={react:2.6,layers:3.1,vote:2.7,links:1.7}[f]||2.5;U=min(r.width/wd,r.height/hg);cx=r.left+r.width/2+({ctx:.1,refl:-.05}[f]||0)*U;cy=r.top+r.height/2+({refl:-.15,tool:-.2}[f]||0)*U;g.save();g.beginPath();g.rect(r.left,r.top,r.width,r.height);g.clip();F[f](t+3+i*.7,cl(k*2.2-i*.11));g.restore()});mute=false;[cx,cy,U]=sv},
 // 워크플로는 정해진 길, 에이전트는 매번 다른 길
 wf(t,k){const y0=.72;pl([[X(-1.9),Y(y0)],[X(-1.9+3.8*k),Y(y0)]],.4,1.5);const u=fr(t/4.5);run(v=>[X(-1.9+3.8*v),Y(y0)],u*1.2,.16,1,3.4,.18);for(let i=0;i<5;i++){const d=abs(u*1.2-i/4),s=pow(1-cl(d*6),2);gl(X(-1.9+i*.95),Y(y0),U*(.14+.28*s),k);ringO(X(-1.9+i*.95),Y(y0),U*.1,.6*k)}
  const ep=floor(t/4.5),leaf=floor(hs(ep+2)*16),f=(L,v)=>{let y=0,w=.36;const q=v*4;for(let b=0;b<4;b++){y+=((L>>b&1)?1:-1)*w*ez(q-b);w*=.52}return[X(-1.9+3.8*v),Y(-.52+y)]};for(let L=0;L<16;L++)pl(cv(v=>f(L,v),0,k,48),.11);const h=u*1.3;pl(cv(v=>f(leaf,v),0,min(1,h),48),.5*(1-cl((u-.93)*14)),1.6);run(v=>f(leaf,v),h,.2,1,3.4,.2);if(h>=1)gl(...f(leaf,1),U*.5,1-cl((u-.8)*6));tx('워크플로',X(-1.9),Y(1.12),.9*k,16,'left');tx('에이전트',X(-1.9),Y(.12),.9*k,16,'left')},
@@ -317,7 +346,7 @@ const show=i=>{at=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));dir=i>=was?
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)show(S.indexOf(e.target))},{root:deck,threshold:[.6]});
 S.forEach(s=>io.observe(s));
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:still?'auto':'smooth',inline:'start'})};
-document.getElementById('pv').onclick=()=>go(at-1);document.getElementById('nx').onclick=()=>go(at+1);
+const jump=f=>go(S.findIndex(s=>s.dataset.f===f));document.getElementById('ov').onclick=()=>jump('dash');for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>jump(b.dataset.go);document.getElementById('pv').onclick=()=>go(at-1);document.getElementById('nx').onclick=()=>go(at+1);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(at+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(at-1)}});
 deck.addEventListener('click',e=>{if(e.target.closest('nav,a,button,.box'))return;go(e.clientX>innerWidth*.35?at+1:at-1)});
 for(const b of document.querySelectorAll('.cp'))b.onclick=async()=>{const t=document.getElementById(b.dataset.c).textContent.trim(),w=b.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}b.textContent=ok?'복사했어요':'복사가 안 돼요. 크롬에서 열어 주세요';setTimeout(()=>b.textContent=w,2500)};
