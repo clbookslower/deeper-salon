@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컨텍스트 엔지니어링 · 콤포스텔라 2기 3주차</title>
+<meta name="description" content="콤포스텔라 2기 3주차 · 스탠퍼드 CS329Z 2강의 핵심 개념 열 가지와 「AI에게 주는 내 소개서」 만들기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="컨텍스트 엔지니어링">
+<meta property="og:description" content="콤포스텔라 2기 3주차 · 스탠퍼드 CS329Z 2강의 핵심 개념 열 가지와 「AI에게 주는 내 소개서」 만들기">
+<meta property="og:url" content="https://clbookslower.github.io/deeper-salon/compostela2/w3.html">
+<meta property="og:image" content="https://clbookslower.github.io/deeper-salon/compostela2/og-w3.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0b;--ink:#f2f2ef;--mute:#8e8e8a;--faint:#5c5c59;--line:#2a2a28}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:17px/1.55 Pretendard,"Pretendard Variable",Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#g{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100vw;height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:9vh 7vw 14vh;pointer-events:none}
+.s.c{justify-content:center}
+.s.r{align-items:flex-end;text-align:right}
+.k{font:500 13px/1 Montserrat,Pretendard;letter-spacing:.04em;color:var(--mute);margin-bottom:22px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(40px,7.2vw,112px)}
+h2{font-size:clamp(36px,6vw,96px)}
+.en{font-family:Montserrat,Pretendard;font-weight:300;letter-spacing:-.02em}
+.huge{font-size:clamp(90px,19vw,300px);line-height:.9}
+.sub{margin-top:26px;font-size:clamp(17px,1.9vw,27px);font-weight:500;color:var(--ink);max-width:34em;line-height:1.45}
+.dim{color:var(--mute)}
+.f{margin-top:22px;font:300 clamp(15px,1.6vw,22px)/1.4 Montserrat;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid var(--faint);border-radius:99px;padding:7px 15px;font-size:clamp(13px,1.2vw,16px);color:var(--ink);background:rgba(12,12,11,.55)}
+.chips span b{color:var(--mute);font-weight:500;margin-right:6px}
+.line{display:flex;align-items:center;gap:14px;margin-top:30px;font:500 clamp(14px,1.5vw,20px)/1 Montserrat,Pretendard}
+.line i{flex:1;height:1px;background:var(--faint);max-width:120px}
+.logo{position:fixed;top:26px;left:7vw;width:64px;z-index:3}
+.logo path{fill:var(--ink)}
+nav{position:fixed;right:5vw;bottom:5vh;display:flex;align-items:center;gap:14px;z-index:3;font:500 13px/1 Montserrat}
+nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--faint);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+nav button:hover,nav button:focus-visible{border-color:var(--ink);outline:none}
+#n{color:var(--mute);min-width:52px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:2px;background:var(--ink);z-index:3;transition:width .5s}
+.box{user-select:text}.s>*{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.s.on>*{opacity:1;transform:none}
+.s.on>*:nth-child(2){transition-delay:.15s}.s.on>*:nth-child(3){transition-delay:.3s}.s.on>*:nth-child(4){transition-delay:.45s}.s.on>*:nth-child(5){transition-delay:.6s}
+h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:700px){.s{padding:12vh 7vw 16vh;background:linear-gradient(to top,rgba(12,12,11,.92) 0,rgba(12,12,11,.7) 45%,rgba(12,12,11,0) 75%)}.s.c{background:rgba(12,12,11,.55)}.logo{width:52px}h2{font-size:clamp(30px,8.6vw,96px)}.huge{font-size:clamp(84px,30vw,300px)}}
+@media(prefers-reduced-motion:reduce){.s>*{transition:none}}
+.s a,.s button{pointer-events:auto}
+.s h1,.s h2,.s .sub,.s .f,.s .k{text-shadow:0 0 18px #0c0c0b,0 0 6px #0c0c0b}.f{max-width:40em}.dash{justify-content:center;padding:11vh 7vw 13vh}.dash h2{font-size:clamp(28px,3.4vw,54px)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}.grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:rgba(242,242,239,.025);border:1px solid var(--line);border-radius:14px;padding:12px 16px 15px;color:var(--ink);font:500 14px/1.4 Pretendard;cursor:pointer;transition:border-color .2s}.grid button:hover,.grid button:focus-visible{border-color:var(--ink);outline:none}.grid i{display:block;width:100%;height:17vh}.grid b{font-size:clamp(15px,1.25vw,20px);font-weight:700}.grid span{color:#a9a9a4;font-size:clamp(12px,1vw,15px);word-break:keep-all}@media(max-width:700px){.s.dash{background:none;justify-content:flex-start;padding:10vh 5vw 12vh}.dash .k{margin-bottom:8px}.grid{grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.grid button{padding:6px 11px 8px;gap:0}.grid i{height:7.4vh}.grid b{font-size:14px}.grid span{font-size:11.5px}}#ov{width:auto;padding:0 16px;border-radius:99px;font:600 13px/1 Pretendard}.src{margin-top:26px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--faint)}
+.src:hover,.links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}.links a{color:var(--ink);font-size:clamp(14px,1.3vw,18px);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--faint)}
+.box{margin-top:26px;max-width:40em;border:1px solid var(--faint);border-radius:14px;padding:18px 22px;background:rgba(12,12,11,.78);font-size:clamp(15px,1.4vw,20px);line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.cp{align-self:flex-start;margin-top:14px;height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 Pretendard;cursor:pointer}
+.q{list-style:none;margin:26px 0 0;padding:0;font-size:clamp(16px,1.6vw,23px);line-height:1.75;word-break:keep-all}.q b{display:inline-block;width:6em;color:var(--mute);font-weight:500}
+.chips .hi{background:var(--ink);color:var(--bg);border-color:var(--ink)}.k{line-height:1.5}h2{line-height:1.12}
+@media(max-width:700px){.k{margin-bottom:14px}.sub{margin-top:18px}.chips{margin-top:20px}.box{padding:14px 16px}}
+.e{display:block;font:300 .4em/1.35 Montserrat,Pretendard;letter-spacing:-.01em;color:#b5b5b0;margin-top:.35em}h2+h2{margin-top:.45em}.chips small,.grid small{display:block;font:400 .8em/1.4 Montserrat,Pretendard;color:#b5b5b0;margin:1px 0 4px}.chips span{border-radius:16px!important;padding:12px 18px!important;text-align:left}.chips span b{width:auto!important;display:block!important;font-weight:700;color:var(--ink)!important}.s[data-f=multi] h2,.s[data-f=wf] h2{font-size:clamp(28px,4vw,62px)}.s[data-f=multi] h2+h2,.s[data-f=wf] h2+h2{margin-top:.25em}.f{color:#c4c4bf}.grid i{height:12vh}@media(max-width:700px){.grid i{height:5.2vh}.grid button{padding:8px 10px!important}.s.dash{padding-top:9vh!important;padding-bottom:13vh!important}.chips span{padding:9px 14px!important}}@media(max-width:700px){.s.dash{padding-top:72px!important}.dash .k{margin-bottom:4px}.dash h2{font-size:26px}.grid{gap:6px;margin-top:8px}.grid button{padding:5px 10px 6px!important;line-height:1.25}.grid i{height:5.4vh}.grid span{display:none}.grid small{font-size:10.5px;line-height:1.25;margin:0}}@media(min-width:901px){.s:not(.dash) .sub,.s:not(.dash) .f,.s:not(.dash) .chips{max-width:43vw}}
+</style>
+</head>
+<body>
+<svg class="logo" viewBox="0 0 18.621 6.951" aria-label="DEEPER"><path d="M15.146 0H0V1.762H15.164A1.7135 1.7135 0 0 1 15.164 5.189H0V6.951H15.146A3.4755 3.4755 0 0 0 15.146 0Z"/></svg>
+<canvas id="g" aria-hidden="true"></canvas>
+<main class="deck" id="deck">
+
+<section class="s" data-f="lens">
+ <div class="k">콤포스텔라 2기 · 3주차</div><h1>컨텍스트<br>엔지니어링<span class="e">Context Engineering</span></h1><div class="sub">AI가 답하기 전에 읽을 것을 고르고 다듬는 일</div>
+</section>
+
+<section class="s" data-f="pond">
+ <div class="k">12월 나눔 · 그 결정의 한 장면</div><h2>다른 선택지도<br>있었는데, 왜 그쪽을<br>택하셨나요?</h2><div class="sub">이번 달에 올린 글 가운데 하나를 골라 이야기해 주세요. 글을 쓰면서 새로 보인 것도 좋습니다.</div>
+</section>
+
+<section class="s dash" data-f="dash">
+ <div class="k">스탠퍼드 CS329Z 2강 · 칸을 누르면 해당 장으로 이동합니다</div><h2>2강의 핵심 개념 열 가지</h2><div class="grid"><button type="button" data-go="next"><i></i><b>다음 토큰 예측<small>Next-Token Prediction</small></b><span>앞의 글로 다음 조각을 고른다</span></button><button type="button" data-go="attn"><i></i><b>어텐션<small>Attention</small></b><span>앞의 글을 모두 살펴본다</span></button><button type="button" data-go="five"><i></i><b>컨텍스트의 구성<small>Context</small></b><span>강의에서 든 다섯 가지</span></button><button type="button" data-go="rot"><i></i><b>컨텍스트 로트<small>Context Rot</small></b><span>많이 넣으면 정확도가 떨어진다</span></button><button type="button" data-go="trim"><i></i><b>덜어 내기<small>Avoid Bloat</small></b><span>필요한 도구만 남긴다</span></button><button type="button" data-go="find"><i></i><b>찾아서 넣기<small>Retrieval</small></b><span>관련 있는 자료만 가져온다</span></button><button type="button" data-go="append"><i></i><b>뒤에 이어 붙이기<small>Append Sequentially</small></b><span>새 자료는 뒤쪽에 더한다</span></button><button type="button" data-go="press"><i></i><b>압축<small>Compaction</small></b><span>길어진 대화를 줄여 정리한다</span></button><button type="button" data-go="recur"><i></i><b>재귀 언어 모델<small>Recursive LM</small></b><span>나눠 읽고 답을 모은다</span></button><button type="button" data-go="ab"><i></i><b>비교해서 고르기<small>Evaluate</small></b><span>나란히 시험하고 정한다</span></button></div>
+</section>
+
+<section class="s" data-f="next">
+ <div class="k">언어 모델이 글을 만드는 방식</div><h2>다음 토큰 예측<span class="e">Next-Token Prediction</span></h2><div class="sub">언어 모델은 지금까지의 글을 보고 다음에 올 토큰의 확률을 계산합니다. 하나를 고른 뒤 다음 토큰을 다시 예측합니다.</div><div class="f">토큰(token)은 글을 잘게 나눈 조각입니다. 앞에 놓인 글이 달라지면 확률도 달라집니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=477s" target="_blank" rel="noopener">2강 7:57 보기</a>
+</section>
+
+<section class="s" data-f="attn">
+ <div class="k">모델이 앞의 글을 참고하는 방식</div><h2>어텐션<span class="e">Attention</span></h2><div class="sub">토큰 하나하나가 앞에 나온 모든 토큰을 살펴봅니다. 글이 두 배로 길어지면 이 계산은 약 네 배로 늘어납니다.</div><div class="f">계산을 줄인 선형 어텐션(linear attention)도 있습니다. 빠른 대신 긴 글에서 필요한 내용을 찾는 힘이 약해집니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=1777s" target="_blank" rel="noopener">2강 29:37 보기</a>
+</section>
+
+<section class="s" data-f="frame">
+ <div class="k">프롬프트에서 컨텍스트로 · From Prompt to Context</div><h2>컨텍스트<br>엔지니어링<span class="e">Context Engineering</span></h2><div class="sub">프롬프트 엔지니어링(prompt engineering)은 부탁하는 문장을 다듬습니다. 컨텍스트 엔지니어링은 모델이 읽을 정보 전체를 어떻게 짜고 얼마나 덜어 낼지 정합니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4215s" target="_blank" rel="noopener">2강 1:10:15 보기</a>
+</section>
+
+<section class="s" data-f="five">
+ <div class="k">에이전트가 답하기 전에 읽는 것</div><h2>컨텍스트의 구성<span class="e">What Goes into the Context</span></h2><div class="chips"><span><b>시스템 프롬프트<small>System Prompt</small></b></span><span><b>대화 기록<small>Message History</small></b></span><span><b>기억<small>Memories</small></b></span><span><b>도구 결과<small>Tool Results</small></b></span><span><b>첨부 파일<small>Attached Files</small></b></span></div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4260s" target="_blank" rel="noopener">2강 1:11:00 보기</a>
+</section>
+
+<section class="s" data-f="rot">
+ <div class="k">컨텍스트 로트 · Context Rot</div><h2 class="en">100% → 10%</h2><div class="sub">읽을 문서가 늘어날수록 정답률이 떨어졌습니다. 많은 기사를 읽고 경제 기사가 어느 달에 더 많았는지 세는 시험입니다.</div><div class="f">강의에서 예로 든 한 모델의 대략적인 값입니다. 문서가 적을 때는 100%에 가까웠고, 많아지자 10% 정도였습니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4290s" target="_blank" rel="noopener">2강 1:11:30 보기</a>
+</section>
+
+<section class="s" data-f="trim">
+ <div class="k">컨텍스트를 짜는 방법 1</div><h2>덜어 내기<span class="e">Avoid Bloat</span></h2><div class="sub">도구가 읽기, 쓰기, 고치기, 명령 실행 네 가지뿐인 에이전트가 있습니다. 코덱스, 클로드 코드와 견준 시험에서 한 모델을 빼고는 모두 이 에이전트(Pi)에서 성적이 가장 좋았습니다.</div><div class="f">도구 설명도 컨텍스트의 자리를 차지합니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4380s" target="_blank" rel="noopener">2강 1:13:00 보기</a>
+</section>
+
+<section class="s" data-f="find">
+ <div class="k">컨텍스트를 짜는 방법 2</div><h2>찾아서 넣기<span class="e">Retrieval</span></h2><div class="sub">자료를 통째로 넣지 않습니다. 질문과 관련 있는 기억과 문서를 먼저 찾아 그것만 컨텍스트에 넣습니다.</div><div class="f">다음 모임 전까지 볼 3강의 주제입니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4411s" target="_blank" rel="noopener">2강 1:13:31 보기</a>
+</section>
+
+<section class="s" data-f="append">
+ <div class="k">컨텍스트를 짜는 방법 3</div><h2>뒤에 이어 붙이기<span class="e">Append Sequentially</span></h2><div class="sub">모델은 이미 읽은 글의 계산 결과를 저장해 두고 다시 씁니다. 이것이 KV 캐시(KV cache)입니다. 앞쪽에 새 자료를 끼워 넣으면 그 뒤의 계산을 모두 다시 해야 합니다.</div><div class="f">새 자료는 대화의 뒤쪽에 차례로 더합니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4440s" target="_blank" rel="noopener">2강 1:14:00 보기</a>
+</section>
+
+<section class="s" data-f="press">
+ <div class="k">대화가 너무 길어졌을 때</div><h2>압축<span class="e">Compaction</span></h2><div class="sub">컨텍스트가 한계에 가까워지면 에이전트는 앞의 내용을 줄여서 정리합니다. 강의에 나온 AI는 이때 「지우기 전에 확인받기」라는 지시를 잃고 메일을 지웠습니다.</div><div class="f">그래서 우리는 꼭 지켜야 할 규칙을 CLAUDE.md 같은 파일에도 적어 둡니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4509s" target="_blank" rel="noopener">2강 1:15:09 보기</a>
+</section>
+
+<section class="s" data-f="recur">
+ <div class="k">압축을 피하려는 새로운 연구</div><h2>재귀 언어 모델<span class="e">Recursive Language Models</span></h2><div class="sub">긴 글을 컨텍스트에 바로 넣지 않고 바깥에 둡니다. 모델은 필요한 부분을 잘라 자기 자신을 다시 불러 맡긴 뒤 돌아온 답을 모읍니다.</div><div class="f">강의에서는 작은 모델이 이 방법으로 긴 문서 시험에서 더 큰 모델을 앞선 결과를 보여 줍니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4560s" target="_blank" rel="noopener">2강 1:16:00 보기</a>
+</section>
+
+<section class="s" data-f="ab">
+ <div class="k">컨텍스트를 짜는 방법 4 · 실습으로 이어집니다</div><h2>비교해서 고르기<span class="e">Evaluate Empirically</span></h2><div class="sub">컨텍스트를 짜는 정답은 하나로 정해져 있지 않습니다. 넣은 것과 넣지 않은 것을 나란히 시험한 결과를 보고 고릅니다.</div><div class="f">오늘은 내 일로 이 비교를 해 봅니다.</div><a class="src" href="https://www.youtube.com/watch?v=Vr1NzH8bT44&t=4487s" target="_blank" rel="noopener">2강 1:14:47 보기</a>
+</section>
+
+<section class="s" data-f="card">
+ <div class="k">오늘 만들 것</div><h2>AI에게 주는<br>내 소개서<span class="e">My Context File</span></h2><div class="chips"><span><b>하는 일<small>What I Do</small></b></span><span><b>돕는 사람<small>Whom I Help</small></b></span><span><b>판단 기준<small>How I Decide</small></b></span><span><b>하지 않는 것<small>What I Don't Do</small></b></span></div><div class="f">새 대화를 열 때마다 내 일을 처음부터 설명하지 않도록, 열두 줄 안쪽으로 만듭니다.</div>
+</section>
+
+<section class="s" data-f="weave">
+ <div class="k">만들기 · 10분</div><h2>12월에 쓴 글로<br>초안을 만듭니다</h2><div class="sub">지시문을 복사해 대화창에 붙이고, 그 끝에 이번 달에 쓴 글을 한 편 이어 붙입니다. AI의 두 질문에 답한 뒤 완성된 소개서를 복사해 둡니다.</div><button class="cp" type="button" data-c="p1">지시문 1 복사</button><div class="f">글이 없으면 하는 일을 다섯 문장으로 적습니다. 이름과 연락처, 고객 정보는 먼저 지워 주세요.</div>
+</section>
+
+<section class="s" data-f="fork">
+ <div class="k">비교하기 · 8분</div><h2>같은 부탁을<br>두 번 해 봅니다</h2><div class="sub">챗GPT나 클로드 앱에서 임시 대화를 두 개 엽니다. 한쪽에는 지시문 2만 보냅니다. 다른 쪽에는 내 소개서와 지시문 2를 이어 붙여 한 번에 보냅니다.</div><button class="cp" type="button" data-c="p2">지시문 2 복사</button><div class="f">클로드 코드와 코덱스는 저장된 파일을 먼저 읽어서 두 답이 비슷할 수 있습니다.</div>
+</section>
+
+<section class="s" data-f="rose">
+ <div class="k">해 본 뒤의 나눔</div><h2>두 답을 견주어 보니,<br>소개서의 어떤 줄이<br>왜 꼭 필요했나요?</h2><div class="f">차이가 없었다면 그 이야기도 좋습니다.</div>
+</section>
+
+<section class="s" data-f="hub">
+ <div class="k">다음 대화에서도 쓰기</div><h2>소개서를 두는 곳<span class="e">Where It Lives</span></h2><div class="chips"><span><b>챗GPT · 클로드<small>ChatGPT · Claude</small></b>프로젝트의 지침</span><span><b>클로드 코드<small>Claude Code</small></b>CLAUDE.md</span><span><b>코덱스<small>Codex</small></b>AGENTS.md</span></div><div class="f">이미 쓰는 파일이 있다면 새 소개서와 나란히 놓고 겹치거나 오래된 줄부터 덜어 냅니다.</div>
+</section>
+
+<section class="s" data-f="shelf">
+ <div class="k">다음 모임 전까지 볼 강의 · 3강</div><h2>자료를 찾아<br>답하는 AI<span class="e">RAG, Retrieval-Augmented Generation</span></h2><div class="sub">내가 쓴 글이나 메모를 AI에게 주고 질문해 보세요. 근거가 된 문장도 함께 보여 달라고 한 뒤 그 문장이 내 기록에 있는지 직접 찾아봅니다.</div><div class="links"><a href="https://www.youtube.com/watch?v=psLc-46GqY0&t=353s" target="_blank" rel="noopener">RAG가 필요한 이유 5:53~8:55</a><a href="https://www.youtube.com/watch?v=psLc-46GqY0&t=1408s" target="_blank" rel="noopener">자료를 나눠 저장하는 방법 23:28~29:25</a></div>
+</section>
+
+<section class="s" data-f="signal">
+ <div class="k">다음 포스팅 · 1월 9일 토요일 밤 12시까지</div><h2>내 글을 꼭<br>읽었으면 하는 사람</h2><div class="sub">그분에게 지금 내 글이 왜 필요할까요? 오늘 AI가 제안한 글감에서 골라도 좋습니다. 내 계정에 올리고 링크를 카톡방에 공유해 주세요.</div>
+</section>
+
+<section class="s" data-f="path">
+ <div class="k">1월에 함께할 것 · 일요일 밤 9시</div><h2>1월에는 공저의<br>첫 글을 완성합니다</h2><ul class="q"><li><b>1월 10일</b>AI가 도구를 쓰는 방법과 MCP</li><li><b>1월 17일</b>에이전트를 만드는 틀, 프레임워크</li><li><b>1월 24일</b>에이전트 설계 패턴, 첫 글 나눔</li></ul><div class="f">첫 글은 12월과 1월에 올린 글을 엮어 1월 23일 토요일 밤 12시까지 마칩니다.</div><div class="links"><a href="index.html">공부 지도</a><a href="book.html">공저 북투브랜드</a></div>
+</section>
+
+</main>
+<pre id="p1" hidden>새 AI가 읽고 바로 내 일을 도울 수 있도록, 나를 소개하는 글을 한 장 만들려고 해. 맨 아래에 붙인 내 글을 읽고 순서대로 도와줘.
+
+1. 초안: 하는 일, 돕는 사람, 판단 기준, 하지 않는 것. 이 네 칸으로 정리해 줘. 한 칸은 두 줄을 넘기지 마.
+2. 근거: 칸마다 근거가 된 문장을 내 글에서 그대로 옮겨 줘. 근거가 없는 칸은 짐작해서 채우지 말고 "아직 모름"이라고 적어 줘.
+3. 질문: "아직 모름"인 칸이나 가장 흐릿한 칸을 골라, 내가 채울 수 있도록 질문을 두 개만 해 줘.
+
+내가 답하면 소개서를 고쳐서, 근거와 설명은 빼고 소개서만 열두 줄 안으로 다시 써 줘. 사람 이름과 연락처는 넣지 마.
+
+내 글:
+</pre>
+<pre id="p2" hidden>내가 하는 일에 대해 글을 한 편 써서 내 계정에 올리려고 해. 글은 내가 직접 써. 이 글을 꼭 읽었으면 하는 사람을 한 명 정하고, 그 사람에게 쓸 글감을 세 가지 제안해 줘. 글감마다 그 사람에게 왜 필요한지 한 문장으로 설명해 줘. 되묻지 말고 지금 아는 것만으로 답해 줘.
+</pre>
+<nav><button id="ov" type="button">2강 한눈에</button><button id="pv" aria-label="이전 장">←</button><span id="n"></span><button id="nx" aria-label="다음 장">→</button></nav>
+<div class="bar" id="bar"></div>
+
+<script>
+{
+const deck=document.getElementById('deck'),S=[...deck.querySelectorAll('.s')];
+const still=false; // 강의 화면이라 기기 설정과 관계없이 늘 움직인다
+
+// 빛의 선으로 이론을 움직여 보이는 장면들
+const cvs=document.getElementById('g'),g=cvs.getContext('2d',{alpha:false});
+const {sin,cos,PI,min,max,abs,floor,sqrt,pow}=Math,T2=PI*2;
+let W,H,D,cx,cy,U,mx=0,my=0,cur=null,t0=0,warp=0;
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ez=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t,fr=v=>v-floor(v);
+const hs=n=>fr(sin(n*127.1+3.7)*43758.5453);
+const size=()=>{W=innerWidth;H=innerHeight;D=min(devicePixelRatio||1,W>1600?1.5:2);cvs.width=W*D;cvs.height=H*D;if(cur)place(cur)};
+// 장면 자리: [가로 중심, 세로 중심, 크기], 넓은 화면 기준
+// 장면마다 [왼쪽, 오른쪽, 위, 아래]로 차지하는 폭. 글자를 피해 앉힌다
+const EX={next:[1.9,2.2,1.1,1.05],attn:[1.2,2.15,1.05,1.2],frame:[1.8,1.8,1.45,1.2],five:[2.15,1.85,1.15,1.15],rot:[1.6,1.65,1.3,1.62],trim:[1.65,1.65,1.2,1.25],find:[1.95,2.02,1.15,1.35],append:[1.8,1.4,1.35,.85],press:[1.72,1.98,1.35,1.48],recur:[1.65,1.65,1.25,1],ab:[1.88,1.88,.95,1.2],card:[1.1,1.1,1.25,1.25],weave:[1.9,1.85,1.3,1.52],fork:[1.9,1.9,1.25,1.2],hub:[1.25,2,1.15,1.25],shelf:[2,2.05,1.35,1.1],signal:[1.55,1.95,1.25,1.2],path:[1.7,1.75,1.25,1.05]};
+const SEC={};document.querySelectorAll('.s').forEach(s=>SEC[s.dataset.f]=s.firstElementChild);
+const place=f=>{const e=EX[f];if(!e){const m=f==='lens'?[.71,.4,.36]:f==='rose'?[.76,.42,.27]:[.5,.5,.3];if(W>900){cx=W*m[0];cy=H*m[1];U=min(H*m[2],W*m[2]*.6)}else{const b=(SEC[f]?SEC[f].getBoundingClientRect().top:H*.5)-12;cx=W*.5;cy=(b+40)/2;U=min(W*.3,(b-40)/2.5)}return}const w=e[0]+e[1],h=e[2]+e[3],wide=W>900,x0=wide?W*.53:W*.04,zw=wide?W*.44:W*.92,y0=wide?H*.06:52,y1=wide?H*.86:SEC[f].getBoundingClientRect().top-30;U=min(zw/w,(y1-y0)/h,wide?H*.3:W*.3);cx=x0+(zw-w*U)/2+e[0]*U;cy=y0+((y1-y0)-h*U)/2+e[2]*U};
+const X=x=>cx+x*U,Y=y=>cy-y*U,C=a=>`rgba(242,242,239,${a<0?0:a>1?1:a})`;
+const pl=(P,a,w=1)=>{if(a<=.004||P.length<2)return;g.strokeStyle=C(a);g.lineWidth=w;g.beginPath();g.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)g.lineTo(P[i][0],P[i][1]);g.stroke()};
+const cv=(f,a,b,n)=>{const r=[];for(let i=0;i<=n;i++)r.push(f(a+(b-a)*i/n));return r};
+const halo=document.createElement('canvas');halo.width=halo.height=128;{const x=halo.getContext('2d'),q=x.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,252,1)');q.addColorStop(.08,'rgba(250,250,246,.85)');q.addColorStop(.25,'rgba(242,242,239,.22)');q.addColorStop(.6,'rgba(242,242,239,.05)');q.addColorStop(1,'rgba(242,242,239,0)');x.fillStyle=q;x.fillRect(0,0,128,128)}
+const gl=(x,y,r,a=1)=>{if(a<=.004)return;g.globalAlpha=cl(a);g.drawImage(halo,x-r,y-r,r*2,r*2);g.globalAlpha=1};
+let mute=false;const tx=(s,x,y,a=.8,z=15,al='center')=>{if(mute)return;g.font=`600 ${max(12,z*(W>900?min(1.25,W/1440):.86))}px Pretendard,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=C(a);g.fillText(s,x,y)};
+// 길 f(0~1)을 따라 달리는 빛과 꼬리
+const run=(f,h,len=.16,a=1,w=2.4,r=.16)=>{if(h<=0)return;const e=min(h,1),n=18;let p=f(max(0,h-len));for(let i=1;i<=n;i++){const u=max(0,h-len+len*i/n);if(u>1)break;const q=f(u);pl([p,q],a*pow(i/n,1.7),w);p=q}if(h<=1)gl(...f(e),U*r,a)};
+const r3=(x,y,z,ry,rx)=>{const c=cos(ry),s=sin(ry),x1=x*c+z*s,z1=z*c-x*s,d=cos(rx),e=sin(rx),y1=y*d-z1*e,z2=y*e+z1*d,k=4.2/(4.2-z2);return[X(x1*k),Y(y1*k),z2]};
+const ringO=(x,y,r,a,w=1)=>{g.strokeStyle=C(a);g.lineWidth=w;g.beginPath();g.arc(x,y,r,0,T2);g.stroke()};
+const F={
+// 흩어진 글줄이 초점을 지나 가지런해진다
+lens(t,k){const M=W>900?92:60;for(let j=0;j<M;j++){const s=(j/(M-1)-.5)*2,f=v=>{const a=1-ez(v/.52),b=ez((v-.52)/.48);return r3(mix(-1.9,1.9,v),s*(a*1.25+b*.72+.02)+a*.16*sin(j*2.3+t*.5+v*7),a*.7*cos(j*1.7+t*.3)+(1-a)*.25*s,mx*.4+.12*sin(t*.2),my*.3)};const o=.1+.25*hs(j);const P=cv(f,0,k,46);pl(P,o*.6,.8);for(let m=0;m<2;m++){const h=fr(t*(.07+.05*hs(j+7))+hs(j*3+m));pl(cv(f,max(0,h-.05),h,6),.85*k*(h>.5?1:.55),h>.5?1.8:1.1)}}
+ const c=X(0),d=Y(0);gl(c,d,U*(1.1+.1*sin(t*1.6)),.95*k);for(let i=0;i<4;i++){g.strokeStyle=C(.6-.13*i);g.lineWidth=1.2;g.beginPath();g.ellipse(c,d,U*(.12+i*.05),U*(.42+i*.13)*k,0,0,T2);g.stroke()}},
+// 수면에 번지는 결: 화면 가득
+pond(t,k){const Q=[[.68,.4,0],[.86,.66,2.1],[.5,.24,4.2]],N=W>900?15:10;for(const[a,b,o]of Q)for(let i=0;i<N;i++){const u=fr((t*.055+o*.13)+i/N),r=u*W*.52,al=(1-u)*sin(min(1,u*8)*PI/2)*.6*k;g.strokeStyle=C(al);g.lineWidth=1+1.4*(1-u);g.beginPath();for(let q=0;q<=110;q++){const e=q/110*T2,w=1+.02*sin(e*7+t+i)+.014*sin(e*13-t*1.4);const x=W*a+cos(e)*r*w,y=H*b+sin(e)*r*.36*w;q?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}for(const[a,b,o]of Q){const u=fr(t*.055*3+o);gl(W*a,H*b,50+70*(1-u),(1-u)*.9*k)}},
+// 다음 토큰: 후보의 확률을 재고 하나를 골라 붙인다
+next(t,k){const per=5,ep=floor(t/per)%3,u=fr(t/per),SQ=[['오늘','모임은','밤'],['모임은','밤','아홉'],['밤','아홉','시에']],CA=[[['아홉',.95],['여덟',.5],['늦게',.28],['열',.18]],[['시에',.9],['시',.62],['번째',.2],['명이',.12]],[['시작합니다',.92],['만나요',.66],['열려요',.35],['끝나요',.16]]][ep],w=.62;
+ const z=ez((u-.68)/.2),sh=-z*w;SQ[ep].forEach((s,i)=>{const x=-1.75+i*w+sh,o=i?1:1-z;pl([[X(x-.27),Y(.16)],[X(x+.27),Y(.16)],[X(x+.27),Y(-.16)],[X(x-.27),Y(-.16)],[X(x-.27),Y(.16)]],.55*o*k,1.3);tx(s,X(x),Y(0),.95*o*k,16);for(let j=0;j<5;j++)pl(cv(v=>[X(mix(x+.27,.02,v)),Y(mix((j-2)*.04,0,v)+sin(v*PI)*(.5+.12*j)*(i-1||.35))],0,cl(u*4),24),.12*(1-z)*o)});gl(X(.05),Y(0),U*(.55+.1*sin(t*3)),(1-z)*k);
+ CA.forEach((c,i)=>{const y=.75-i*.5,q=ez((u-.16-i*.04)/.2),pick=i===0,o=pick?1:1-ez((u-.55)/.12),x0=mix(.75,-1.75+2*w+.0,pick?z:0),y0=mix(y,0,pick?z:0);for(let j=0;j<3;j++)pl(cv(v=>[X(mix(.1,.6,v)),Y(mix(0,y,ez(v))+(j-1)*.02)],0,q,18),(.12+.3*c[1])*o*(1-z));if(!pick||z<.02){pl([[X(1.42),Y(y)],[X(1.42+.75*c[1]*q),Y(y)]],(pick?1:.55)*o,U*.06);if(pick)gl(X(1.42+.75*c[1]*q),Y(y),U*.3,ez((u-.45)/.1))}tx(c[0],X(pick?mix(1,x0+w,z):1),Y(y0),(pick?1:.6)*q*o,16)})},
+// 어텐션: 변이 두 배면 넓이는 네 배
+attn(t,k){const u=fr(t/8),z=ez((u-.35)/.16)*(1-ez((u-.94)/.06)),n=6,s=.155,x0=-1.02,y0=-.92;for(let i=0;i<12;i++)for(let j=0;j<12;j++){const inn=i<n&&j<n,o=inn?1:cl(z*2.2-(i+j)/22);if(o<=0)continue;const x=x0+j*s,y=y0+i*s,ph=pow(max(0,sin(t*2.2-(i+j)*.42)),6),a=(inn?.5:.3)+.5*ph;g.fillStyle=C(a*o*k*.5);g.fillRect(X(x)+1,Y(y+s)+1,U*s-2,U*s-2);pl([[X(x),Y(y)],[X(x+s),Y(y)],[X(x+s),Y(y+s)],[X(x),Y(y+s)],[X(x),Y(y)]],.35*o*k,.8)}const L=mix(6,12,z)*s;pl([[X(x0),Y(y0-.09)],[X(x0+L),Y(y0-.09)]],.95*k,2.5);gl(X(x0+L),Y(y0-.09),U*.2,k);pl([[X(x0-.09),Y(y0)],[X(x0-.09),Y(y0+L)]],.95*k,2.5);gl(X(x0-.09),Y(y0+L),U*.2,k);tx(z>.5?'글 2배':'글 1배',X(x0+L+.42),Y(y0-.09),.95*k,17);tx(z>.5?'계산 약 4배':'계산 1배',X(1.5),Y(y0+.62),.95*k,19)},
+// 한 문장에서 둘레 전체로 물러나 본다
+frame(t,k){const u=fr(t/9),z=ez((u-.16)/.36)*(1-ez((u-.92)/.08)),s=mix(1.12,1,z),R=(x,y,w,h,a,l=1.2)=>pl([[X(x-w),Y(y+h)],[X(x+w),Y(y+h)],[X(x+w),Y(y-h)],[X(x-w),Y(y-h)],[X(x-w),Y(y+h)]],a*k,l);const B=[[-.95,.62,.72,.36],[.78,.62,.86,.36],[-.95,-.62,.72,.42],[.78,-.62,.86,.42]];B.forEach((b,i)=>{const o=cl(z*2.4-i*.3);R(b[0]*s,b[1]*s,b[2]*s,b[3]*s,.4*o);for(let j=0;j<6;j++){const y=b[1]+b[3]-.1-j*.115,l=(b[2]*2-.24)*(.45+.5*hs(i*7+j)),q=cl(o*2-j*.15);if(y<b[1]-b[3]+.05)continue;pl([[X((b[0]-b[2]+.12)*s),Y(y*s)],[X((b[0]-b[2]+.12+l*q)*s),Y(y*s)]],(.25+.55*pow(max(0,sin(t*1.3-i-j*.4)),4))*o*k,1.8)}});const q=ez(u/.1);pl([[X(-.62),Y(0)],[X(-.62+1.24*q),Y(0)]],k,4);gl(X(-.62+1.24*q),Y(0),U*.4,k);R(0,0,.74,.13,.8*k,1.4);R(0,0,1.72,1.14,.7*z,1.6);tx('프롬프트',X(0),Y(.24*mix(1.1,1,z)),(1-z*.35)*k,15);tx('컨텍스트',X(0),Y(1.29),z*k,17)},
+// 다섯 갈래가 한 창으로 들어간다
+five(t,k){const L=['시스템 프롬프트','대화 기록','기억','도구 결과','첨부 파일'];const x0=1.15,w=.62,h=.95;for(let e=0;e<3;e++)pl([[X(x0-w-e*.03),Y(h+e*.03)],[X(x0+w+e*.03),Y(h+e*.03)],[X(x0+w+e*.03),Y(-h-e*.03)],[X(x0-w-e*.03),Y(-h-e*.03)],[X(x0-w-e*.03),Y(h+e*.03)]],(e?.18:.75)*k,1.4);
+ for(let i=0;i<5;i++){const y=1-i*.5,y1=.72-i*.36,f=v=>[X(mix(-.85,x0-w,v)),Y(mix(y,y1,ez(v))+.03*sin(v*9+t+i))];for(let j=-3;j<4;j++)pl(cv(v=>{const p=f(v);return[p[0],p[1]+j*U*.022*(1-v*.6)]},0,k,30),j?.13:.4);const h1=fr(t*.24+i*.2);run(f,h1*1.25,.25,1,2.8,.15);tx(L[i],X(-.98),Y(y),.92*k,15,'right');for(let j=0;j<2;j++){const q=.35+.65*pow(max(0,sin(t*1.5-i*1.25)),2);pl([[X(x0-w+.12),Y(y1+.05-j*.11)],[X(x0-w+.12+(w*2-.24)*(j?.55+.3*hs(i):.95)*k),Y(y1+.05-j*.11)]],q*k,2.4)}}},
+// 문서가 쌓일수록 곡선이 내려간다
+rot(t,k){const u=fr(t/9),h=ez(u/.62),o=1-ez((u-.94)/.06),x0=-1.5,x1=1.55,cvv=v=>.92-1.52*ez(v*1.02)*(.82+.18*v)-.0;for(let i=0;i<5;i++)pl([[X(x0),Y(-.8+i*.45)],[X(x1),Y(-.8+i*.45)]],.12*k);const n=34;for(let i=0;i<n;i++){const v=i/(n-1),q=cl((h-v)*14);if(q<=0)continue;const x=mix(x0,x1,v),m=1+floor(v*9);for(let j=0;j<m;j++){const y=-.98-j*.045+(1-q)*.5;pl([[X(x-.03),Y(y)],[X(x+.03),Y(y)]],(.3+.4*hs(i*9+j))*q*o,2)}}
+ const f=v=>[X(mix(x0,x1,v)),Y(cvv(v))];for(let j=1;j<16;j++)pl(cv(v=>{const p=f(v);return[p[0]+j*.8*sin(v*20+t+j),p[1]+j*3.2]},0,h,60),(.2-.012*j)*o);pl(cv(f,0,h,70),.95*o*k,2.6);gl(...f(h),U*(.5-.2*h),o);tx('거의 100%',X(x0+.1),Y(1.12),.95*k*o,17,'left');tx('약 10%',X(x1),Y(cvv(1)+.22),ez((h-.9)/.1)*o,19,'right');tx('읽을 문서가 늘어나는 방향',X(0),Y(-1.52),.7*k,14)},
+// 많은 도구 가운데 넷만 남는다
+trim(t,k){const u=fr(t/8),z=ez((u-.34)/.2)*(1-ez((u-.94)/.06)),N=46,K=['읽기','쓰기','고치기','실행'],P=[[-.8,.62],[.8,.62],[-.8,-.62],[.8,-.62]];const pos=i=>{const a=hs(i)*T2+t*.08*(hs(i+4)-.5)*3,r=.35+1.05*sqrt(hs(i+20));let x=cos(a)*r*1.25,y=sin(a)*r*.95;if(i<4){x=mix(x,P[i][0],z);y=mix(y,P[i][1],z)}return[x,y]};for(let i=0;i<N;i++){const p=pos(i),on=i<4,o=on?1:1-z,b=on?0:z*.9;const x=p[0]*(1+b),y=p[1]*(1+b);for(let j=1;j<4;j++){const q=pos((i*7+j*11)%N);if(o*(1-z)>.01)pl([[X(x),Y(y)],[X(q[0]),Y(q[1])]],.17*o*(1-z)*k)}const f=v=>[X(mix(x,0,v)),Y(mix(y,0,v)+.08*sin(v*PI)*sin(t+i))];pl(cv(f,0,1,14),(on?.2+.5*z:.1*o)*k,on?1+z:1);if(on)run(f,fr(t*.5+i*.25)*1.2,.3,z,2.8,.15);gl(X(x),Y(y),U*(on?.17+.2*z:.12),o*k);if(on){ringO(X(x),Y(y),U*.13,z*.8);if(z>.05)tx(K[i],X(x),Y(y+(i<2?.28:-.28)),z,17)}}gl(X(0),Y(0),U*(.5+.5*z+.06*sin(t*2)),(.6+.4*z)*k)},
+// 빛이 서가를 훑고 필요한 것만 꺼낸다
+find(t,k){const u=fr(t/8),sc=mix(-1.95,.55,ez(u/.45)),PK=[5,17,26];for(let i=0;i<36;i++){const c=i%12,r=floor(i/12),x=-1.85+c*.2,y=.75-r*.68,d=Math.exp(-pow((x-sc)*5,2))*(u<.5?1:0),j=PK.indexOf(i),q=j<0?0:ez((u-.5-j*.06)/.2)*(1-ez((u-.93)/.07)),hit=j>=0&&sc>x?1:0,h=.24+.05*hs(i),X1=mix(x,1.42,q),Y1=mix(y,.42-j*.42,q),w=mix(.07,.4,q),hh=mix(h,.15,q);g.fillStyle=C((.04+.3*d+.16*hit)*k);g.fillRect(X(X1-w),Y(Y1+hh),U*w*2,U*hh*2);pl([[X(X1-w),Y(Y1+hh)],[X(X1+w),Y(Y1+hh)],[X(X1+w),Y(Y1-hh)],[X(X1-w),Y(Y1-hh)],[X(X1-w),Y(Y1+hh)]],(.22+.6*d+.7*hit)*k,1+hit);if(q>.8)for(let m=0;m<2;m++)pl([[X(X1-.3),Y(Y1+.05-m*.1)],[X(X1-.3+(m?.38:.56)),Y(Y1+.05-m*.1)]],.8*(q-.8)*5,2);if(hit)gl(X(X1),Y(Y1),U*.4,.35)}if(u<.5)for(let j=-6;j<7;j++)pl([[X(sc+j*.012),Y(1.15)],[X(sc+j*.05),Y(-1.05)]],.35*(1-abs(j)/7)*k);pl([[X(.86),Y(.8)],[X(1.98),Y(.8)],[X(1.98),Y(-.8)],[X(.86),Y(-.8)],[X(.86),Y(.8)]],.6*k,1.5);tx('컨텍스트',X(1.42),Y(.98),.9*k,15);tx('내 자료',X(-.75),Y(-1.2),.7*k,15)},
+// 앞에 끼우면 모두 다시, 뒤에 붙이면 그대로
+append(t,k){const u=fr(t/7),o=1-ez((u-.94)/.06),q=ez((u-.25)/.16),w=.3,bx=(x,y,a,b)=>{g.fillStyle=C(a);g.fillRect(X(x),Y(y+.15),U*w*.86,U*.3);pl([[X(x),Y(y+.15)],[X(x+w*.86),Y(y+.15)],[X(x+w*.86),Y(y-.15)],[X(x),Y(y-.15)],[X(x),Y(y+.15)]],b,1.3)};
+ for(let i=0;i<9;i++){const re=cl((u-.45)*22-i),a=q>.3?mix(.02,.42,ez(re)):.42;bx(-1.75+(i+q)*w,.5,a*k*o,.6*k*o);if(re>0&&re<1)gl(X(-1.75+(i+q)*w+.13),Y(.5),U*.45,sin(re*PI))}bx(-1.75,.5+(1-q)*.75,.9*q*o,q*o);gl(X(-1.62),Y(.5+(1-q)*.75),U*.5,q*o*(1-cl((u-.4)*5)));
+ for(let i=0;i<9;i++)bx(-1.75+i*w,-.6,(.42+.1*sin(t*2-i*.5))*k*o,.6*k*o);bx(-1.75+9*w,-.6+(1-q)*.75,.9*q*o,q*o);gl(X(-1.62+9*w),Y(-.6+(1-q)*.75),U*.6,q*o);tx('앞에 끼우면 뒤를 모두 다시 계산',X(-1.75),Y(.96),.95*k,15,'left');tx('뒤에 붙이면 새 글만 계산',X(-1.75),Y(-.14),.95*k,15,'left')},
+// 눌러 담는 동안 규칙은 따로 지킨다
+press(t,k){const u=fr(t/8),z=ez((u-.28)/.3)*(1-ez((u-.94)/.06)),n=30,c=-.72;for(let i=0;i<n;i++){const y=mix(1.05-i*.072,-.12-i*.021,z),l=.5+.65*hs(i),rule=i===6,q=cl(u*9-i*.12+3);if(rule){const zx=ez((u-.1)/.2)*(1-ez((u-.94)/.06)),xx=mix(c,1.28,zx),yy=mix(y,.18,zx);pl([[X(xx-.42),Y(yy)],[X(xx+.42),Y(yy)]],k,4);gl(X(xx),Y(yy),U*.6,.8*k);continue}const drop=hs(i+60)<.55?1-z:1;pl([[X(c-.78),Y(y)],[X(c-.78+l*1.3*q),Y(y)]],(.3+.35*hs(i+9)+.3*z)*drop*k,1.8)}const yp=mix(1.2,.02,z);for(let j=0;j<8;j++)pl([[X(c-.95),Y(yp+j*.035)],[X(c+.95),Y(yp+j*.035)]],(.75-j*.09)*k,1.2);pl([[X(c-.95),Y(-1.16)],[X(c+.95),Y(-1.16)]],.7*k,1.5);for(let j=0;j<5;j++)if(z>.02&&z<.98)gl(X(c-.8+j*.4),Y(yp),U*.25,sin(z*PI)*.6);const w=.62;pl([[X(1.28-w),Y(.62)],[X(1.28+w),Y(.62)],[X(1.28+w),Y(-.62)],[X(1.28-w),Y(-.62)],[X(1.28-w),Y(.62)]],.7*k,1.5);for(let j=0;j<4;j++)pl([[X(.86),Y(-.02-j*.13)],[X(.86+.5*(.6+.6*hs(j+3))),Y(-.02-j*.13)]],.35*k,1.8);tx('대화',X(c),Y(-1.34),.85*k,15);tx('매번 읽는 규칙 파일',X(1.28),Y(-.84),.9*k,15)},
+// 스스로를 다시 불러 나누어 읽는다
+recur(t,k){const u=fr(t/9)*4.4,D=(x,y,s,d,i)=>{const dn=cl(u-d),up=cl(u-(4-d)+.2),o=d?ez(dn*2):1;if(o<=0)return;const fl=.12+.5*pow(max(0,1-abs(u-d-.7)*2),2)+.6*up*(1-cl((u-4.2)*5));g.fillStyle=C(fl*.35*o*k);g.fillRect(X(x-s),Y(y+s*.42),U*s*2,U*s*.84);pl([[X(x-s),Y(y+s*.42)],[X(x+s),Y(y+s*.42)],[X(x+s),Y(y-s*.42)],[X(x-s),Y(y-s*.42)],[X(x-s),Y(y+s*.42)]],(.4+.5*fl)*o*k,1.4);if(d<2)for(let j=0;j<3;j++)pl([[X(x-s*.8),Y(y+s*(.2-j*.2))],[X(x-s*.8+s*1.6*(.5+.5*hs(d*9+i*3+j))),Y(y+s*(.2-j*.2))]],.45*o*k,1.6);if(d===3)return;const m=3,ns=d===0?.42:d===1?.155:.06,gp=d===0?1.18:d===1?.4:.135,dy=d===0?.88:d===1?.56:.34;for(let j=0;j<m;j++){const nx=x+(j-1)*gp,ny=y-dy,f=v=>[X(mix(x+(j-1)*s*.55,nx,ez(v))),Y(mix(y-s*.42,ny+ns*.42,v))];pl(cv(f,0,cl((u-d-.2)*2),12),.3*k);run(f,(u-d-.25)*1.7,.4,1,2,.1);run(v=>f(1-v),(u-(3.2-d)-.1)*1.9,.4,1,2.4,.13);D(nx,ny,ns,d+1,i*3+j)}};D(0,.92,.62,0,0);gl(X(0),Y(.92),U*1.3,ez((u-3.6)/.3)*(1-ez((u-4.2)/.2)))},
+// 두 결과를 나란히 잰다
+ab(t,k){const u=fr(t/7),o=1-ez((u-.94)/.06),ep=floor(t/7),A=[0,1,2,3,4].map(i=>.35+.55*hs(ep*11+i)),B=[0,1,2,3,4].map(i=>.35+.55*hs(ep*11+i+40)),wn=A.reduce((a,b)=>a+b)>B.reduce((a,b)=>a+b)?0:1,hi=ez((u-.68)/.1);for(let s=0;s<2;s++){const c=s?.98:-.98;for(let i=0;i<5;i++){const v=(s?B:A)[i],q=ez((u-.06-i*.07)/.22)*o,x=c+(i-2)*.32,h=v*1.65*q;for(let j=0;j<7;j++)pl([[X(x-.09+j*.03),Y(-.82)],[X(x-.09+j*.03),Y(-.82+h*(1-.02*abs(j-3)))]],(.45+(s===wn?.45*hi:-.15*hi))*k,1.5);gl(X(x),Y(-.82+h),U*.24,q*(s===wn?.6+.4*hi:.6-.3*hi))}pl([[X(c-.85),Y(-.82)],[X(c+.85),Y(-.82)]],.5*k,1.3);const m=(s?B:A).reduce((a,b)=>a+b)/5*1.65-.82,z=ez((u-.55)/.12)*o;pl([[X(c-.85),Y(m)],[X(c-.85+1.7*z),Y(m)]],.95,1.6);tx(s?'넣은 것':'넣지 않은 것',X(c),Y(-1.04),.9*k,15)}},
+// 네 칸이 차오르는 한 장
+card(t,k){const u=fr(t/9),o=1-ez((u-.95)/.05),ry=-.32+.12*sin(t*.4)+mx*.4,q=(x,y,z=0)=>r3(x,y,z,ry,.06),L=['하는 일','돕는 사람','판단 기준','하지 않는 것'];for(let s=0;s<6;s++)pl([q(-.86,1.12,-s*.05),q(.86,1.12,-s*.05),q(.86,-1.12,-s*.05),q(-.86,-1.12,-s*.05),q(-.86,1.12,-s*.05)],(s?.13:.8)*k,s?1:1.7);for(let i=0;i<4;i++){const y=.84-i*.54,z=ez((u-.05-i*.15)/.13)*o,p=q(-.68,y);tx(L[i],p[0],p[1],(.35+.65*z)*k,16,'left');for(let j=0;j<2;j++){const e=cl(z*2-j*.7),l=(j?.7:1.3)*(.85+.15*hs(i*3+j)),yy=y-.17-j*.13;pl([q(-.68,yy),q(.68,yy)],.1*k);pl([q(-.68,yy),q(-.68+l*e,yy)],.9*e,2.6);if(e>0&&e<1)gl(...q(-.68+l*e,yy).slice(0,2),U*.3,1)}}const f=ez((u-.7)/.08)*(1-ez((u-.82)/.1));gl(X(0),Y(0),U*2.3,.4*f)},
+// 한 달의 글이 한 장으로 짜인다
+weave(t,k){const N=12;for(let i=0;i<N;i++){const y0=1.15-i*.21,x0=-1.75+.12*sin(i*1.9),f=v=>{const e=ez(v);return[X(mix(x0,.55,v)+.05*sin(v*8+t+i)*sin(v*PI)),Y(mix(y0,.62-i*.112,e)+.22*sin(v*PI)*sin(i*2.4+t*.5))]};for(let j=-2;j<3;j++)pl(cv(v=>{const p=f(v);return[p[0],p[1]+j*2.4*(1-v)]},0,k,40),j?.11:.36);run(f,fr(t*.17+hs(i))*1.3,.2,1,2.6,.14);ringO(X(x0),Y(y0),U*.05,.8*k);gl(X(x0),Y(y0),U*.16,k);const q=.35+.65*pow(max(0,sin(t*1.1-i*.5)),3);pl([[X(.62),Y(.62-i*.112)],[X(.62+1.05*(i%3===2?.6:.95)*k),Y(.62-i*.112)]],q*k,2.6)}pl([[X(.5),Y(.8)],[X(1.8),Y(.8)],[X(1.8),Y(-.8)],[X(.5),Y(-.8)],[X(.5),Y(.8)]],.75*k,1.6);tx('12월에 쓴 글',X(-1.6),Y(-1.4),.85*k,15);tx('소개서 초안',X(1.15),Y(-1),.9*k,15)},
+// 같은 부탁이 두 길로 갈라진다
+fork(t,k){const f=(s,v)=>[X(mix(-1.8,-.1,v)),Y(s*.62*ez(v))];for(let s=-1;s<2;s+=2){for(let j=-4;j<5;j++)pl(cv(v=>{const p=f(s,v);return[p[0],p[1]+j*2.2*(.3+v)]},0,k,30),j?.12:.6);run(v=>f(s,v),fr(t*.3)*1.4,.3,1,3.2,.17)}gl(X(-1.8),Y(0),U*(.5+.05*sin(t*3)),k);pl([[X(-.05),Y(.88)],[X(.38),Y(.88)],[X(.38),Y(.36)],[X(-.05),Y(.36)],[X(-.05),Y(.88)]],.95*k,1.7);for(let i=0;i<4;i++)pl([[X(.02),Y(.79-i*.11)],[X(.02+.29*(i%2?.7:1)),Y(.79-i*.11)]],.9*k,1.8);pl([[X(.42),Y(.62)],[X(.78),Y(.62)]],.6*k,1.6);pl([[X(-.05),Y(-.62)],[X(.78),Y(-.62)]],.35*k,1.2);
+ const c=1.32;for(let r=0;r<9;r++)pl(cv(v=>{const a=v*T2,q=.08+r*.047+.07*cos(a*6+t*.6)*(r/8);return[X(c+cos(a+t*.12)*q*1.05),Y(.62+sin(a+t*.12)*q*1.05)]},0,k,90),.2+.07*r);gl(X(c),Y(.62),U*.7,k);for(let i=0;i<80;i++){const a=hs(i)*T2+t*.25*(hs(i+2)-.5),q=.06+.44*sqrt(hs(i+5));gl(X(c+cos(a)*q),Y(-.62+sin(a)*q),U*(.03+.03*hs(i+8)),.6*k)}tx('소개서 + 부탁',X(.17),Y(1.08),.95*k,15);tx('부탁만',X(.17),Y(-.42),.75*k,15)},
+// 한 줄을 고른다: 겹쳐 도는 꽃잎 선
+rose(t,k){const M=W>900?30:20;for(let j=0;j<M;j++){const o=j/M,P=cv(v=>{const a=v*T2,r=(.35+.75*o)*(1+.32*cos(a*5+t*.25+o*3.2));return r3(cos(a+o*.9+t*.05)*r,sin(a+o*.9+t*.05)*r,.45*cos(a*5+o*4+t*.4)*o,mx*.5+.25*sin(t*.2),my*.4+.45)},0,k,130);pl(P,.09+.2*pow(1-abs(o-.5)*2,2),1)}const a0=t*.35;for(let i=0;i<34;i++){const f=v=>{const a=v,o=.62,r=(.35+.75*o)*(1+.32*cos(a*5+t*.25+o*3.2));return r3(cos(a+o*.9+t*.05)*r,sin(a+o*.9+t*.05)*r,.45*cos(a*5+o*4+t*.4)*o,mx*.5+.25*sin(t*.2),my*.4+.45)};pl([f(a0-i*.035),f(a0-(i+1)*.035)],(1-i/34)*k,3);if(!i)gl(...f(a0).slice(0,2),U*.3,k)}gl(X(0),Y(0),U*.8,.6*k)},
+// 한 장이 여러 도구로 이어진다
+hub(t,k){const L=['챗GPT','클로드','클로드 코드','코덱스'],P=[[1.35,.85],[1.6,.28],[1.6,-.32],[1.35,-.9]],c=-.75;pl([[X(c-.42),Y(.58)],[X(c+.42),Y(.58)],[X(c+.42),Y(-.58)],[X(c-.42),Y(-.58)],[X(c-.42),Y(.58)]],.9*k,1.8);for(let i=0;i<7;i++)pl([[X(c-.3),Y(.4-i*.135)],[X(c-.3+.6*(.5+.5*hs(i+2))*k),Y(.4-i*.135)]],.4+.6*pow(max(0,sin(t*1.4-i*.5)),3),2.4);gl(X(c),Y(0),U*1.4,.3*k);P.forEach((p,i)=>{const f=v=>[X(mix(c+.42,p[0]-.14,v)),Y(mix(.36-i*.24,p[1],ez(v))+.05*sin(v*7+t+i))];for(let j=-4;j<5;j++)pl(cv(v=>{const q=f(v);return[q[0],q[1]+j*2*sin(v*PI)]},0,k,34),j?.11:.5);run(f,fr(t*.26+i*.23)*1.25,.25,1,3,.16);gl(X(p[0]),Y(p[1]),U*.35,k);ringO(X(p[0]),Y(p[1]),U*(.12+.03*sin(t*2+i)),.8*k);tx(L[i],X(p[0]),Y(p[1]-.24),.92*k,14)});tx('내 소개서',X(c),Y(.76),.95*k,16)},
+// 책등이 물결처럼 솟는다
+shelf(t,k){for(let r=0;r<3;r++)for(let i=0;i<26;i++){const x=-1.85+i*.148,y=-1+r*.75,ph=pow(max(0,cos(t*.8-i*.24-r*1.6)),10),h=(.4+.16*hs(r*31+i))*k,l=ph*.1;g.fillStyle=C((.03+.4*ph)*k);g.fillRect(X(x),Y(y+h+l),U*.118,U*h);pl([[X(x),Y(y+l)],[X(x),Y(y+h+l)],[X(x+.118),Y(y+h+l)],[X(x+.118),Y(y+l)],[X(x),Y(y+l)]],.25+.7*ph,1+ph);if(ph>.5)gl(X(x+.06),Y(y+h+l),U*.3,ph*.7)}for(let r=0;r<3;r++)pl([[X(-1.95),Y(-1.02+r*.75)],[X(-1.95+3.95*k),Y(-1.02+r*.75)]],.6,1.4)},
+// 한 사람에게 가 닿는 파동
+signal(t,k){const a=[-1.3,-.35],b=[1.25,.45],d=2.67;for(let i=0;i<13;i++){const u=fr(t*.1+i/13),r=u*d*1.05,al=.6*(1-u*.75)*k,A=Math.atan2(b[1]-a[1],b[0]-a[0]),w=mix(1.5,.26,ez(u));pl(cv(v=>{const e=A+(v-.5)*2*w;return[X(a[0]+cos(e)*r),Y(a[1]+sin(e)*r)]},0,1,40),al,1.3+u*1.2)}const f=v=>[X(mix(a[0],b[0],v)),Y(mix(a[1],b[1],v)+.07*sin(v*11+t))];pl(cv(f,0,k,50),.35);run(f,fr(t*.3)*1.3,.22,1,3.2,.2);gl(X(a[0]),Y(a[1]),U*.6,k);const p=.5+.5*sin(t*1.9);gl(X(b[0]),Y(b[1]),U*(.7+.35*p),k);for(let j=0;j<4;j++)ringO(X(b[0]),Y(b[1]),U*(.14+j*.09+.03*p),.75-j*.17);tx('나',X(a[0]),Y(a[1]-.34),.9*k,16);tx('읽을 사람',X(b[0]),Y(b[1]+.6),.95*k,16)},
+// 1월의 세 밤을 잇는 길
+path(t,k){const M=W>900?170:100;for(let i=0;i<M;i++){const x=hs(i)*4.6-2.3,y=hs(i+300)*3-1.4;gl(X(x),Y(y),U*(.015+.05*pow(hs(i+90),4)),(.25+.6*pow(max(0,sin(t*(.4+hs(i+5))+i)),2))*k)}const S3=[.1,.48,.9],f=v=>[X(mix(-1.45,1.5,v)),Y(-.75+1.45*ez(v)+.24*sin(v*7.5))];for(let j=-7;j<8;j++)pl(cv(v=>{const p=f(v);return[p[0]+j*1.6*sin(v*5+t*.3),p[1]+j*2.6*cos(v*4+t*.25)]},0,k,70),j?.1:.7,j?1:1.6);run(f,fr(t*.16)*1.25,.25,1,3.6,.24);S3.forEach((v,i)=>{const p=f(v),b=.5+.5*sin(t*1.6+i*1.4),q=cl(k*3-i*.7);gl(p[0],p[1],U*(.42+(i===2?.35:.1)+.1*b),q);for(let j=0;j<8;j++){const a=j/8*T2+t*.1,r=(j%2?.1:.2)*(i===2?1.5:1)*(1+.2*b);pl([p,[p[0]+cos(a)*r*U,p[1]+sin(a)*r*U]],.9*q,1.4)}tx(['1월 10일','1월 17일','1월 24일'][i],p[0],p[1]-U*(i===2?.46:.36),q,15)})},
+// 한눈에: 칸마다 작은 장면이 함께 움직인다
+dash(t,k){const sv=[cx,cy,U];mute=true;S[at].querySelectorAll('[data-go]').forEach((b,i)=>{const r=b.querySelector('i').getBoundingClientRect(),f=b.dataset.go,wd={next:4.4,attn:3.2,five:4.6,rot:3.5,trim:3.6,find:4.3,append:4.1,press:4.2,recur:3.6,ab:4}[f],hg={next:2.3,attn:2.3,five:2.7,rot:2.8,trim:2.7,find:2.6,append:2.6,press:2.7,recur:2.8,ab:2.2}[f]||2.6;U=min(r.width/wd,r.height/hg);cx=r.left+r.width/2+({five:.1}[f]||0)*U;cy=r.top+r.height/2+({rot:-.2,recur:.1,press:-.05}[f]||0)*U;g.save();g.beginPath();g.rect(r.left,r.top,r.width,r.height);g.clip();F[f](t+3+i*.7,cl(k*2.2-i*.11));g.restore()});mute=false;[cx,cy,U]=sv}
+};
+const shade=()=>{const q=W>900?g.createLinearGradient(0,0,W*.62,0):g.createLinearGradient(0,H,0,H*.36);q.addColorStop(0,'rgba(12,12,11,.9)');q.addColorStop(.55,'rgba(12,12,11,.6)');q.addColorStop(1,'rgba(12,12,11,0)');g.globalCompositeOperation='source-over';g.fillStyle=q;g.fillRect(0,0,W,H)};
+const frame=now=>{g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#0c0c0b';g.fillRect(0,0,W,H);g.lineCap=g.lineJoin='round';g.globalCompositeOperation='lighter';const q=new URLSearchParams(location.search).get('t'),t=q!==null?+q:still?4.2:(now-t0)/1000,k=still||q!==null?1:ez(t/1.7);if(cur)F[cur](t+.01,k);if(cur==='pond')shade();
+ if(!still&&warp>0){const e=(now-warp)/700;if(e<1){g.globalCompositeOperation='lighter';for(let j=0;j<90;j++){const y=hs(j)*H,sp=.6+hs(j+5),x=(hs(j+9)*1.6-.3+(1-e)*sp*dir)*W,l=W*.5*sin(e*PI)*sp;pl([[x,y],[x+l*dir,y]],.5*sin(e*PI)*hs(j+2),1+hs(j+3)*1.4)}}else warp=0}
+ if(!still)requestAnimationFrame(frame)};
+let dir=1;size();addEventListener('resize',()=>{size();if(still)frame(0)});addEventListener('pointermove',e=>{mx+=((e.clientX/W-.5)-mx)*.08;my+=((e.clientY/H-.5)-my)*.08});
+const scene=f=>{if(f===cur)return;if(cur)warp=performance.now();cur=f;t0=performance.now();place(f);if(still)frame(0)};
+
+let at=0,was=0;const n=document.getElementById('n'),bar=document.getElementById('bar');
+const show=i=>{at=i;S.forEach((s,j)=>s.classList.toggle('on',j===i));dir=i>=was?1:-1;was=i;scene(S[i].dataset.f);n.textContent=(i+1)+' / '+S.length;bar.style.width=((i+1)/S.length*100)+'%'};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)show(S.indexOf(e.target))},{root:deck,threshold:[.6]});
+S.forEach(s=>io.observe(s));
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:still?'auto':'smooth',inline:'start'})};
+const jump=f=>go(S.findIndex(s=>s.dataset.f===f));document.getElementById('ov').onclick=()=>jump('dash');for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>jump(b.dataset.go);document.getElementById('pv').onclick=()=>go(at-1);document.getElementById('nx').onclick=()=>go(at+1);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(at+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(at-1)}});
+deck.addEventListener('click',e=>{if(e.target.closest('nav,a,button,.box'))return;go(e.clientX>innerWidth*.35?at+1:at-1)});
+for(const b of document.querySelectorAll('.cp'))b.onclick=async()=>{const t=document.getElementById(b.dataset.c).textContent.trim(),w=b.textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;opacity:0';document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}b.textContent=ok?'복사했어요':'복사가 안 돼요. 크롬에서 열어 주세요';setTimeout(()=>b.textContent=w,2500)};
+deck.style.pointerEvents='auto';const h0=parseInt(location.hash.slice(1));show(0);requestAnimationFrame(frame);if(h0>1&&h0<=S.length)S[h0-1].scrollIntoView({behavior:'auto',inline:'start'});
+}
+</script>
+</body>
+</html>
