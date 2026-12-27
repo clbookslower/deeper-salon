@@ -660,6 +660,14 @@ html,body{overflow-x:clip}
 }
 
 /* 피터팬 검수 */
+#salon .say{margin:18px 0 20px;font-size:19px;font-weight:600;line-height:1.65;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+#salon .fig p{margin:0}#salon .fig__t{font-size:15px;font-weight:700;color:var(--ink)}#salon .fig__v{max-width:400px;margin-top:18px}
+#salon .fig__c{display:grid;text-align:center;font-size:15.5px;line-height:1.6;color:var(--ink);font-weight:500;min-height:3.2em;align-items:center;margin-top:8px}
+#salon .cta{min-height:52px;display:inline-flex;align-items:center;justify-content:center;font-size:14.5px}@media (max-width:600px){#salon .cta{width:100%}}
+#f-salon .sh{stroke:var(--ink);stroke-width:1}#f-salon .sl{font-size:13.5px;fill:#6d6d6d;text-anchor:end}#f-salon .sl.far{text-anchor:start}
+#f-salon .nd circle{fill:var(--ink)}#f-salon .nd{transition:transform 1.4s cubic-bezier(.3,.7,.2,1);transition-delay:calc(var(--i)*80ms)}#f-salon[data-s="0"] .nd{transform:translate(var(--x),var(--y))}#f-salon[data-s="0"] .nd text{opacity:0}
+#f-salon .ln{transition-delay:calc(var(--i)*160ms)}#f-salon:is([data-s="2"],[data-s="3"]) .ln{opacity:1;stroke-dashoffset:0}
+#f-salon .gp{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 5;opacity:0}#f-salon .me{opacity:0}#f-salon .me circle{fill:#fff;stroke:var(--ink);stroke-width:1.6}#f-salon .me text{font-weight:700}#f-salon[data-s="3"] :is(.gp,.me){opacity:1}
 #join .also{margin-top:20px;font-size:13.5px;line-height:1.8;color:#666}
 #join .acts{flex-wrap:wrap;gap:10px}#join .acts>*{min-height:52px;display:inline-flex;align-items:center;font-size:14.5px}
 @media (max-width:600px){#join .acts>*{width:100%;justify-content:center}}
@@ -708,10 +716,12 @@ html,body{overflow-x:clip}
   <li><a href="#c4"><span>Ⅳ</span>요즘 모델 셋</a></li>
   <li><a href="#c5"><span>Ⅴ</span>덜어낼수록 잘하는 AI</a></li>
   <li><a href="#prompt"><span></span>프롬프트 둘 · 이번 주 스킬</a></li>
-  <li><a href="#news"><span></span>모닝페이지 · 오늘 밤 디퍼리딩 · 책</a></li>
+  <li><a href="#news"><span></span>모닝페이지 · 콤포스텔라 2기</a></li>
+  <li><a href="#salon"><span></span>디퍼 살롱 · 함께 건너는 사람들</a></li>
+  <li><a href="#reading"><span></span>오늘 밤 디퍼리딩 · 책</a></li>
   <li><a href="#c6"><span>Ⅵ</span>새해의 빈 방</a></li>
   <li><a href="#c7"><span>Ⅶ</span>각자의 이타카</a></li>
-  <li><a href="#join"><span></span>1월의 디퍼 · 살롱과 월요일 편지</a></li>
+  <li><a href="#join"><span></span>1월의 디퍼 · 월요일 편지</a></li>
 </ol></nav>
 
 <main>
@@ -911,6 +921,24 @@ html,body{overflow-x:clip}
   </div>
 </section>
 
+<section class="box" id="salon">
+  <div class="box__in">
+    <p class="box__k">Deeper Salon · Open Call</p>
+    <h3>디퍼님의 살롱을 열어 주세요</h3>
+    <p class="say">디퍼는 함께 특이점을 건너가는 사람들의<br>인문학적 창작 공동체입니다.</p>
+    <p>AI가 달마다 새로워지는 시절입니다. 어제까지의 셈법이 통하지 않는 문턱을 사람들은 특이점이라고 부릅니다. 혼자 건너기에는 물살이 셉니다. 그래서 우리는 서로에게 징검돌 하나씩을 놓아 주려 합니다.</p>
+    <figure class="fig" id="f-salon" data-t="2400,2600,2600,5000" data-s="3">
+      <p class="fig__t">징검다리가 놓이는 법</p>
+      <div class="fig__v" role="img" aria-label="흩어져 있던 여섯 살롱의 점이 이어져 지금 여기에서 특이점 너머로 가는 징검다리가 되고, 가운데 한 자리가 디퍼님의 살롱을 기다리는 그림"><svg viewBox="0 0 350 424"><path class="sh" d="M20,392 H330"/><text class="sl" x="330" y="416">지금 여기</text><path class="sh far" d="M20,26 H330"/><text class="sl far" x="20" y="14">특이점 너머</text><path class="ln" style="--i:0" pathLength="1" d="M122,352 L222,304"/><path class="ln" style="--i:1" pathLength="1" d="M222,304 L138,256"/><path class="gp" style="--i:2" d="M138,256 L214,208"/><path class="gp" style="--i:3" d="M214,208 L130,160"/><path class="ln" style="--i:4" pathLength="1" d="M130,160 L218,112"/><path class="ln" style="--i:5" pathLength="1" d="M218,112 L150,64"/><g class="nd" style="--x:-70px;--y:-60px;--i:0"><circle cx="122" cy="352" r="6"/><text x="104" y="358" style="text-anchor:end">책 읽기</text></g><g class="nd" style="--x:60px;--y:30px;--i:1"><circle cx="222" cy="304" r="6"/><text x="240" y="310" style="text-anchor:start">글쓰기</text></g><g class="nd" style="--x:-50px;--y:-24px;--i:2"><circle cx="138" cy="256" r="6"/><text x="120" y="262" style="text-anchor:end">그림</text></g><g class="me"><circle cx="214" cy="208" r="9"/><text x="232" y="214" style="text-anchor:start">디퍼님의 살롱</text></g><g class="nd" style="--x:-50px;--y:-60px;--i:4"><circle cx="130" cy="160" r="6"/><text x="112" y="166" style="text-anchor:end">음악</text></g><g class="nd" style="--x:70px;--y:-20px;--i:5"><circle cx="218" cy="112" r="6"/><text x="236" y="118" style="text-anchor:start">요리</text></g><g class="nd" style="--x:90px;--y:10px;--i:6"><circle cx="150" cy="64" r="6"/><text x="132" y="70" style="text-anchor:end">AI</text></g></svg></div>
+      <p class="fig__c"><span>저마다의 자리에서 깊어진 점들입니다.</span><span>곁으로 옮겨 놓으니 디딜 돌이 됩니다.</span><span>서로를 이으면 길이 보입니다.</span><span>가운데 한 자리, 디퍼님을 기다립니다.</span></p>
+      <figcaption><span>그림 속 살롱 이름은 예로 적었습니다</span><button type="button" class="fig__r">다시 보기</button></figcaption>
+    </figure>
+    <p>누군가는 오래 읽은 책을 내어놓고, 누군가는 손에 익은 일을 내어놓습니다. 아직 답을 찾지 못한 질문도 좋습니다. 한 사람이 내어놓은 것을 곁의 사람이 받아 이어 갈 때, 그 자리가 살롱입니다.</p>
+    <p>잘 아는 것보다 나누고 싶은 것이면 됩니다. 어떤 살롱을 언제 열고 싶은지 한 줄만 적어 주세요. 나머지는 함께 지어 가요.</p>
+    <div class="acts"><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSelsLsAfO_RVd2CAaf_ybaWNFj0QcEoahrQ4KtJEiha4dviqg/viewform" target="_blank" rel="noopener">나의 살롱 열기</a></div>
+  </div>
+</section>
+
 <section class="box" id="reading">
   <div class="box__in">
     <p class="box__k">Deeper Reading · Tonight</p>
@@ -1028,9 +1056,7 @@ html,body{overflow-x:clip}
 <section class="box" id="join">
   <div class="box__in">
     <p class="box__k">Deeper · January</p>
-    <h3>디퍼님의 살롱을 기다립니다</h3>
-    <p>책 한 권, 오래 해 온 일, 요즘 푹 빠진 것. 무엇이든 살롱이 됩니다. 어떤 살롱을 언제 열고 싶은지 한 줄만 적어 주세요. 저마다 다른 살롱이 새해의 디퍼를 채우면 좋겠습니다.</p>
-    <h3 style="margin-top:34px">1월에도, 월요일 아침에</h3>
+    <h3>1월에도, 월요일 아침에</h3>
     <p>새해에도 월요일 아침마다 편지를 보냅니다. 디퍼 멤버십은 이 편지와 함께, 매주 써 보실 OS 활용 팁과 매월 새옷을 받는 모임이에요. 새옷은 디퍼 OS 업데이트를 부르는 우리말 이름입니다.</p>
     <p>읽다가 떠오른 얼굴이 있다면 이 편지를 건네주세요. 디퍼님의 소개로 만나는 분이 가장 반갑습니다.</p>
     <div class="acts"><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSelsLsAfO_RVd2CAaf_ybaWNFj0QcEoahrQ4KtJEiha4dviqg/viewform" target="_blank" rel="noopener">1월의 디퍼 보기</a><button type="button" class="ghost" id="share">편지 건네기</button></div>
