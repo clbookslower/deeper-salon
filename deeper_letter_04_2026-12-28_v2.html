@@ -1200,7 +1200,7 @@ document.querySelectorAll('.fig').forEach(f=>{
 (()=>{const i=document.getElementById('ith');if(i)i.addEventListener('input',()=>i.parentNode.classList.toggle('on',i.value.trim()!==''))})();
 
 /* 편지 건네기: 공유 창이 있으면 열고, 없으면 주소를 복사 */
-(()=>{const b=document.getElementById('share');if(!b)return;const o=b.textContent,u='https://clbookslower.github.io/deeper-salon/deeper_letter_04_2026-12-28.html';
+(()=>{const b=document.getElementById('share');if(!b)return;const o=b.textContent,u='https://clbookslower.github.io/deeper-salon/deeper_letter_04_2026-12-28_v2.html';
 b.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'디퍼 레터 4호 · Connecting the Dots',url:u});return}catch(e){if(e.name==='AbortError')return}}
 try{await navigator.clipboard.writeText(u);b.textContent='주소를 복사했어요'}catch(e){prompt('이 주소를 복사해 주세요',u)}setTimeout(()=>b.textContent=o,2200)})})();
 
