@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 과제와 반장 · 콤포스텔라 2기</title>
+<meta name="description" content="매주 강의 하나와 포스팅 하나, 매달 글 한 편. 평일에는 반장이 자랑 한 가지를 올립니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="새해 과제와 반장">
+<meta property="og:description" content="콤포스텔라 2기 · 매주 강의 하나와 포스팅 하나, 매달 글 한 편">
+<meta property="og:url" content="https://clbookslower.github.io/deeper-salon/compostela2/year.html">
+<meta property="og:image" content="https://clbookslower.github.io/deeper-salon/compostela2/og-year.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0b;--ink:#f2f2ef;--mute:#8e8e8a;--faint:#5c5c59;--line:#2a2a28}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:17px/1.55 Pretendard,"Pretendard Variable",Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#g{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100vw;height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:9vh 7vw 14vh;pointer-events:none}
+.s.c{justify-content:center}
+.s.r{align-items:flex-end;text-align:right}
+.k{font:500 13px/1 Montserrat,Pretendard;letter-spacing:.04em;color:var(--mute);margin-bottom:22px}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(40px,7.2vw,112px)}
+h2{font-size:clamp(36px,6vw,96px)}
+.en{font-family:Montserrat,Pretendard;font-weight:300;letter-spacing:-.02em}
+.huge{font-size:clamp(90px,19vw,300px);line-height:.9}
+.sub{margin-top:26px;font-size:clamp(17px,1.9vw,27px);font-weight:500;color:var(--ink);max-width:34em;line-height:1.45}
+.dim{color:var(--mute)}
+.f{margin-top:22px;font:300 clamp(15px,1.6vw,22px)/1.4 Montserrat;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{border:1px solid var(--faint);border-radius:99px;padding:7px 15px;font-size:clamp(13px,1.2vw,16px);color:var(--ink);background:rgba(12,12,11,.55)}
+.chips span b{color:var(--mute);font-weight:500;margin-right:6px}
+.line{display:flex;align-items:center;gap:14px;margin-top:30px;font:500 clamp(14px,1.5vw,20px)/1 Montserrat,Pretendard}
+.line i{flex:1;height:1px;background:var(--faint);max-width:120px}
+.logo{position:fixed;top:26px;left:7vw;width:64px;z-index:3}
+.logo path{fill:var(--ink)}
+nav{position:fixed;right:5vw;bottom:5vh;display:flex;align-items:center;gap:14px;z-index:3;font:500 13px/1 Montserrat}
+nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--faint);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+nav button:hover,nav button:focus-visible{border-color:var(--ink);outline:none}
+#n{color:var(--mute);min-width:52px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:2px;background:var(--ink);z-index:3;transition:width .5s}
+.box{user-select:text}.s>*{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.s.on>*{opacity:1;transform:none}
+.s.on>*:nth-child(2){transition-delay:.15s}.s.on>*:nth-child(3){transition-delay:.3s}.s.on>*:nth-child(4){transition-delay:.45s}.s.on>*:nth-child(5){transition-delay:.6s}
+h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:700px){.s{padding:12vh 7vw 16vh;background:linear-gradient(to top,rgba(12,12,11,.92) 0,rgba(12,12,11,.7) 45%,rgba(12,12,11,0) 75%)}.s.c{background:rgba(12,12,11,.55)}.logo{width:52px}h2{font-size:clamp(30px,8.6vw,96px)}.huge{font-size:clamp(84px,30vw,300px)}}
+@media(prefers-reduced-motion:reduce){.s>*{transition:none}}
+.s a,.s button{pointer-events:auto}
+.s h1,.s h2,.s .sub,.s .f,.s .k{text-shadow:0 0 18px #0c0c0b,0 0 6px #0c0c0b}.f{max-width:40em}.dash{justify-content:center;padding:11vh 7vw 13vh}.dash h2{font-size:clamp(28px,3.4vw,54px)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:26px}.grid button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;background:rgba(242,242,239,.025);border:1px solid var(--line);border-radius:14px;padding:12px 16px 15px;color:var(--ink);font:500 14px/1.4 Pretendard;cursor:pointer;transition:border-color .2s}.grid button:hover,.grid button:focus-visible{border-color:var(--ink);outline:none}.grid i{display:block;width:100%;height:17vh}.grid b{font-size:clamp(15px,1.25vw,20px);font-weight:700}.grid span{color:#a9a9a4;font-size:clamp(12px,1vw,15px);word-break:keep-all}@media(max-width:700px){.s.dash{background:none;justify-content:flex-start;padding:10vh 5vw 12vh}.dash .k{margin-bottom:8px}.grid{grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.grid button{padding:6px 11px 8px;gap:0}.grid i{height:7.4vh}.grid b{font-size:14px}.grid span{font-size:11.5px}}#ov{width:auto;padding:0 16px;border-radius:99px;font:600 13px/1 Pretendard}.src{margin-top:26px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--faint)}
+.src:hover,.links a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px}.links a{color:var(--ink);font-size:clamp(14px,1.3vw,18px);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--faint)}
+.box{margin-top:26px;max-width:40em;border:1px solid var(--faint);border-radius:14px;padding:18px 22px;background:rgba(12,12,11,.78);font-size:clamp(15px,1.4vw,20px);line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.cp{align-self:flex-start;margin-top:14px;height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 Pretendard;cursor:pointer}
+.q{list-style:none;margin:26px 0 0;padding:0;font-size:clamp(16px,1.6vw,23px);line-height:1.75;word-break:keep-all}.q b{display:inline-block;width:6em;color:var(--mute);font-weight:500}
+.chips .hi{background:var(--ink);color:var(--bg);border-color:var(--ink)}.k{line-height:1.5}h2{line-height:1.12}
+@media(max-width:700px){.k{margin-bottom:14px}.sub{margin-top:18px}.chips{margin-top:20px}.box{padding:14px 16px}}
+.e{display:block;font:300 .4em/1.35 Montserrat,Pretendard;letter-spacing:-.01em;color:#b5b5b0;margin-top:.35em}h2+h2{margin-top:.45em}.chips small,.grid small{display:block;font:400 .8em/1.4 Montserrat,Pretendard;color:#b5b5b0;margin:1px 0 4px}.chips span{border-radius:16px!important;padding:12px 18px!important;text-align:left}.chips span b{width:auto!important;display:block!important;font-weight:700;color:var(--ink)!important}.s[data-f=multi] h2,.s[data-f=wf] h2{font-size:clamp(28px,4vw,62px)}.s[data-f=multi] h2+h2,.s[data-f=wf] h2+h2{margin-top:.25em}.f{color:#c4c4bf}.grid i{height:12vh}@media(max-width:700px){.grid i{height:5.2vh}.grid button{padding:8px 10px!important}.s.dash{padding-top:9vh!important;padding-bottom:13vh!important}.chips span{padding:9px 14px!important}}@media(max-width:700px){.s.dash{padding-top:72px!important}.dash .k{margin-bottom:4px}.dash h2{font-size:26px}.grid{gap:6px;margin-top:8px}.grid button{padding:5px 10px 6px!important;line-height:1.25}.grid i{height:5.4vh}.grid span{display:none}.grid small{font-size:10.5px;line-height:1.25;margin:0}}@media(min-width:901px){.s:not(.dash) .sub,.s:not(.dash) .f,.s:not(.dash) .chips{max-width:43vw}}
+.q b{width:4.4em}.q li+li{margin-top:.2em}
+.s .src{align-self:flex-start}
+.chips .past{opacity:.4}
+.cal{justify-content:center;padding:11vh 7vw 13vh}
+.cal h2{font-size:clamp(28px,3.4vw,54px)}
+.tabs{display:flex;gap:8px;margin-top:22px}
+.tabs button{height:44px;min-width:56px;padding:0 16px;border-radius:99px;border:1px solid var(--faint);background:rgba(12,12,11,.7);color:var(--ink);font:600 15px/1 Pretendard;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.days{display:grid;grid-template-columns:repeat(5,1fr) 1.25fr 1.25fr;gap:7px;margin-top:14px;width:100%;max-width:1240px}
+.days .h{font:500 13px/1 Pretendard;color:var(--mute);padding:4px 11px}
+.days .d{border:1px solid var(--line);border-radius:12px;background:rgba(12,12,11,.82);padding:9px 11px;min-height:8.6vh;display:flex;flex-direction:column;gap:5px}
+.days .d span{font:500 12px/1 Montserrat,Pretendard;color:var(--mute)}
+.days .d b{font-size:clamp(14px,1.25vw,19px);font-weight:600;line-height:1.2;word-break:keep-all}
+.days em{font:500 13px/1.2 Pretendard;color:#c4c4bf}
+.days .sat,.days .sun{background:rgba(44,44,41,.88);border-color:#3a3a37}
+.days .due{border-color:var(--ink)}
+.days .past{opacity:.45}
+.days .today{background:var(--ink);border-color:var(--ink)}.days .today b{color:var(--bg)}.days .today span,.days .today em{color:#55554f}
+@media(max-width:700px){.s.cal{background:none;justify-content:flex-start;padding:70px 3vw 11vh}.cal .k{margin-bottom:8px}.cal h2{font-size:27px}.tabs{margin-top:12px;gap:6px}.tabs button{min-width:0;flex:1;padding:0}.days{grid-template-columns:repeat(5,1fr) 1.12fr 1.12fr;gap:3px;margin-top:8px}.days .h{padding:2px 4px}.days .d{padding:6px 3px 6px 4px;min-height:62px;border-radius:7px;gap:4px}.days .d span{font-size:11px}.days .d b{font-size:12px;letter-spacing:-.05em}.days em{font-size:11px;letter-spacing:-.05em}.cal .f{margin-top:10px;font-size:13px}}
+@media(max-height:760px) and (min-width:701px){.cal{padding:70px 7vw 80px}.days .d{min-height:0;padding:6px 10px;gap:3px}.tabs{margin-top:12px}.tabs button{height:36px}.cal .f{margin-top:10px}.cal .k{margin-bottom:8px}}
+.s.cal .f{max-width:none;margin-top:14px;font-size:16px}.days .d{min-height:7vh;padding:7px 11px;gap:4px}
+@media(max-width:700px){.s.cal .f{font-size:13px;margin-top:10px}.days .d{min-height:50px;padding:5px 3px 5px 4px;gap:3px}.days em{white-space:nowrap}}
+@media(max-height:760px) and (min-width:701px){.days .d{min-height:0;padding:5px 10px;gap:2px}.s.cal .f{margin-top:8px;font-size:14px}}
+.q li{display:flex}.q b{flex:none}@media(max-width:700px){.days{grid-template-columns:repeat(5,1fr) 1.12fr 1.3fr}.days .sun b{font-size:11.5px;letter-spacing:-.07em}}
+</style>
+</head>
+<body>
+<svg class="logo" viewBox="0 0 18.621 6.951" aria-label="DEEPER"><path d="M15.146 0H0V1.762H15.164A1.7135 1.7135 0 0 1 15.164 5.189H0V6.951H15.146A3.4755 3.4755 0 0 0 15.146 0Z"/></svg>
+<canvas id="g" aria-hidden="true"></canvas>
+<main class="deck" id="deck">
+<section class="s" data-f="ring"><div class="k">콤포스텔라 2기 · 2027년 1월부터 5월까지</div><h1>새해 과제와<br>반장</h1><div class="sub">과제는 줄이고, 평일에는 만든 것을 나눕니다.</div></section>
+<section class="s" data-f="orbit"><div class="k">과제</div><h2>강의 하나,<br>포스팅 하나</h2><ul class="q"><li><b>매주</b>강의 하나 보기</li><li><b>매주</b>포스팅 하나 올리기</li><li><b>매달</b>2,500자 글 한 편 마감하기</li></ul><div class="f">포스팅은 토요일 밤 12시까지 내 계정에 올리고, 링크를 카톡방에 남겨 주세요.</div></section>
+<section class="s" data-f="path"><div class="k" id="nk"></div><h2 id="nh"></h2><ul class="q" id="nq"></ul><a class="src" id="na" target="_blank" rel="noopener"></a></section>
+<section class="s" data-f="peaks"><div class="k">매달 글 한 편</div><h2>마지막 주<br>토요일 마감</h2><div class="chips" id="due"></div><div class="f">한 편은 2,500자입니다. 주제는 자유롭게 정하고, 내가 쓰는 다섯 편은 한 주제로 이어 갑니다. 밤 12시까지 내고, 그 주 포스팅은 이 글로 대신합니다.</div></section>
+<section class="s" data-f="photo"><div class="k">평일마다 한 분씩, 반장</div><h2>오늘의 자랑<br>한 가지</h2><ul class="q"><li><b>자랑</b>화면이나 만든 것을 사진 한 장으로 올리기</li><li><b>톡방</b>그날 올라온 글에 한마디 답하기</li></ul><div class="f">고객 이름이나 연락처가 보이면 가리고 올려 주세요.</div></section>
+<section class="s cal" data-f="wave"><div class="k" id="ck"></div><h2>다섯 달 달력</h2><div class="tabs" id="tabs"></div><div class="f">평일은 반장, 토요일은 포스팅 마감, 일요일은 모임 전까지 강의 듣기입니다. 모임이 쉬는 주에도 이어집니다.</div><div class="days" id="days"></div></section>
+</main>
+<nav><button type="button" id="p" aria-label="이전 장">←</button><span id="n"></span><button type="button" id="x" aria-label="다음 장">→</button></nav>
+<div class="bar" id="bar"></div>
+<script>
+{
+// 반장 순서를 바꾸려면 이 줄만 고친다
+const NAMES=['투게더','새벽','단무지','우디','하조아','곰곰','수산나','감사마법사','햅쌀','꿈긍정','우여','선경지명','평순'];
+const FIRST='2027-01-04',LAST='2027-05-21';
+const DUE=['2027-01-30','2027-02-27','2027-03-27','2027-04-24','2027-05-08'];
+const TASK=[{"sun": "2027-01-10", "sat": "2027-01-09", "w": "내 글을 꼭 읽었으면 하는 사람", "n": "3강", "t": "RAG, 자료를 찾아 답하는 AI", "y": "psLc-46GqY0"}, {"sun": "2027-01-17", "sat": "2027-01-16", "w": "누군가를 도운 날", "n": "4강", "t": "AI가 도구를 쓰는 방법과 MCP", "y": "s0S38lz6O7M"}, {"sun": "2027-01-24", "sat": "2027-01-23", "w": "내가 돕는 사람", "n": "5강", "t": "에이전트를 만드는 틀, 프레임워크", "y": "q0Q-Hy8TTps"}, {"sun": "2027-01-31", "sat": "2027-01-30", "w": "이달의 글 한 편", "n": "6강", "t": "에이전트 설계 패턴", "y": "JC_pLC5EX_w", "off": 1}, {"sun": "2027-02-07", "sat": "2027-02-06", "w": "자유롭게 쓰는 한 편", "n": "6강", "t": "에이전트 설계 패턴", "y": "JC_pLC5EX_w", "off": 1}, {"sun": "2027-02-14", "sat": "2027-02-13", "w": "남들과 다르게 생각하는 점", "n": "6강", "t": "에이전트 설계 패턴", "y": "JC_pLC5EX_w"}, {"sun": "2027-02-21", "sat": "2027-02-20", "w": "생각대로 했지만 잘되지 않은 일", "n": "7강", "t": "에이전트의 기억", "y": "qh5tP6PBZ6U"}, {"sun": "2027-02-28", "sat": "2027-02-27", "w": "이달의 글 한 편", "n": "8강", "t": "멀티 에이전트, 여럿이 일할 때", "y": "TlX_ft_PQIM"}, {"sun": "2027-03-07", "sat": "2027-03-06", "w": "AI에게 내 일을 맡겨 본 경험", "n": "9강", "t": "에이전트를 더 낫게 만드는 방법", "y": "e_m99aR7_3Q"}, {"sun": "2027-03-14", "sat": "2027-03-13", "w": "계속 직접 하고 싶은 일", "n": "초청 강의", "t": "AI의 실력을 실제 일로 평가하기", "y": "7GW-9ug2nvw"}, {"sun": "2027-03-21", "sat": "2027-03-20", "w": "AI와 일한 경험", "n": "10강", "t": "에이전트에게 필요한 데이터", "y": "HbgZFwWj4vY"}, {"sun": "2027-03-28", "sat": "2027-03-27", "w": "이달의 글 한 편", "n": "11강", "t": "좋은 데이터를 고르는 방법", "y": "y2cwbmOy12U", "off": 1}, {"sun": "2027-04-04", "sat": "2027-04-03", "w": "이 일을 시작하는 사람에게", "n": "11강", "t": "좋은 데이터를 고르는 방법", "y": "y2cwbmOy12U"}, {"sun": "2027-04-11", "sat": "2027-04-10", "w": "앞으로 다르게 해 보고 싶은 것", "n": "12강", "t": "좋은 평가를 설계하는 방법", "y": "_iVIugwpiUI"}, {"sun": "2027-04-18", "sat": "2027-04-17", "w": "앞으로 할 일", "n": "대담", "t": "앤드루 응과 나누는 AI 에이전트 이야기", "y": "aDHf1r6ZZRA"}, {"sun": "2027-04-25", "sat": "2027-04-24", "w": "이달의 글 한 편", "n": "13강", "t": "AI에게 평가를 맡겨도 될까", "y": "J61-q-mk9y0", "off": 1}, {"sun": "2027-05-02", "sat": "2027-05-01", "w": "자유롭게 쓰는 한 편", "n": "13강", "t": "AI에게 평가를 맡겨도 될까", "y": "J61-q-mk9y0", "off": 1}, {"sun": "2027-05-09", "sat": "2027-05-08", "w": "이달의 글 한 편", "n": "13강", "t": "AI에게 평가를 맡겨도 될까", "y": "J61-q-mk9y0"}, {"sun": "2027-05-16", "sat": "2027-05-15", "w": "내 글의 사실 확인", "n": "14강", "t": "에이전트를 안전하게 쓰는 방법", "y": "svGRZtwuUs4", "fin": 1}, {"sun": "2027-05-23", "sat": "2027-05-22", "w": "최종 확인한 내 원고", "n": "15강", "t": "클로드 코드 같은 코딩 에이전트의 원리", "y": "kx6314HoVPI", "fin": 1}];
+const $=i=>document.getElementById(i),iso=d=>d.toISOString().slice(0,10),day=s=>new Date(s+'T00:00:00Z'),ko=s=>`${+s.slice(5,7)}월 ${+s.slice(8)}일`;
+const q=new URLSearchParams(location.search).get('d'),today=q||iso(new Date(Date.now()+9*36e5)); // 한국 시간
+const WHO={};{let i=0;for(let d=day(FIRST);iso(d)<=LAST;d=new Date(+d+864e5)){const s=iso(d),w=d.getUTCDay();if(w&&w<6)WHO[s]=NAMES[i++%NAMES.length]}}
+// 이번 과제: 마감이 지나지 않은 첫 줄
+{const T=TASK.find(x=>x.sat>=today)||TASK[TASK.length-1],e=DUE.includes(T.sat);
+$('nk').textContent=`이번 과제 · ${ko(T.sat)} 토요일 밤 12시까지`;$('nh').textContent=T.w;
+$('nq').innerHTML=`<li><b>강의</b>${T.n} ${T.t}</li><li><b>${e?'글':T.fin?'원고':'포스팅'}</b>${e?'내 주제로 2,500자 한 편 마무리하기':T.fin?'내 글을 읽고 고칠 곳 표시하기':T.off?'쓰고 싶은 이야기로 한 편':'위의 글감으로 한 편'}</li><li><b>모임</b>${T.off?'이번 일요일은 쉽니다':ko(T.sun)+' 일요일 밤 9시'}</li>`;
+$('na').textContent=`${T.n} 보기`;$('na').href='https://www.youtube.com/watch?v='+T.y}
+{const nx=DUE.find(d=>d>=today);$('due').innerHTML=DUE.map((d,i)=>`<span class="${d===nx?'hi':d<today?'past':''}"><b${d===nx?' style="color:var(--bg)!important"':''}>${ko(d)}</b>${['첫 번째','두 번째','세 번째','네 번째','다섯 번째'][i]} 글</span>`).join('')}
+$('ck').textContent=WHO[today]?`오늘의 반장 · ${WHO[today]}`:today<FIRST?`${ko(FIRST)} 월요일, ${WHO[FIRST]}님부터 시작합니다`:'평일마다 한 분씩';
+const SOFT={감사마법사:'감사<wbr>마법사',선경지명:'선경<wbr>지명'};
+const cell=s=>{const w=day(s).getUTCDay();if(w&&w<6)return['',SOFT[WHO[s]]||WHO[s],''];
+ if(w===6){const T=TASK.find(x=>x.sat===s);return['sat',DUE.includes(s)?'글 마감':T.fin?'원고<wbr> 확인':'포스팅 마감',DUE.includes(s)?'2,500자':'']}
+ const T=TASK.find(x=>x.sun===s);return['sun',(T.n==='초청 강의'?T.n:T.n+' 듣기'),T.off?'모임 쉼':'밤 9시']};
+const month=m=>{[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));
+ let a=new Date(Date.UTC(2027,m-1,1)),z=new Date(Date.UTC(2027,m,0)),h=['월','화','수','목','금','토','일'].map(x=>`<div class="h">${x}</div>`).join('');
+ a=new Date(+a-(a.getUTCDay()+6)%7*864e5);z=new Date(+z+(7-z.getUTCDay())%7*864e5);if(iso(a)<FIRST)a=day(FIRST);if(iso(z)>'2027-05-23')z=day('2027-05-23');
+ for(let d=a;d<=z;d=new Date(+d+864e5)){const s=iso(d),[c,b,n]=cell(s),mm=d.getUTCMonth()+1;h+=`<div class="d ${c} ${DUE.includes(s)?'due':''} ${s===today?'today':s<today?'past':''}"><span>${mm===m?d.getUTCDate():mm+'/'+d.getUTCDate()}</span><b>${b}</b>${n?`<em>${n}</em>`:''}</div>`}$('days').innerHTML=h};
+$('tabs').innerHTML=[1,2,3,4,5].map(m=>`<button type="button" data-m="${m}">${m}월</button>`).join('');
+$('tabs').onclick=e=>{const m=e.target.dataset.m;if(m)month(+m)};
+month(today<FIRST?1:Math.min(5,Math.max(1,+today.slice(5,7))));
+
+// 장 넘기기
+const deck=$('deck'),S=[...deck.children];let at=-1,t0=0;
+const go=i=>deck.scrollTo({left:Math.max(0,Math.min(S.length-1,i))*innerWidth,behavior:'smooth'});
+const see=()=>{const i=Math.round(deck.scrollLeft/innerWidth);if(i===at)return;at=i;t0=performance.now();S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.inert=j!==i});$('n').textContent=`${i+1} / ${S.length}`;$('bar').style.width=(i+1)/S.length*100+'%'};
+deck.addEventListener('scroll',see,{passive:true});$('p').onclick=()=>go(at-1);$('x').onclick=()=>go(at+1);
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.tabs'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(at+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(at-1)}});
+
+// 빛의 선
+const cvs=$('g'),g=cvs.getContext('2d',{alpha:false}),{sin,cos,PI,min,max}=Math,T2=PI*2,fr=v=>v-Math.floor(v),cl=v=>v<0?0:v>1?1:v,ez=v=>{v=cl(v);return v*v*(3-2*v)};
+let W,H,cx,cy,U;
+const size=()=>{const D=min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cvs.width=W*D;cvs.height=H*D;g.setTransform(D,0,0,D,0,0);if(at>=0)deck.scrollLeft=at*W};
+const place=()=>{if(W>900){cx=W*.73;cy=H*.44;U=min(H*.33,W*.21)}else{const top=S[at].firstElementChild.offsetTop;cx=W/2;cy=(60+top-20)/2;U=max(40,min(W*.4,(top-90)/2))}};
+const C=a=>`rgba(242,242,239,${cl(a)})`,X=x=>cx+x*U,Y=y=>cy-y*U;
+const pl=(P,a,w=1)=>{if(a<.005)return;g.strokeStyle=C(a);g.lineWidth=w;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()};
+const cv=(f,a,b,n)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n));
+const gl=(x,y,r,a=1)=>{if(a<.005)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,C(a));q.addColorStop(.1,C(a*.8));q.addColorStop(.3,C(a*.2));q.addColorStop(1,C(0));g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
+const run=(f,h,len,a,w=2.4,r=.16)=>{for(let i=1;i<=18;i++){const u=h-len+len*i/18;pl([f(u-len/18),f(u)],a*(i/18)**1.7,w)}gl(...f(h),U*r,a)};
+const tx=(s,x,y,a,z=15)=>{g.font=`600 ${W>900?z:z*.82}px Pretendard,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillStyle=C(a);g.fillText(s,x,y)};
+const F={
+// 열세 개의 빛이 한 원을 돌며 차례로 밝아진다
+ring(t,k){for(let j=0;j<26;j++)pl(cv(u=>{const e=u*T2,r=.86+.13*sin(e*3+j*.24+t*.5)*sin(j*.12+t*.23);return[X(r*cos(e)),Y(r*sin(e))]},0,k,120),.05+.09*fr(j*.37),.8);
+ const n=(t*.8)%13;for(let i=0;i<13;i++){const e=PI/2-i/13*T2+t*.04,d=min(Math.abs(n-i),13-Math.abs(n-i)),b=max(0,1-d);gl(X(.93*cos(e)),Y(.93*sin(e)),U*(.13+.3*b),(.45+.55*b)*k);pl([[X(.2*cos(e)),Y(.2*sin(e))],[X(.8*cos(e)),Y(.8*sin(e))]],(.08+.75*b)*k,1+b)}},
+// 매주 두 번 도는 안쪽 두 원과 한 달에 한 번 도는 바깥 원
+orbit(t,k){[[.38,.9,'강의'],[.68,.9,'포스팅'],[1.02,.225,'글 한 편']].forEach(([r,v,s],i)=>{const f=u=>[X(r*cos(u*T2)*1.02),Y(r*sin(u*T2)*(.9+.03*i))],h=.25-t*v*.16+i*.36;for(let j=-2;j<3;j++)pl(cv(u=>[X((r+j*.012)*cos(u*T2)*1.02),Y((r+j*.012)*sin(u*T2)*(.9+.03*i))],0,k,90),j?.1:.42,1);
+ for(let m=1;m<=24;m++)pl([f(h+m*.009),f(h+(m-1)*.009)],k*(1-m/25)**1.6,3);const p=f(h);gl(p[0],p[1],U*.24,k);tx(s,p[0],p[1]-34,.95*k)})},
+// 월요일에서 토요일까지 걸어가는 빛
+path(t,k){const f=u=>[X((W>900?-.82:-1.05)+(W>900?1.95:2.1)*u),Y(-.55+1.05*ez(u)+.12*sin(u*9))];for(let j=0;j<15;j++)pl(cv(u=>{const p=f(u);return[p[0],p[1]+(j-7)*U*.035*sin(u*PI)*(1+.35*sin(t*.7+j*.5+u*4))]},0,k,60),.08+.02*(j%4),.9);pl(cv(f,0,k,60),.5,1.4);const h=fr(t*.13);'월화수목금토'.split('').forEach((s,i)=>{const p=f(i/5),on=h>=i/5-.02;gl(p[0],p[1],U*(on?.2:.09),(on?.95:.5)*k);tx(s,p[0],p[1]+30,(on?.95:.5)*k,16)});run(f,max(.02,h),.14,k)},
+// 다섯 번의 마감
+peaks(t,k){const a=(t*.6)%6;for(let j=0;j<17;j++)pl(cv(x=>{let y=0;for(let i=0;i<5;i++){const c=-.88+i*.44,b=max(0,1-Math.abs(a-i-.5));y+=(.42+.1*i+.22*b)*Math.exp(-(((x-c)/.1)**2))}return[X(x),Y(-.7+y*(1-j*.055)+j*.035+.015*sin(x*8+t+j))]},-1.12,-1.12+2.24*k,130),j?.32-.016*j:.95,j?.9:2);['1/30','2/27','3/27','4/24','5/8'].forEach((s,i)=>{const b=max(0,1-Math.abs(a-i-.5)),x=X(-.88+i*.44),y=Y(-.7+.42+.1*i+.22*b);gl(x,y,U*(.14+.2*b),(.6+.4*b)*k);if(U>80||b>.5)tx(s,x,y-24,(.65+.35*b)*k)})},
+// 사진 틀이 하나씩 겹쳐 놓인다
+photo(t,k){const c=t/2.6;for(let n=5;n>=0;n--){const u=n+1-fr(c),id=Math.floor(c)-n,a=(id*2.4)%1*.34-.17,w=.62,h=.46,x=-.1+.17*sin(id*2.1)+(n?0:.0),y=.05+.2*cos(id*1.7),lift=ez(1-u),o=cl(1.05-u*.17)*k,q=n?1:ez(fr(c)*2.2);const P=[[-w,-h],[w,-h],[w,h],[-w,h],[-w,-h]].map(([p,r])=>[X(x+p*cos(a)-r*sin(a)),Y(y+(1-q)*.5+p*sin(a)+r*cos(a))]);g.fillStyle=`rgba(12,12,11,${.86*q})`;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill();pl(P,o*q*(n?.6:1),n?1.1:2.2);
+ for(let j=0;j<11;j++)pl(cv(p=>{const r=-.32+j*.035+.17*sin(p*5+id+j*.12)*(1-j*.05);return[X(x+p*cos(a)-r*sin(a)),Y(y+(1-q)*.5+p*sin(a)+r*cos(a))]},-w*.94,w*.94,26),o*q*(.14+.03*(j%3)),.9);const sx=.32*cos(id*1.3),sy=.24;gl(X(x+sx*cos(a)-sy*sin(a)),Y(y+(1-q)*.5+sx*sin(a)+sy*cos(a)),U*.22,o*q*(n?.45:1))}},
+// 달력 뒤로 흐르는 결
+wave(t,k){for(let j=0;j<26;j++)pl(cv(u=>[u*W,H*(.1+j*.034)+22*sin(u*6+t*.35+j*.3)+14*sin(u*13-t*.25+j*.16)],0,k,70),.05+.07*fr(j*.41),.9)}
+};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const frame=n=>{const t=(n-t0)/1000;g.fillStyle='#0c0c0b';g.fillRect(0,0,W,H);place();F[S[at].dataset.f](still?3:t,still?1:ez(t/1.3));if(!still)requestAnimationFrame(frame)};
+addEventListener('resize',()=>{size();if(still)frame(0)});size();see();requestAnimationFrame(frame);if(still)deck.addEventListener('scroll',()=>requestAnimationFrame(frame));
+}
+</script>
+</body>
+</html>
