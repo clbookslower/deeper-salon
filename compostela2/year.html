@@ -99,6 +99,7 @@ h1,h2,.sub,.k,.f,.chips span{word-break:keep-all;overflow-wrap:break-word}
 <section class="s" data-f="path"><div class="k" id="nk"></div><h2 id="nh"></h2><ul class="q" id="nq"></ul><a class="src" id="na" target="_blank" rel="noopener"></a></section>
 <section class="s" data-f="peaks"><div class="k">매달 글 한 편</div><h2>마지막 주<br>토요일 마감</h2><div class="chips" id="due"></div><div class="f">한 편은 2,500자입니다. 주제는 자유롭게 정하고, 내가 쓰는 다섯 편은 한 주제로 이어 갑니다. 밤 12시까지 내고, 그 주 포스팅은 이 글로 대신합니다.</div></section>
 <section class="s" data-f="photo"><div class="k">평일마다 한 분씩, 오늘의 별지기</div><h2>오늘의 자랑<br>한 가지</h2><ul class="q"><li><b>자랑</b>화면이나 만든 것을 사진 한 장으로 올리기</li><li><b>톡방</b>그날 올라온 글에 한마디 답하기</li></ul><div class="f">고객 이름이나 연락처가 보이면 가리고 올려 주세요.</div></section>
+<section class="s" data-f="morn"><div class="k">아침마다</div><h2>모닝페이지<br>세 페이지</h2><ul class="q"><li><b>언제</b>일어나서 바로, 어려운 날은 조용한 시간에</li><li><b>얼마나</b>손으로 세 페이지, 한 페이지도 충분합니다</li></ul><div class="f">떠오르는 대로 쓰고 다시 읽지 않습니다. 과제로 내는 글이 아니니 편하게 쓰셔도 됩니다. 사막여우에게 노트 사진을 보여 주며 「냠냠」이라고 하시면 데일리노트에 옮겨 적습니다.</div></section>
 <section class="s cal" data-f="wave"><div class="k" id="ck"></div><h2>다섯 달 달력</h2><div class="tabs" id="tabs"></div><div class="f">평일은 오늘의 별지기, 토요일은 포스팅 마감, 일요일은 모임 전까지 강의 듣기입니다. 모임이 쉬는 주에도 이어집니다.</div><div class="days" id="days"></div></section>
 </main>
 <nav><button type="button" id="p" aria-label="이전 장">←</button><span id="n"></span><button type="button" id="x" aria-label="다음 장">→</button></nav>
@@ -164,6 +165,9 @@ peaks(t,k){const a=(t*.6)%6;for(let j=0;j<17;j++)pl(cv(x=>{let y=0;for(let i=0;i
 // 사진 틀이 하나씩 겹쳐 놓인다
 photo(t,k){const c=t/2.6;for(let n=5;n>=0;n--){const u=n+1-fr(c),id=Math.floor(c)-n,a=(id*2.4)%1*.34-.17,w=.62,h=.46,x=-.1+.17*sin(id*2.1)+(n?0:.0),y=.05+.2*cos(id*1.7),lift=ez(1-u),o=cl(1.05-u*.17)*k,q=n?1:ez(fr(c)*2.2);const P=[[-w,-h],[w,-h],[w,h],[-w,h],[-w,-h]].map(([p,r])=>[X(x+p*cos(a)-r*sin(a)),Y(y+(1-q)*.5+p*sin(a)+r*cos(a))]);g.fillStyle=`rgba(12,12,11,${.86*q})`;g.beginPath();P.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill();pl(P,o*q*(n?.6:1),n?1.1:2.2);
  for(let j=0;j<11;j++)pl(cv(p=>{const r=-.32+j*.035+.17*sin(p*5+id+j*.12)*(1-j*.05);return[X(x+p*cos(a)-r*sin(a)),Y(y+(1-q)*.5+p*sin(a)+r*cos(a))]},-w*.94,w*.94,26),o*q*(.14+.03*(j%3)),.9);const sx=.32*cos(id*1.3),sy=.24;gl(X(x+sx*cos(a)-sy*sin(a)),Y(y+(1-q)*.5+sx*sin(a)+sy*cos(a)),U*.22,o*q*(n?.45:1))}},
+// 노트 세 쪽에 손글씨가 차례로 채워진다
+morn(t,k){const c=(t/3.2)%4;for(let n=0;n<3;n++){const x0=-1.02+n*.7,w=.6,top=.62-n*.06,h=1.24,on=cl(c-n)*k,now=c>=n&&c<n+1;pl([[x0,top],[x0+w,top],[x0+w,top-h],[x0,top-h],[x0,top]].map(p=>[X(p[0]),Y(p[1])]),(now?.95:.4)*k,now?2:1.1);
+ for(let j=0;j<12;j++){const y=top-.12-j*.088,u=cl(on*12-j),len=(w-.12)*(.72+.28*fr(j*.63+n*.37));pl([[X(x0+.06),Y(y-.025)],[X(x0+w-.06),Y(y-.025)]],.12*k,.8);if(u>0){const q=v=>[X(x0+.06+len*v),Y(y+.017*sin(v*46+j*2+n)+.01*sin(v*91+j))];pl(cv(q,0,u,60),.85*k,1.5);if(u<1)gl(...q(u),U*.16,k)}}}},
 // 달력 뒤로 흐르는 결
 wave(t,k){for(let j=0;j<26;j++)pl(cv(u=>[u*W,H*(.1+j*.034)+22*sin(u*6+t*.35+j*.3)+14*sin(u*13-t*.25+j*.16)],0,k,70),.05+.07*fr(j*.41),.9)}
 };
